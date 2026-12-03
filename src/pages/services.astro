@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Services', href: '/services/' },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: SITE.services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.details,
+      provider: {
+        '@id': `${SITE.siteUrl}/#organization`,
+      },
+      areaServed: 'Indonesia',
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title="Services — Forex Education & Consultancy"
+  description="Forex Education, 1-on-1 Consultancy, and Advanced Strategy services from PT Pancarona Amerta Strategy in Jakarta and online."
+  canonicalPath="/services/"
+  breadcrumbs={breadcrumbs}
+  jsonLd={serviceSchema}
+>
+  <PageHero
+    title="Services"
+    subtitle="Three focused ways to work with us, available in person at Sudirman 7.8 or online."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+    <div class="mx-auto max-w-[1360px] divide-y divide-sand-250 bg-sand-25 px-6 py-12 sm:px-12 sm:py-16">
+      {
+        SITE.services.map((service, idx) => (
+          <article
+            id={service.id}
+            class={`scroll-mt-24 grid items-center gap-10 py-14 first:pt-0 last:pb-0 lg:grid-cols-12 ${
+              idx % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
+            }`}
+          >
+            <div class="lg:col-span-6">
+              <div class="overflow-hidden bg-navy-950">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width="1200"
+                  height="900"
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <h2 class="font-serif text-3xl font-medium text-navy-900">{service.title}</h2>
+              <p class="mt-4 text-base leading-relaxed text-ink-600">{service.details}</p>
+
+              <ul class="mt-6 space-y-2.5 text-sm text-navy-900">
+                {service.points.map((point) => (
+                  <li class="flex items-start gap-3">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" aria-hidden="true" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-8">
+                <a
+                  href="/contact/"
+                  class="group inline-flex items-center gap-3 rounded-[6px] bg-navy-900 py-2 pr-2 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
+                >
+                  <span>Inquire about {service.title.toLowerCase()}</span>
+                  <span
+                    class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover:bg-gold-400"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

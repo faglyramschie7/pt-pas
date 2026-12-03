@@ -1,0 +1,50 @@
+---
+import type { BreadcrumbItem } from './SEO.astro';
+import LiquidGradient from './LiquidGradient.astro';
+
+export interface Props {
+  title: string;
+  subtitle: string;
+  breadcrumbs: BreadcrumbItem[];
+}
+
+const { title, subtitle, breadcrumbs } = Astro.props;
+---
+
+<section class="px-5 pt-4 sm:px-8 lg:px-12">
+  <div class="sauren-mesh mx-auto max-w-[1360px] px-6 py-14 text-white sm:px-12 sm:py-20">
+    <LiquidGradient variant="hero" class="z-[1]" />
+    <div class="relative z-10">
+      <nav aria-label="Breadcrumb" class="mb-6">
+        <ol class="flex flex-wrap items-center gap-2 text-xs text-slate-300">
+          {
+            breadcrumbs.map((crumb, idx) => {
+              const isLast = idx === breadcrumbs.length - 1;
+              return (
+                <li class="flex items-center gap-2">
+                  {idx > 0 && <span aria-hidden="true">/</span>}
+                  {isLast ? (
+                    <span class="text-gold-300" aria-current="page">
+                      {crumb.name}
+                    </span>
+                  ) : (
+                    <a href={crumb.href} class="transition hover:text-white">
+                      {crumb.name}
+                    </a>
+                  )}
+                </li>
+              );
+            })
+          }
+        </ol>
+      </nav>
+
+      <h1 class="max-w-3xl font-serif text-3xl font-medium tracking-tight text-white sm:text-5xl">
+        {title}
+      </h1>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-slate-200/95">
+        {subtitle}
+      </p>
+    </div>
+  </div>
+</section>

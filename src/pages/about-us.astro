@@ -1,0 +1,84 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
+import { SITE } from '../data/site';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about-us/' },
+];
+---
+
+<BaseLayout
+  title="About Us — PT Pancarona Amerta Strategy"
+  description="About PT Pancarona Amerta Strategy (PAS Consultancy), our Jakarta CBD office, and our approach to forex education and trading consultancy."
+  canonicalPath="/about-us/"
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    title="About PT Pancarona Amerta Strategy"
+    subtitle="A Jakarta-based forex education and consultancy firm focused on practical market discipline."
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
+    <div class="mx-auto max-w-[1360px] bg-sand-25 px-6 py-12 sm:px-12 sm:py-16">
+      <div class="grid items-start gap-12 lg:grid-cols-12">
+        <div class="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-6">
+          <p class="font-serif text-2xl font-medium leading-snug text-navy-900">
+            Operating from Sudirman 7.8 Tower in Central Jakarta, {SITE.legalName} ({SITE.brandName})
+            delivers structured currency-market education and private trading consultancy.
+          </p>
+          <p>
+            We work with private clients and developing traders who want a coherent analytical
+            process, candid feedback on their execution habits, and realistic risk limits—without
+            short-term hype or guaranteed-return claims.
+          </p>
+          <p>
+            Every engagement is strictly non-custodial: your capital remains in your own account at
+            all times while our desk focuses exclusively on curriculum, trade diagnostics, and risk
+            governance.
+          </p>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden bg-navy-950">
+            <img
+              src="/images/office-reception.jpg"
+              alt="Sudirman 7.8 Level 16 Jakarta advisory reception overlooking Central Jakarta"
+              width="1200"
+              height="900"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 grid gap-10 border-t border-sand-250 pt-12 md:grid-cols-3 md:divide-x md:divide-sand-250">
+        <div class="md:pr-8">
+          <h2 class="font-serif text-xl font-medium text-navy-900">Integrity</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+            Clear expectations and complete separation between market education and brokerage
+            custody.
+          </p>
+        </div>
+        <div class="md:px-8">
+          <h2 class="font-serif text-xl font-medium text-navy-900">Risk Discipline</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+            Every strategy begins by defining acceptable drawdown before evaluating upside targets.
+          </p>
+        </div>
+        <div class="md:pl-8">
+          <h2 class="font-serif text-xl font-medium text-navy-900">Independent Competence</h2>
+          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+            Our goal is to equip you to interpret market conditions and execute your own plan
+            confidently.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EcosystemSection />
+</BaseLayout>

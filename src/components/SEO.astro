@@ -1,0 +1,111 @@
+---
+import { SITE } from '../data/site';
+
+export interface BreadcrumbItem {
+  name: string;
+  href: string;
+}
+
+export interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  breadcrumbs?: BreadcrumbItem[];
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  noindex = false,
+  breadcrumbs = [],
+  jsonLd,
+} = Astro.props;
+
+const normalizedPath =
+  canonicalPath === '/'
+    ? '/'
+    : canonicalPath.endsWith('/')
+      ? canonicalPath
+      : `${canonicalPath}/`;
+
+const canonicalUrl = new URL(normalizedPath, SITE.siteUrl).toString();
+const fullTitle = title.includes(SITE.brandName) ? title : `${title} | ${SITE.brandName}`;
+
+const organizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': ['Organization', 'FinancialService'],
+  '@id': `${SITE.siteUrl}/#organization`,
+  name: SITE.legalName,
+  alternateName: SITE.brandName,
+  url: SITE.siteUrl,
+  description: SITE.description,
+  email: SITE.email,
+  telephone: SITE.phone,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.streetAddress,
+    addressLocality: SITE.city,
+    postalCode: SITE.postalCode,
+    addressCountry: SITE.country,
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: SITE.geo.lat,
+    longitude: SITE.geo.lng,
+  },
+  subOrganization: {
+    '@type': 'Organization',
+    name: SITE.childBrand.name,
+    url: SITE.childBrand.url,
+  },
+};
+
+const breadcrumbSchema =
+  breadcrumbs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: breadcrumbs.map((item, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          name: item.name,
+          item: new URL(item.href, SITE.siteUrl).toString(),
+        })),
+      }
+    : null;
+
+const extraSchemas = Array.isArray(jsonLd) ? jsonLd : jsonLd ? [jsonLd] : [];
+const allSchemas = [
+  organizationSchema,
+  ...(breadcrumbSchema ? [breadcrumbSchema] : []),
+  ...extraSchemas,
+];
+---
+
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalUrl} />
+<meta
+  name="robots"
+  content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+/>
+
+<meta property="og:site_name" content={`${SITE.brandName} — ${SITE.legalName}`} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:locale" content="en_US" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+
+{
+  allSchemas.map((schema) => (
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  ))
+}
