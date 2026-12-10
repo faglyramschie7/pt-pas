@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Common questions — overlapping sapphire and amber glass dialogue bubbles</title>
+  <defs>
+    <linearGradient id="sapphire" x1=".08" y1=".1" x2=".92" y2=".95">
+      <stop stop-color="#B9E4FF" stop-opacity=".94"/><stop offset=".22" stop-color="#60A5FA" stop-opacity=".88"/><stop offset=".5" stop-color="#1E4FB3" stop-opacity=".96"/><stop offset=".76" stop-color="#3B72DE" stop-opacity=".94"/><stop offset="1" stop-color="#8EDCFF" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="blue-edge" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#ECF8FF"/><stop offset=".18" stop-color="#B6D7FF" stop-opacity=".85"/><stop offset=".4" stop-color="#3F6BBB" stop-opacity=".9"/><stop offset=".66" stop-color="#AED6FF" stop-opacity=".92"/><stop offset=".83" stop-color="#355DB8"/><stop offset="1" stop-color="#D6F5FF"/>
+    </linearGradient>
+    <linearGradient id="blue-depth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76BAF6"/><stop offset=".45" stop-color="#1E4FB3"/><stop offset=".75" stop-color="#294CA6"/><stop offset="1" stop-color="#85CAFF"/></linearGradient>
+    <linearGradient id="amber" x1=".05" y1="0" x2=".95" y2="1">
+      <stop stop-color="#FFE9CC"/><stop offset=".24" stop-color="#FFD09D" stop-opacity=".94"/><stop offset=".5" stop-color="#EE8D28" stop-opacity=".92"/><stop offset=".78" stop-color="#C9640C" stop-opacity=".96"/><stop offset="1" stop-color="#FFBD66"/>
+    </linearGradient>
+    <linearGradient id="amber-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6E7"/><stop offset=".3" stop-color="#FFD09D"/><stop offset=".56" stop-color="#C9640C"/><stop offset=".78" stop-color="#FFB35D"/><stop offset="1" stop-color="#FFF1D9"/></linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F1F8FF" stop-opacity=".98"/><stop offset=".65" stop-color="#BDDCF9" stop-opacity=".96"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="shine" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="white" stop-opacity=".75"/><stop offset=".35" stop-color="#EAF7FF" stop-opacity=".25"/><stop offset=".65" stop-color="white" stop-opacity="0"/></linearGradient>
+    <radialGradient id="cyan"><stop stop-color="#B1F3FF" stop-opacity=".9"/><stop offset=".4" stop-color="#6DD5FF" stop-opacity=".5"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold"><stop stop-color="#FFF4CD" stop-opacity=".92"/><stop offset=".4" stop-color="#FFD09D" stop-opacity=".6"/><stop offset="1" stop-color="#EE8D28" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#275DB8" flood-opacity=".17"/><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#275DB8" flood-opacity=".12"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+    <clipPath id="blue-core"><path d="M32 23H72C84 23 92 30 92 41V57C92 68 85 75 73 75H47L36 83 37 74H32C22 74 17 67 17 56V42C17 30 22 23 32 23Z"/></clipPath>
+    <clipPath id="amber-core"><path d="M73 65H95C106 65 112 70 112 79V87C112 95 107 100 97 100H96L98 106 89 101H74C64 101 58 97 58 88V79C58 70 63 65 73 65Z"/></clipPath>
+  </defs>
+  <!-- Sapphire dialogue sculpture: a separate extruded edge and refractive face. -->
+  <g filter="url(#shadow)">
+    <g transform="rotate(-9 55 50)" stroke-linejoin="round">
+      <path d="M31 17H73C88 17 98 26 98 40V58C98 72 88 81 74 81H49L29 94 31 79C18 77 11 69 11 56V42C11 27 18 17 31 17Z" transform="translate(2 3)" fill="url(#blue-depth)"/>
+      <path d="M31 17H73C88 17 98 26 98 40V58C98 72 88 81 74 81H49L29 94 31 79C18 77 11 69 11 56V42C11 27 18 17 31 17Z" fill="url(#blue-edge)" stroke="#E5F5FF" stroke-opacity=".9" stroke-width=".8"/>
+      <path d="M32 23H72C84 23 92 30 92 41V57C92 68 85 75 73 75H47L36 83 37 74H32C22 74 17 67 17 56V42C17 30 22 23 32 23Z" fill="url(#sapphire)" stroke="#315CB7" stroke-opacity=".6" stroke-width=".9"/>
+      <g clip-path="url(#blue-core)">
+        <ellipse cx="30" cy="34" rx="28" ry="33" fill="url(#cyan)" opacity=".85"/>
+        <ellipse cx="81" cy="69" rx="27" ry="25" fill="url(#cyan)" opacity=".8"/>
+        <path d="M16 23H94V40C72 50 42 44 17 61Z" fill="url(#shine)"/>
+        <path d="M23 63C43 78 70 77 88 58" stroke="#A3EBFF" stroke-opacity=".28" stroke-width="3" filter="url(#soft)"/>
+      </g>
+      <path d="M15 43V40C15 28 21 21 33 21H66" stroke="white" stroke-opacity=".9" stroke-width="1" stroke-linecap="round"/>
+      <path d="M92 53V58C92 70 85 76 74 76" stroke="#C5F3FF" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+      <path d="m32 87 13-9" stroke="#C6E9FF" stroke-opacity=".7" stroke-width=".8" stroke-linecap="round"/>
+      <path d="M34 44H71" stroke="url(#white)" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M34 54H58" stroke="url(#white)" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
+    </g>
+    <!-- Warm foreground bubble; the blue overlap remains visible around its rim. -->
+    <g transform="rotate(5 85 84)" stroke-linejoin="round">
+      <path d="M72 60H95C109 60 117 67 117 79V87C117 98 110 104 101 105L105 116 88 106H73C60 106 53 99 53 88V79C53 67 60 60 72 60Z" transform="translate(1 2)" fill="url(#amber-edge)"/>
+      <path d="M72 60H95C109 60 117 67 117 79V87C117 98 110 104 101 105L105 116 88 106H73C60 106 53 99 53 88V79C53 67 60 60 72 60Z" fill="url(#amber-edge)" stroke="#FFF1D9" stroke-opacity=".85" stroke-width=".7"/>
+      <path d="M73 65H95C106 65 112 70 112 79V87C112 95 107 100 97 100H96L98 106 89 101H74C64 101 58 97 58 88V79C58 70 63 65 73 65Z" fill="url(#amber)" stroke="#C9640C" stroke-opacity=".4" stroke-width=".7"/>
+      <g clip-path="url(#amber-core)">
+        <ellipse cx="70" cy="69" rx="25" ry="21" fill="url(#gold)"/>
+        <path d="M58 65H112V77C94 83 75 76 58 88Z" fill="url(#shine)"/>
+        <ellipse cx="105" cy="98" rx="22" ry="15" fill="url(#gold)" opacity=".6"/>
+      </g>
+      <path d="M56 80V78C56 68 62 63 73 63H92" stroke="white" stroke-opacity=".9" stroke-width=".9" stroke-linecap="round"/>
+      <path d="M112 87C112 97 106 101 97 101" stroke="#FFE9B7" stroke-opacity=".85" stroke-width="1" stroke-linecap="round"/>
+      <path d="m95 106 7 6" stroke="#FFF0D4" stroke-opacity=".65" stroke-width=".8" stroke-linecap="round"/>
+      <g fill="url(#white)" stroke="#FFF9ED" stroke-opacity=".8" stroke-width=".5">
+        <circle cx="73" cy="83" r="3"/>
+        <circle cx="85" cy="83" r="3"/>
+        <circle cx="97" cy="83" r="3"/>
+      </g>
+    </g>
+  </g>
+</svg>

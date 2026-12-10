@@ -6,7 +6,7 @@ export interface Props {
 
 const { variant = 'dark', size = 'md' } = Astro.props;
 const isLightOnDark = variant === 'light';
-const iconDim = size === 'sm' ? 'h-8 w-8' : 'h-10 w-10';
+const iconDim = size === 'sm' ? 'h-9 w-9' : 'h-10 w-10';
 const titleClass = size === 'sm' ? 'text-xl' : 'text-2xl';
 ---
 
@@ -21,45 +21,45 @@ const titleClass = size === 'sm' ? 'text-xl' : 'text-2xl';
       cx="32"
       cy="32"
       r="29"
-      fill={isLightOnDark ? '#0A1E3D' : '#FFFFFF'}
-      stroke={isLightOnDark ? '#D9AD5B' : '#0A1E3D'}
-      stroke-width="2.5"
+      fill={isLightOnDark ? '#0C1F3E' : '#FFFFFF'}
+      stroke={isLightOnDark ? '#EE8D28' : '#0C1F3E'}
+      stroke-width="2.6"
     />
     <rect
       x="17"
       y="34"
       width="6"
       height="14"
-      rx="1"
-      fill={isLightOnDark ? '#F7F5F0' : '#0A1E3D'}
+      rx="1.5"
+      fill={isLightOnDark ? '#FFFFFF' : '#0C1F3E'}
     />
     <rect
       x="27"
       y="27"
       width="6"
       height="21"
-      rx="1"
-      fill={isLightOnDark ? '#F7F5F0' : '#0A1E3D'}
+      rx="1.5"
+      fill={isLightOnDark ? '#FFFFFF' : '#0C1F3E'}
     />
     <rect
       x="37"
       y="20"
       width="6"
       height="28"
-      rx="1"
-      fill={isLightOnDark ? '#F7F5F0' : '#0A1E3D'}
+      rx="1.5"
+      fill={isLightOnDark ? '#FFFFFF' : '#0C1F3E'}
     />
     <path
       d="M14 35L28 24L35 28L49 14"
-      stroke="#C48B28"
-      stroke-width="3.2"
+      stroke="#EE8D28"
+      stroke-width="3.4"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
     <path
       d="M41.5 14H49V21.5"
-      stroke="#C48B28"
-      stroke-width="3.2"
+      stroke="#EE8D28"
+      stroke-width="3.4"
       stroke-linecap="round"
       stroke-linejoin="round"
     />
@@ -73,8 +73,8 @@ const titleClass = size === 'sm' ? 'text-xl' : 'text-2xl';
       PAS
     </span>
     <span
-      class={`mt-0.5 text-[9px] font-semibold tracking-[0.22em] uppercase ${
-        isLightOnDark ? 'text-gold-300' : 'text-ink-600'
+      class={`mt-0.5 text-[9px] font-bold tracking-[0.22em] uppercase ${
+        isLightOnDark ? 'text-orange-400' : 'text-ink-500'
       }`}
     >
       Consultancy

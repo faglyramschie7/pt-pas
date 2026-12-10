@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import LiquidGradient from '../components/LiquidGradient.astro';
 ---
 
 <BaseLayout
@@ -9,23 +8,22 @@ import LiquidGradient from '../components/LiquidGradient.astro';
   canonicalPath="/404/"
   noindex={true}
 >
-  <section class="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-    <div class="sauren-mesh mx-auto max-w-[1360px] px-6 py-20 text-center text-white sm:px-12">
-      <LiquidGradient variant="hero" class="z-[1]" />
-      <div class="relative z-10">
-        <h1 class="font-serif text-4xl font-medium tracking-tight sm:text-5xl">Page not found</h1>
-        <p class="mt-4 text-base text-slate-300">
-          The page you’re looking for doesn’t exist or has moved.
-        </p>
-        <div class="mt-8">
-          <a
-            href="/"
-            class="group inline-flex items-center gap-3 rounded-[6px] bg-gold-500 py-2 pr-2 pl-5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
-          >
-            <span>Back to home</span>
-            <span class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-navy-950 text-gold-300" aria-hidden="true">→</span>
-          </a>
-        </div>
+  <section class="px-5 py-20 sm:px-8 sm:py-28">
+    <div class="mx-auto max-w-2xl rounded-2xl bg-stone-50 p-10 text-center sm:p-14">
+      <h1 class="text-4xl font-medium tracking-tight text-navy-950 sm:text-5xl">Page not found</h1>
+      <p class="mt-4 text-base text-ink-500">
+        The page you’re looking for doesn’t exist or has moved.
+      </p>
+      <div class="mt-8">
+        <a
+          href="/"
+          class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
+        >
+          <span>Back to home</span>
+          <span class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white" aria-hidden="true">
+            →
+          </span>
+        </a>
       </div>
     </div>
   </section>

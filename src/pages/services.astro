@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
 import { SITE } from '../data/site';
 
 const breadcrumbs = [
@@ -28,20 +29,20 @@ const serviceSchema = {
 ---
 
 <BaseLayout
-  title="Services — Forex Education & Consultancy"
-  description="Forex Education, 1-on-1 Consultancy, and Advanced Strategy services from PT Pancarona Amerta Strategy in Jakarta and online."
+  title="Programs & Services | Training, CWPA, AI Modul & Money Manager"
+  description="Training (Basic & Intermediate/Advance), Persiapan CWPA, AI Modul Training, and Money Manager Skills Program from PT Pancarona Amerta Strategy."
   canonicalPath="/services/"
   breadcrumbs={breadcrumbs}
   jsonLd={serviceSchema}
 >
   <PageHero
-    title="Services"
-    subtitle="Three focused ways to work with us, available in person at Sudirman 7.8 or online."
+    title="Programs & Training Tracks"
+    subtitle="Four structured education, certification, AI tooling, and portfolio skill tracks available in Jakarta or online."
     breadcrumbs={breadcrumbs}
   />
 
-  <section class="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
-    <div class="mx-auto max-w-[1360px] divide-y divide-sand-250 bg-sand-25 px-6 py-12 sm:px-12 sm:py-16">
+  <section class="bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-[1320px] divide-y divide-stone-200">
       {
         SITE.services.map((service, idx) => (
           <article
@@ -51,7 +52,7 @@ const serviceSchema = {
             }`}
           >
             <div class="lg:col-span-6">
-              <div class="overflow-hidden bg-navy-950">
+              <div class="overflow-hidden rounded-2xl bg-stone-100">
                 <img
                   src={service.image}
                   alt={service.imageAlt}
@@ -63,27 +64,48 @@ const serviceSchema = {
               </div>
             </div>
 
-            <div class="lg:col-span-6">
-              <h2 class="font-serif text-3xl font-medium text-navy-900">{service.title}</h2>
-              <p class="mt-4 text-base leading-relaxed text-ink-600">{service.details}</p>
+            <div class="lg:col-span-6 lg:px-4">
+              <span class="text-sm font-semibold text-orange-500">{service.num}</span>
+              <h2 class="mt-2 text-3xl font-medium tracking-tight text-navy-950">{service.title}</h2>
+              <p class="mt-3 text-base leading-relaxed text-ink-500">{service.details}</p>
 
-              <ul class="mt-6 space-y-2.5 text-sm text-navy-900">
-                {service.points.map((point) => (
-                  <li class="flex items-start gap-3">
-                    <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" aria-hidden="true" />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
+              {service.groups ? (
+                <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                  {service.groups.map((grp) => (
+                    <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+                      <p class="text-xs font-semibold tracking-wider text-orange-600 uppercase">
+                        {grp.label}
+                      </p>
+                      <ul class="mt-2.5 space-y-2 text-sm text-navy-950">
+                        {grp.items.map((item) => (
+                          <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul class="mt-6 space-y-2.5 text-sm text-navy-950">
+                  {service.points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
 
               <div class="mt-8">
                 <a
-                  href="/contact/"
-                  class="group inline-flex items-center gap-3 rounded-[6px] bg-navy-900 py-2 pr-2 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
+                  href={`/contact/?program=${encodeURIComponent(service.title)}`}
+                  class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
                 >
-                  <span>Inquire about {service.title.toLowerCase()}</span>
+                  <span>Inquire about {service.shortTitle}</span>
                   <span
-                    class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover:bg-gold-400"
+                    class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
                     aria-hidden="true"
                   >
                     →
@@ -96,4 +118,6 @@ const serviceSchema = {
       }
     </div>
   </section>
+
+  <EcosystemSection />
 </BaseLayout>

@@ -1,10 +1,10 @@
 ---
 export interface Props {
-  variant?: 'dissolve' | 'card' | 'hero';
+  variant?: 'mekari' | 'dissolve' | 'card' | 'dark' | 'sahabat';
   class?: string;
 }
 
-const { variant = 'dissolve', class: className = '' } = Astro.props;
+const { variant = 'mekari', class: className = '' } = Astro.props;
 ---
 
 <canvas
@@ -24,13 +24,12 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
     }
   `;
 
-  // Slow, silky domain-warped liquid shader: Dark Royal Blue + Light Warm Orange + Crisp White (zero black, zero mud)
   const FRAG_SRC = `
     precision highp float;
     varying vec2 v_uv;
     uniform float u_time;
     uniform vec2 u_res;
-    uniform float u_mode; // 0.0 = dissolve, 1.0 = card, 2.0 = hero
+    uniform float u_mode; // 0.0 = mekari hero, 1.0 = dissolve (pas.crosswing.app), 2.0 = dark
 
     float hash(vec2 p) {
       p = fract(p * vec2(123.34, 456.21));
@@ -61,20 +60,35 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
       return v;
     }
 
-    // Multi-stop luxury color ramp routed through luminous white so Dark Blue + Light Orange stay pure and never turn muddy
-    vec3 paletteRamp(float x) {
-      vec3 cDeepBlue   = vec3(0.039, 0.129, 0.310); // #0A214F rich dark royal blue (never black)
-      vec3 cRoyalBlue  = vec3(0.094, 0.278, 0.596); // #184798 luminous royal blue
-      vec3 cSoftSky    = vec3(0.855, 0.906, 0.985); // #DAE7FB airy ice-white bridge
+    // True breezy sky-blue -> pure white -> soft light apricot-orange for the light hero
+    vec3 heroRamp(float x) {
+      vec3 cSkyBlue    = vec3(0.490, 0.827, 0.988); // #7DD3FC bright sky blue
+      vec3 cPaleSky    = vec3(0.729, 0.902, 0.992); // #BAE6FD soft pale sky blue
       vec3 cWhite      = vec3(1.000, 1.000, 1.000); // #FFFFFF pure crisp white
-      vec3 cSoftPeach  = vec3(1.000, 0.815, 0.625); // #FFD09F luminous light apricot-orange
-      vec3 cWarmOrange = vec3(0.955, 0.610, 0.285); // #F49B49 soft light orange
+      vec3 cSoftPeach  = vec3(1.000, 0.875, 0.745); // #FFDFBE soft warm peach
+      vec3 cLightOrang = vec3(0.992, 0.729, 0.455); // #FDBA74 breezy light orange
 
-      vec3 col = mix(cDeepBlue, cRoyalBlue, smoothstep(0.00, 0.34, x));
-      col = mix(col, cSoftSky, smoothstep(0.30, 0.54, x));
-      col = mix(col, cWhite, smoothstep(0.48, 0.66, x));
-      col = mix(col, cSoftPeach, smoothstep(0.62, 0.82, x));
-      col = mix(col, cWarmOrange, smoothstep(0.78, 0.96, x));
+      vec3 col = mix(cSkyBlue, cPaleSky, smoothstep(0.00, 0.36, x));
+      col = mix(col, cWhite, smoothstep(0.32, 0.56, x));
+      col = mix(col, cSoftPeach, smoothstep(0.54, 0.78, x));
+      col = mix(col, cLightOrang, smoothstep(0.74, 0.98, x));
+      return col;
+    }
+
+    // Balanced 50/50 Dark-Royal Blue <-> Crisp White <-> Warm Light Orange ramp
+    vec3 paletteRamp(float x) {
+      vec3 cDeepBlue   = vec3(0.039, 0.129, 0.310); // #0A214F rich dark royal blue
+      vec3 cRoyalBlue  = vec3(0.115, 0.315, 0.660); // #1D50A8 luminous royal blue
+      vec3 cSoftSky    = vec3(0.840, 0.900, 0.985); // #D6E6FB airy ice-white bridge
+      vec3 cWhite      = vec3(1.000, 1.000, 1.000); // #FFFFFF pure crisp white
+      vec3 cSoftPeach  = vec3(1.000, 0.815, 0.615); // #FFD09D luminous light apricot-orange
+      vec3 cWarmOrange = vec3(0.955, 0.565, 0.225); // #F49039 vibrant light orange
+
+      vec3 col = mix(cDeepBlue, cRoyalBlue, smoothstep(0.00, 0.24, x));
+      col = mix(col, cSoftSky, smoothstep(0.22, 0.42, x));
+      col = mix(col, cWhite, smoothstep(0.38, 0.50, x));
+      col = mix(col, cSoftPeach, smoothstep(0.50, 0.68, x));
+      col = mix(col, cWarmOrange, smoothstep(0.66, 0.92, x));
       return col;
     }
 
@@ -83,7 +97,6 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
       float aspect = u_res.x / max(u_res.y, 1.0);
       vec2 p = vec2(uv.x * aspect * 0.78, uv.y * 1.05);
 
-      // Calm, slow, meditative motion (~3.6x slower than before)
       float t = u_time * 0.23;
 
       vec2 q = vec2(
@@ -100,43 +113,99 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
       float silk = fbm(p * 1.35 + 2.5 * r - vec2(t * 0.32, t * 0.24));
       float fluid = mix(silk, wave, 0.46);
 
-      // Diagonal spatial bias: upper-left stays rich Dark Blue for white text legibility;
-      // center-right & lower zones open into Crisp White + Light Orange liquid folds
-      float diag = uv.x * 0.62 + (1.0 - uv.y) * 0.58;
+      vec3 cWhite      = vec3(1.000, 1.000, 1.000);
+      vec3 cDeepNavy   = vec3(0.047, 0.122, 0.243);
+      vec3 cMistNavy   = vec3(0.675, 0.760, 0.885);
+      vec3 cSoftNavy   = vec3(0.420, 0.535, 0.725);
+      vec3 cSoftPeach  = vec3(1.000, 0.855, 0.715);
+      vec3 cWarmOrange = vec3(0.955, 0.635, 0.330);
 
-      vec3 cWhite = vec3(1.0, 1.0, 1.0);
-      vec3 cDeepBlue = vec3(0.039, 0.129, 0.310);
-      vec3 col;
+      vec3 col = cWhite;
 
       if (u_mode < 0.5) {
-        // MODE 0: Strategy Split — Dark Blue upper-left -> flowing Light Orange & White silk -> melts into pure White at bottom
-        float rampPos = clamp(diag * 0.68 + (fluid - 0.35) * 0.62, 0.0, 1.0);
-        // Keep left-upper copy zone anchored in rich Dark Blue so white bullets & headline stay 100% readable
-        float textAnchor = smoothstep(0.18, 0.78, uv.x * 0.85 + (1.0 - uv.y) * 0.65);
-        rampPos *= (0.28 + 0.72 * textAnchor);
+        // MODE 0: Balanced 50/50 Royal/Sky Blue <-> White <-> Warm Light Orange liquid silk with curved top & bottom
+        vec3 cHeroBlue   = vec3(0.095, 0.265, 0.615); // #18449D clean royal blue
+        vec3 cHeroSky    = vec3(0.320, 0.575, 0.955); // #5293F4 luminous sky-royal blue
+        vec3 cSoftSky    = vec3(0.855, 0.915, 0.990); // #DAE9FC ice-white bridge
+        vec3 cSoftPeach  = vec3(1.000, 0.825, 0.635); // #FFD2A2 luminous light apricot
+        vec3 cWarmOrange = vec3(0.960, 0.575, 0.235); // #F5933C warm light orange
+
+        // Centered 50/50 diagonal coordinate (left half = blue, center = white, right half = orange)
+        float diag = uv.x * 0.68 + (1.0 - uv.y) * 0.32;
+        float rampPos = clamp(diag + (fluid - 0.50) * 0.56, 0.0, 1.0);
+
+        vec3 silkCol = mix(cHeroBlue, cHeroSky, smoothstep(0.00, 0.24, rampPos));
+        silkCol = mix(silkCol, cSoftSky, smoothstep(0.22, 0.42, rampPos));
+        silkCol = mix(silkCol, cWhite, smoothstep(0.38, 0.50, rampPos));
+        silkCol = mix(silkCol, cSoftPeach, smoothstep(0.50, 0.68, rampPos));
+        silkCol = mix(silkCol, cWarmOrange, smoothstep(0.66, 0.92, rampPos));
+
+        // Top circular curvature: crisp white behind headline & buttons, curving into liquid silk right below them
+        float cx = (uv.x - 0.5) * 1.9;
+        float topArch = 0.60 + 0.16 * (cx * cx) + (r.y - 0.5) * 0.06;
+        float topMask = smoothstep(topArch + 0.08, topArch - 0.14, uv.y);
+
+        // Bottom circular curvature: smooth liquid dissolve into #FFFFFF
+        float botArch = 0.04 + 0.14 * (cx * cx) + (r.x - 0.5) * 0.06;
+        float botMask = smoothstep(botArch - 0.04, botArch + 0.16, uv.y);
+
+        col = mix(cWhite, silkCol, topMask * botMask);
+      } else if (u_mode < 1.5) {
+        // MODE 1: Independent Advice Liquid Dissolve (balanced Blue left, White silk crest, Light Orange right)
+        // Tilt the diagonal more horizontally on narrow/portrait viewports so top copy stays over royal blue
+        float portrait = 1.0 - smoothstep(0.75, 1.35, aspect);
+        float diag = uv.x * mix(0.65, 0.28, portrait) + (1.0 - uv.y) * mix(0.45, 0.88, portrait);
+        float rampPos = clamp(diag * 0.88 + (fluid - 0.42) * 0.58, 0.0, 1.0);
+        float anchorCoord = uv.x * mix(0.88, 0.28, portrait) + (1.0 - uv.y) * mix(0.52, 1.05, portrait);
+        float textAnchor = smoothstep(mix(0.14, 0.34, portrait), mix(0.72, 0.86, portrait), anchorCoord);
+        rampPos *= (0.30 + 0.70 * textAnchor);
         col = paletteRamp(rampPos);
 
-        // Organic liquid dissolve into pure #FFFFFF white across the lower third
         float edgeWarp = (r.x - 0.5) * 0.14 + sin(uv.x * 4.2 + t * 0.7) * 0.03;
-        float whiteDissolve = 1.0 - smoothstep(0.04, 0.44, uv.y + edgeWarp);
+        float whiteDissolve = max(
+          1.0 - smoothstep(0.06, 0.46, uv.y + edgeWarp),
+          1.0 - smoothstep(0.0, 0.08, uv.y)
+        );
         col = mix(col, cWhite, whiteDissolve);
-      } else if (u_mode < 1.5) {
-        // MODE 1: Bottom Asymmetric CTA Card — keep upper text zone in rich Dark Blue, bloom lower-right into Light Orange + Crisp White
+      } else if (u_mode < 2.5) {
+        // MODE 2: Bottom Asymmetric CTA Card (Dark Blue upper text zone -> Crisp White -> Warm Light Orange lower-right bloom)
+        float diag = uv.x * 0.62 + (1.0 - uv.y) * 0.58;
         float rampPos = clamp(diag * 0.72 + (fluid - 0.32) * 0.56, 0.0, 1.0);
         float upperCopyGuard = smoothstep(0.32, 0.82, (1.0 - uv.y) * 0.95 + uv.x * 0.35);
         rampPos *= (0.18 + 0.82 * upperCopyGuard);
         col = paletteRamp(rampPos);
 
-        // Luminous crisp white bloom in bottom-right corner
         float cornerDist = length(vec2(1.0 - uv.x, uv.y) * vec2(1.05, 1.25));
         float whiteCorner = 1.0 - smoothstep(0.02, 0.62, cornerDist + (r.x - 0.5) * 0.14);
         col = mix(col, cWhite, pow(whiteCorner, 1.45) * 0.92);
+      } else if (u_mode < 3.5) {
+        // MODE 3: Dark navy card with warm-orange liquid ribbon
+        vec3 colDark = mix(cDeepNavy, vec3(0.09, 0.21, 0.42), smoothstep(0.2, 0.85, fluid));
+        float ribbon = pow(smoothstep(0.50, 0.95, wave * silk * 1.45), 1.6) * smoothstep(0.15, 0.9, uv.x);
+        col = mix(colDark, cWarmOrange, ribbon * 0.45);
       } else {
-        // MODE 2: Inner Page Hero — Dark Blue left -> Light Orange & White silk glow on the right
-        float rampPos = clamp(uv.x * 0.75 + (fluid - 0.35) * 0.55, 0.0, 0.95);
-        float leftProtect = smoothstep(0.08, 0.72, uv.x);
-        rampPos *= (0.22 + 0.78 * leftProtect);
-        col = mix(cDeepBlue, paletteRamp(rampPos), 0.92);
+        // MODE 4: Bright Sahabat Trader Liquid Silk (#148398 Groove Teal -> #20AAC3 Brand Teal -> Aqua Silk -> Warm Gold #F5C77E)
+        vec3 cStDeep   = vec3(0.078, 0.514, 0.596); // #148398 rich Sahabat groove teal (never dark/black)
+        vec3 cStGroove = vec3(0.094, 0.569, 0.655); // #1891A7 medium teal
+        vec3 cStTeal   = vec3(0.125, 0.667, 0.765); // #20AAC3 primary Sahabat Trader cyan-teal
+        vec3 cStAqua   = vec3(0.290, 0.784, 0.867); // #4AC8DD vibrant sky-aqua silk
+        vec3 cStWarm   = vec3(0.961, 0.780, 0.494); // #F5C77E soft Sahabat gold
+        vec3 cStGold   = vec3(0.898, 0.608, 0.165); // #E59B2A signature gold accent
+
+        float diag = uv.x * 0.62 + (1.0 - uv.y) * 0.58;
+        float rampPos = clamp(diag * 0.74 + (fluid - 0.34) * 0.56, 0.0, 1.0);
+        float upperCopyGuard = smoothstep(0.30, 0.86, (1.0 - uv.y) * 0.94 + uv.x * 0.36);
+        rampPos *= (0.25 + 0.75 * upperCopyGuard);
+
+        vec3 stCol = mix(cStDeep, cStGroove, smoothstep(0.00, 0.25, rampPos));
+        stCol = mix(stCol, cStTeal, smoothstep(0.20, 0.52, rampPos));
+        stCol = mix(stCol, cStAqua, smoothstep(0.50, 0.72, rampPos));
+        stCol = mix(stCol, cStWarm, smoothstep(0.70, 0.88, rampPos));
+        stCol = mix(stCol, cStGold, smoothstep(0.86, 0.99, rampPos));
+
+        float cornerDist = length(vec2(1.0 - uv.x, uv.y) * vec2(1.15, 1.35));
+        float silkFold = 1.0 - smoothstep(0.02, 0.52, cornerDist + (r.x - 0.5) * 0.15);
+        col = mix(stCol, cWhite, pow(silkFold, 1.75) * 0.55);
       }
 
       float dither = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) / 255.0;
@@ -194,8 +263,17 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
     const uRes = gl.getUniformLocation(prog, 'u_res');
     const uMode = gl.getUniformLocation(prog, 'u_mode');
 
-    const variant = canvas.dataset.variant || 'dissolve';
-    const modeVal = variant === 'card' ? 1.0 : variant === 'hero' ? 2.0 : 0.0;
+    const variant = canvas.dataset.variant || 'mekari';
+    const modeVal =
+      variant === 'dissolve'
+        ? 1.0
+        : variant === 'card'
+          ? 2.0
+          : variant === 'dark'
+            ? 3.0
+            : variant === 'sahabat'
+              ? 4.0
+              : 0.0;
     gl.uniform1f(uMode, modeVal);
 
     const resize = () => {
@@ -216,13 +294,11 @@ const { variant = 'dissolve', class: className = '' } = Astro.props;
 
     let running = true;
     let rafId = 0;
-    const startOffset = modeVal * 9.4;
     const t0 = performance.now();
 
     const render = (now: number) => {
       if (!running) return;
-      const elapsed = (now - t0) * 0.001 + startOffset;
-      gl.uniform1f(uTime, elapsed);
+      gl.uniform1f(uTime, (now - t0) * 0.001 + modeVal * 9.4);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
       rafId = requestAnimationFrame(render);
     };

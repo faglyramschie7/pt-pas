@@ -11,7 +11,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout
-  title="About Us — PT Pancarona Amerta Strategy"
+  title="About Us | PT Pancarona Amerta Strategy"
   description="About PT Pancarona Amerta Strategy (PAS Consultancy), our Jakarta CBD office, and our approach to forex education and trading consultancy."
   canonicalPath="/about-us/"
   breadcrumbs={breadcrumbs}
@@ -22,17 +22,20 @@ const breadcrumbs = [
     breadcrumbs={breadcrumbs}
   />
 
-  <section class="px-5 py-12 sm:px-8 sm:py-16 lg:px-12">
-    <div class="mx-auto max-w-[1360px] bg-sand-25 px-6 py-12 sm:px-12 sm:py-16">
-      <div class="grid items-start gap-12 lg:grid-cols-12">
-        <div class="space-y-5 text-base leading-relaxed text-ink-600 lg:col-span-6">
-          <p class="font-serif text-2xl font-medium leading-snug text-navy-900">
-            Operating from Sudirman 7.8 Tower in Central Jakarta, {SITE.legalName} ({SITE.brandName})
-            delivers structured currency-market education and private trading consultancy.
+  <section class="bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-[1320px] space-y-14">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-5 text-base leading-relaxed text-ink-500 lg:col-span-6">
+          <h2 class="text-2xl font-medium tracking-tight text-navy-950 sm:text-3xl">
+            Independent forex education and private advisory from Central Jakarta.
+          </h2>
+          <p>
+            {SITE.legalName} ({SITE.brandName}) delivers structured currency-market education and
+            private trading consultancy for serious market participants.
           </p>
           <p>
             We work with private clients and developing traders who want a coherent analytical
-            process, candid feedback on their execution habits, and realistic risk limits—without
+            process, candid feedback on execution habits, and realistic risk limits without
             short-term hype or guaranteed-return claims.
           </p>
           <p>
@@ -43,7 +46,7 @@ const breadcrumbs = [
         </div>
 
         <div class="lg:col-span-6">
-          <div class="overflow-hidden bg-navy-950">
+          <div class="overflow-hidden rounded-2xl bg-stone-100">
             <img
               src="/images/office-reception.jpg"
               alt="Sudirman 7.8 Level 16 Jakarta advisory reception overlooking Central Jakarta"
@@ -55,23 +58,28 @@ const breadcrumbs = [
         </div>
       </div>
 
-      <div class="mt-16 grid gap-10 border-t border-sand-250 pt-12 md:grid-cols-3 md:divide-x md:divide-sand-250">
-        <div class="md:pr-8">
-          <h2 class="font-serif text-xl font-medium text-navy-900">Integrity</h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">01</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">Integrity</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
             Clear expectations and complete separation between market education and brokerage
             custody.
           </p>
         </div>
-        <div class="md:px-8">
-          <h2 class="font-serif text-xl font-medium text-navy-900">Risk Discipline</h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">02</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">Risk Discipline</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
             Every strategy begins by defining acceptable drawdown before evaluating upside targets.
           </p>
         </div>
-        <div class="md:pl-8">
-          <h2 class="font-serif text-xl font-medium text-navy-900">Independent Competence</h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
+
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">03</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">Independent Skill</h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
             Our goal is to equip you to interpret market conditions and execute your own plan
             confidently.
           </p>

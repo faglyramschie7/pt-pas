@@ -1,13 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EcosystemSection from '../components/EcosystemSection.astro';
 import LiquidGradient from '../components/LiquidGradient.astro';
+import EcosystemSection from '../components/EcosystemSection.astro';
+import SahabatTraderCard from '../components/SahabatTraderCard.astro';
 import { SITE } from '../data/site';
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  name: `${SITE.brandName} — ${SITE.legalName}`,
+  name: `${SITE.brandName} | ${SITE.legalName}`,
   url: SITE.siteUrl,
   inLanguage: 'en',
 };
@@ -25,102 +26,173 @@ const faqSchema = {
   })),
 };
 
-const pillars = [
+const programDecor = [
   {
-    title: 'Non-Custodial Mandate',
-    image: '/images/pillar-noncustodial.jpg',
-    imageAlt: 'Executive strategy folio and fountain pen on travertine table',
-    bullets: [
-      'Strictly educational and analytical consultancy',
-      'Zero fund pooling, custody, or account management',
-    ],
-    href: '/about-us/',
-    cta: 'Firm standards',
+    tilt: '-rotate-6',
+    shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.28)]',
   },
   {
-    title: 'Risk-First Execution',
-    image: '/images/pillar-risk.jpg',
-    imageAlt: 'Annotating structured risk tables under warm brass study light',
-    bullets: [
-      'Defined drawdown thresholds before every trade',
-      'Position sizing calibrated to account volatility',
-    ],
-    href: '/services/#consultancy',
-    cta: 'Review process',
+    tilt: 'rotate-6',
+    shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.26)]',
   },
   {
-    title: 'Sudirman CBD Presence',
-    image: '/images/pillar-jakarta.jpg',
-    imageAlt: 'Jalan Jenderal Sudirman Jakarta skyscrapers at twilight blue hour',
-    bullets: [
-      'Sudirman 7.8 Tower, Level 16, Central Jakarta',
-      'Private in-person consultations or online sessions',
-    ],
-    href: '/contact/',
-    cta: 'Visit office',
+    tilt: '-rotate-6',
+    shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.28)]',
+  },
+  {
+    tilt: 'rotate-6',
+    shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.26)]',
   },
 ];
 ---
 
 <BaseLayout
-  title="PAS Consultancy — Forex Education & Trading Consultancy Jakarta"
+  title="PAS Consultancy | Forex Education & Trading Consultancy Jakarta"
   description={SITE.description}
   canonicalPath="/"
   jsonLd={[websiteSchema, faqSchema]}
 >
-  <!-- 1. Framed Full-Bleed Architectural Hero with Ambient Office Video -->
-  <section class="px-5 pt-4 pb-10 sm:px-8 lg:px-12">
-    <div class="relative mx-auto max-w-[1360px] overflow-hidden bg-navy-950">
-      <video
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-        poster="/images/hero-jakarta.jpg"
-        aria-label="PAS Consultancy boardroom overlooking Jakarta Sudirman CBD at golden hour"
-        class="h-[520px] w-full object-cover sm:h-[580px] lg:h-[640px]"
-      >
-        <source src="/videos/hero-jakarta.mp4" type="video/mp4" />
-      </video>
+  <!-- 1. White Editorial Header + Curved Liquid Silk Stage & Framed Office Video -->
+  <section class="relative overflow-hidden bg-[#F7FAFF] px-5 pt-10 pb-16 sm:px-8 sm:pt-14 sm:pb-20">
+    <LiquidGradient variant="mekari" class="z-0" />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-b from-transparent to-[#F7FAFF]" aria-hidden="true"></div>
 
+    <div class="relative z-10 mx-auto max-w-[1120px] text-center">
+      <!-- Upper-Left Floating 3D Glass Icon (Candlesticks) -->
       <div
-        class="absolute inset-0 bg-gradient-to-tr from-navy-950/92 via-navy-950/55 to-navy-950/20"
+        data-float-left-top
         aria-hidden="true"
-      ></div>
-
-      <div class="absolute left-0 top-0 bg-sand-50 px-5 py-2.5 text-xs font-medium text-navy-900">
-        PT Pancarona Amerta Strategy · Jakarta
+        class="pointer-events-auto absolute left-2 top-2 z-20 hidden cursor-default lg:block lg:left-4 lg:top-3 xl:left-10"
+      >
+        <img
+          src="/images/icon-candlesticks.png"
+          alt=""
+          width="160"
+          height="160"
+          class="h-16 w-16 -rotate-6 object-contain drop-shadow-[0_20px_32px_rgba(217,122,24,0.26)] transition-transform duration-300 hover:scale-110 hover:rotate-0 lg:h-20 lg:w-20"
+        />
       </div>
 
-      <div class="absolute inset-x-0 bottom-0 p-6 sm:p-12 lg:p-16">
-        <div class="max-w-2xl">
-          <h1 class="font-serif text-4xl font-medium tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.75rem] lg:leading-[1.08]">
-            Forex education &amp; trading consultancy in Jakarta.
-          </h1>
-          <p class="mt-4 max-w-xl text-base leading-relaxed text-slate-200 sm:text-lg">
-            Structured training and private one-on-one guidance built around risk discipline—never
-            fund management.
-          </p>
+      <!-- Lower-Left Floating 3D Glass Icon (Shield) -->
+      <div
+        data-float-left
+        aria-hidden="true"
+        class="pointer-events-auto absolute left-0 top-[172px] z-20 hidden cursor-default md:block lg:left-6 lg:top-[192px] xl:left-12"
+      >
+        <img
+          src="/images/icon-shield.png"
+          alt=""
+          width="192"
+          height="192"
+          class="h-20 w-20 -rotate-6 object-contain drop-shadow-[0_22px_36px_rgba(12,31,62,0.26)] transition-transform duration-300 hover:scale-110 hover:rotate-0 lg:h-24 lg:w-24"
+        />
+      </div>
 
-          <div class="mt-8 flex flex-wrap items-center gap-3.5">
+      <!-- Upper-Right Floating 3D Glass Icon (Global FX) -->
+      <div
+        data-float-right-top
+        aria-hidden="true"
+        class="pointer-events-auto absolute right-2 top-2 z-20 hidden cursor-default lg:block lg:right-4 lg:top-4 xl:right-10"
+      >
+        <img
+          src="/images/icon-globe.png"
+          alt=""
+          width="160"
+          height="160"
+          class="h-16 w-16 rotate-6 object-contain drop-shadow-[0_20px_32px_rgba(12,31,62,0.24)] transition-transform duration-300 hover:scale-110 hover:rotate-0 lg:h-20 lg:w-20"
+        />
+      </div>
+
+      <!-- Lower-Right Floating 3D Glass Icon (Growth Bars) -->
+      <div
+        data-float-right
+        aria-hidden="true"
+        class="pointer-events-auto absolute right-0 top-[160px] z-20 hidden cursor-default md:block lg:right-6 lg:top-[182px] xl:right-12"
+      >
+        <img
+          src="/images/icon-bars.png"
+          alt=""
+          width="192"
+          height="192"
+          class="h-20 w-20 rotate-6 object-contain drop-shadow-[0_22px_36px_rgba(217,122,24,0.28)] transition-transform duration-300 hover:scale-110 hover:rotate-0 lg:h-24 lg:w-24"
+        />
+      </div>
+
+      <h1
+        data-hero-stagger
+        class="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-navy-950 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.08]"
+      >
+        Trade currencies with structure, not guesswork.
+      </h1>
+
+      <p
+        data-hero-stagger
+        class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg"
+      >
+        Structured forex education and private trading consultancy. Advisory only.
+      </p>
+
+      <div
+        data-hero-stagger
+        class="mt-6 flex flex-wrap items-center justify-center gap-3.5"
+      >
+        <a
+          href="/contact/"
+          class="inline-flex items-center gap-2 rounded-full bg-orange-500 px-6 py-3 text-sm font-medium text-white shadow-lg shadow-orange-500/20 transition hover:bg-orange-600"
+        >
+          <span>Book a Consultation</span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        <a
+          href="#curriculum"
+          class="inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/45 px-6 py-3 text-sm font-medium text-navy-950 shadow-sm backdrop-blur-xl transition hover:border-navy-950/30 hover:bg-white/70"
+        >
+          <span>Explore Programs</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <!-- Frosted Glass Outer Frame + Boardroom Video Stage Floating Over the Wavy Liquid Gradient -->
+      <div
+        data-hero-stagger
+        data-scroll-frame
+        class="mx-auto mt-9 max-w-[1060px] rounded-[28px] border border-white/55 bg-white/18 p-2.5 shadow-[0_16px_38px_rgba(12,31,62,0.10),inset_0_1px_1px_rgba(255,255,255,0.75)] backdrop-blur-xl sm:mt-10 sm:p-3"
+      >
+        <div class="relative overflow-hidden rounded-[22px] bg-navy-950">
+          <video
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            poster="/images/hero-meeting-1.jpg"
+            aria-label="PAS Consultancy advisors and clients in discussion at Sudirman 7.8, Jakarta"
+            class="aspect-[4/3] min-h-[260px] max-h-[480px] w-full object-cover sm:aspect-[16/9] sm:min-h-0"
+          >
+            <source src="/videos/hero-jakarta.mp4" type="video/mp4" />
+          </video>
+
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-950/50 to-navy-950/15 sm:from-navy-950/85 sm:via-navy-950/20 sm:to-transparent"
+            aria-hidden="true"
+          ></div>
+
+          <div class="absolute inset-x-0 bottom-0 flex flex-col items-start justify-between gap-3 p-5 text-left sm:flex-row sm:items-end sm:gap-4 sm:p-10">
+            <div class="max-w-lg">
+              <h2 class="text-lg font-medium leading-snug tracking-tight text-white sm:text-2xl lg:text-[1.75rem] lg:leading-snug">
+                Private advisory in Jakarta and online.
+              </h2>
+              <p class="mt-1 text-sm leading-relaxed text-white/80">
+                Trade audits, training, and risk rules tailored to your account.
+              </p>
+            </div>
             <a
               href="/services/"
-              class="group inline-flex items-center gap-3 rounded-[6px] bg-gold-500 py-2 pr-2 pl-5 text-sm font-semibold text-navy-950 transition hover:bg-gold-400"
+              class="shrink-0 inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:bg-orange-500"
             >
-              <span>Explore programs</span>
-              <span
-                class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-navy-950 text-gold-300 transition group-hover:translate-x-0.5"
-                aria-hidden="true"
-              >
-                →
-              </span>
-            </a>
-            <a
-              href="/contact/"
-              class="rounded-[6px] bg-sand-50 px-5 py-3 text-sm font-medium text-navy-900 transition hover:bg-white"
-            >
-              Book a consultation
+              <span>See how we work</span>
+              <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -128,60 +200,169 @@ const pillars = [
     </div>
   </section>
 
-  <!-- 2. Advisory & Training Programs (Replaced awkward "What we do") -->
-  <section class="px-5 py-10 sm:px-8 sm:py-16 lg:px-12">
-    <div class="mx-auto max-w-[1360px] bg-sand-25 px-6 py-12 sm:px-12 sm:py-16" data-reveal>
-      <div class="grid items-end gap-6 border-b border-sand-250/80 pb-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 class="font-serif text-3xl font-medium tracking-tight text-navy-900 sm:text-4xl lg:text-[2.65rem]">
-            Advisory &amp; Training Programs
-          </h2>
-        </div>
-        <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end lg:col-span-5">
-          <p class="max-w-sm text-sm leading-relaxed text-ink-600">
-            Tailored guidance for developing traders and experienced market participants alike.
-          </p>
-          <a
-            href="/services/"
-            class="shrink-0 inline-flex items-center gap-2 rounded-[6px] bg-sand-150 px-4 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-sand-250"
-          >
-            All programs <span aria-hidden="true">→</span>
-          </a>
-        </div>
+  <!-- Continuous Airy Cool-White Canvas with Slow Fluid Diagonal Ambient Glows -->
+  <div class="relative overflow-hidden bg-[#F7FAFF]">
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div
+        data-ambient-glow="0"
+        class="absolute -left-[10%] top-[1%] h-[540px] w-[780px] -rotate-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(96,165,250,0.32)_0%,rgba(147,197,253,0.12)_48%,transparent_72%)] blur-[85px]"
+      ></div>
+      <div
+        data-ambient-glow="1"
+        class="absolute -right-[8%] top-[8%] h-[480px] w-[700px] rotate-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.26)_0%,rgba(253,186,116,0.10)_48%,transparent_72%)] blur-[90px]"
+      ></div>
+      <div
+        data-ambient-glow="2"
+        class="absolute -right-[10%] top-[34%] h-[600px] w-[860px] -rotate-[18deg] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(59,130,246,0.28)_0%,rgba(96,165,250,0.11)_48%,transparent_72%)] blur-[95px]"
+      ></div>
+      <div
+        data-ambient-glow="3"
+        class="absolute -left-[8%] top-[48%] h-[520px] w-[720px] rotate-[14deg] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(238,141,40,0.24)_0%,rgba(253,186,116,0.09)_48%,transparent_72%)] blur-[95px]"
+      ></div>
+      <div
+        data-ambient-glow="4"
+        class="absolute -left-[10%] top-[68%] h-[540px] w-[800px] -rotate-12 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(56,189,248,0.28)_0%,rgba(96,165,250,0.11)_48%,transparent_72%)] blur-[95px]"
+      ></div>
+      <div
+        data-ambient-glow="5"
+        class="absolute -right-[6%] top-[82%] h-[520px] w-[760px] rotate-[16deg] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.24)_0%,rgba(254,215,170,0.09)_48%,transparent_72%)] blur-[95px]"
+      ></div>
+    </div>
+
+    <!-- 2. Open Editorial Manifesto + 4 Frosted Photo Cards with Protruding 3D Icons -->
+    <section class="relative z-10 px-5 py-8 sm:px-8 sm:py-10">
+      <div class="mx-auto max-w-[1320px]" data-reveal>
+      <div class="relative mx-auto max-w-3xl text-center">
+        <img
+          src="/images/sec-icon-discipline.svg"
+          alt=""
+          aria-hidden="true"
+          width="256"
+          height="256"
+          loading="lazy"
+          decoding="async"
+          class="mx-auto mb-3 block h-14 w-14 shrink-0 object-contain sm:mb-4 sm:h-16 sm:w-16"
+        />
+        <h2 class="text-3xl font-semibold tracking-[-0.03em] text-navy-950 sm:text-4xl lg:text-[2.65rem] lg:leading-[1.15]">
+          <span class="relative inline-block h-[1.32em] overflow-hidden align-bottom text-orange-500">
+            <span data-scroll-roller class="flex flex-col items-start will-change-transform">
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Risk discipline</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Trade execution</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Capital control</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Position sizing</span>
+            </span>
+          </span>{' '}
+          built for real accounts.
+        </h2>
+        <p data-scroll-fill class="mx-auto mt-3.5 max-w-xl text-base leading-relaxed font-normal sm:text-lg">
+          {
+            'Consistent trading is built on clear structure and discipline. Inside our advisory desk, market mechanics become practical risk rules you control.'
+              .split(' ')
+              .map((word) => (
+                <>
+                  <span
+                    data-scroll-fill-word
+                    style="color: rgba(8, 19, 37, 0.42);"
+                  >
+                    {word}
+                  </span>{' '}
+                </>
+              ))
+          }
+        </p>
       </div>
 
-      <div class="mt-10 grid gap-8 md:grid-cols-3">
+      <!-- 4-Pillar Editorial Photo Cards with Floating 3D Glass Icons -->
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:mt-10 sm:gap-5 lg:grid-cols-4" id="pillar-showcase" data-stagger-group>
         {
-          SITE.services.map((service) => (
-            <article class="group flex flex-col justify-between">
-              <div>
-                <a href={`/services/#${service.id}`} class="block overflow-hidden bg-navy-950">
-                  <img
-                    src={service.image}
-                    alt={service.imageAlt}
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    class="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </a>
-                <h3 class="mt-5 font-serif text-2xl font-medium leading-snug text-navy-900">
-                  <a href={`/services/#${service.id}`} class="transition hover:text-gold-600">
-                    {service.title}
-                  </a>
-                </h3>
-                <p class="mt-2.5 text-sm leading-relaxed text-ink-600">{service.summary}</p>
+          [
+            {
+              num: '01',
+              title: 'Zero custody of funds',
+              desc: 'Capital stays in your own brokerage account.',
+              image: '/images/grid-custody.jpg',
+              alt: 'Indonesian woman in a navy blazer using her own laptop at an oak desk in a sunlit Jakarta office with Monas visible in the distance',
+              iconSrc: '/images/icon-vault-key.png',
+              tilt: '-rotate-6',
+              shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
+            },
+            {
+              num: '02',
+              title: 'Structured curriculum',
+              desc: 'Clear market structure without indicator clutter.',
+              image: '/images/grid-clarity.jpg',
+              alt: 'Senior Indonesian educator explaining market structure on a glass whiteboard to two professionals with workbooks',
+              iconSrc: '/images/icon-book.png',
+              tilt: 'rotate-6',
+              shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
+            },
+            {
+              num: '03',
+              title: 'One-on-one review',
+              desc: 'Private walkthroughs of your actual trades.',
+              image: '/images/grid-personal.jpg',
+              alt: 'Senior Indonesian advisor and client sitting side-by-side reviewing a printed trade journal beside a laptop',
+              iconSrc: '/images/icon-compass.png',
+              tilt: '-rotate-6',
+              shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
+            },
+            {
+              num: '04',
+              title: 'Process over prediction',
+              desc: 'Steady execution built for long-term consistency.',
+              image: '/images/grid-steady.jpg',
+              alt: 'Indonesian trader writing in a notebook beside his laptop at a sunlit oak desk overlooking the Jakarta skyline',
+              iconSrc: '/images/icon-bars.png',
+              tilt: 'rotate-6',
+              shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
+            },
+          ].map((card, idx) => (
+            <article
+              data-stagger-item
+              class="group relative overflow-visible rounded-[18px] border border-white/90 bg-white/75 p-1.5 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/90 hover:shadow-[0_24px_52px_rgba(8,19,37,0.11)] sm:rounded-[26px] sm:p-2.5"
+            >
+              <!-- Floating 3D Glass Icon (protruding outside top-right of card) -->
+              <div
+                data-card-float={idx}
+                aria-hidden="true"
+                class="pointer-events-none absolute -top-4 right-1.5 z-20 sm:-top-7 sm:right-3"
+              >
+                <img
+                  src={card.iconSrc}
+                  alt=""
+                  width="128"
+                  height="128"
+                  class={`h-10 w-10 ${card.tilt} object-contain ${card.shadow} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-0 sm:h-16 sm:w-16`}
+                />
               </div>
-              <div class="mt-5 pt-1">
-                <a
-                  href={`/services/#${service.id}`}
-                  class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-900 transition group-hover:text-gold-600"
-                >
-                  <span>Program overview</span>
-                  <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
-                    →
-                  </span>
-                </a>
+
+              <!-- Card Photo -->
+              <div class="relative aspect-[4/3] overflow-hidden rounded-[13px] bg-stone-100 sm:rounded-[18px]">
+                <img
+                  src={card.image}
+                  alt={card.alt}
+                  width="640"
+                  height="480"
+                  loading="lazy"
+                  class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
+                  aria-hidden="true"
+                ></div>
+                <span class="absolute bottom-2 left-2 rounded-full border border-white/30 bg-navy-950/65 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white backdrop-blur-md sm:bottom-3 sm:left-3.5 sm:px-2.5 sm:text-[11px]">
+                  {card.num}
+                </span>
+              </div>
+
+              <!-- Card Copy -->
+              <div class="px-1.5 pt-2.5 pb-1.5 sm:px-3 sm:pt-4 sm:pb-3">
+                <h3 class="text-[13.5px] font-semibold leading-snug tracking-tight text-navy-950 sm:text-[1.06rem]">
+                  {card.title}
+                </h3>
+                <p class="mt-1 text-[11.5px] leading-snug text-navy-950/70 sm:mt-1.5 sm:text-[13.5px] sm:leading-relaxed">
+                  {card.desc}
+                </p>
               </div>
             </article>
           ))
@@ -190,50 +371,57 @@ const pillars = [
     </div>
   </section>
 
-  <!-- 3. Animated Deep-Navy & Gold Strategy Split Dissolving into Sand -->
-  <section class="px-5 pt-6 pb-0 sm:px-8 lg:px-12">
-    <div class="sauren-mesh mx-auto max-w-[1360px]" data-reveal>
-      <LiquidGradient variant="dissolve" class="z-[1]" />
+  <!-- 3. Signature Liquid Dark-Blue / White / Light-Orange Advisory Section (from pas.crosswing.app) -->
+  <section class="relative z-10 px-4 py-5 sm:px-6 lg:px-8">
+    <div
+      class="relative mx-auto max-w-[1320px] rounded-[28px]"
+      data-reveal
+    >
       <div
-        class="sauren-dissolve-sand pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-28 sm:h-36"
+        class="pointer-events-none absolute inset-0 z-[1] overflow-hidden rounded-[28px]"
+        style="-webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 65%, transparent 100%);"
         aria-hidden="true"
-      ></div>
+      >
+        <LiquidGradient variant="dissolve" class="z-[1]" />
+        <div
+          class="pointer-events-none absolute inset-0 z-[2] bg-[radial-gradient(ellipse_at_top_left,rgba(8,19,37,0.38)_0%,rgba(8,19,37,0.14)_42%,transparent_68%)] lg:bg-[radial-gradient(ellipse_at_top_left,rgba(8,19,37,0.52)_0%,rgba(8,19,37,0.22)_48%,transparent_74%)]"
+        ></div>
+      </div>
 
-      <div class="relative z-10 px-6 pt-14 pb-20 text-white sm:px-12 sm:pt-20 lg:px-16 lg:pb-24">
-        <div class="grid items-start gap-12 lg:grid-cols-12">
+      <div class="relative z-10 px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
           <div class="lg:col-span-6">
-            <h2 class="font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl lg:text-[2.85rem] lg:leading-[1.1]">
+            <h2 class="text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.7rem] lg:leading-[1.1]">
               Independent advice, zero custody of funds.
             </h2>
-            <p class="mt-5 max-w-lg text-base leading-relaxed text-slate-200/95">
-              Our role is strictly analytical and educational. We examine how you evaluate markets,
-              size risk, and manage drawdowns—while your capital stays untouched in your own
-              account.
+            <p class="mt-4 max-w-lg text-base leading-relaxed text-white/85">
+              Analytical guidance focused on how you size risk and manage drawdowns while your
+              capital stays in your own account.
             </p>
 
-            <ul class="mt-8 space-y-4 text-sm text-white sm:text-base">
+            <ul class="mt-6 space-y-3 text-sm text-white sm:text-base">
               <li class="flex items-start gap-3">
-                <span class="mt-2 h-2 w-2 shrink-0 bg-gold-400" aria-hidden="true"></span>
-                <span>Objective review of your historical trade journal</span>
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-xs bg-orange-400" aria-hidden="true"></span>
+                <span>Historical trade journal audit</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="mt-2 h-2 w-2 shrink-0 bg-gold-400" aria-hidden="true"></span>
-                <span>Practical risk rules built around your capital and schedule</span>
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-xs bg-orange-400" aria-hidden="true"></span>
+                <span>Tailored risk and sizing rules</span>
               </li>
               <li class="flex items-start gap-3">
-                <span class="mt-2 h-2 w-2 shrink-0 bg-gold-400" aria-hidden="true"></span>
-                <span>Scheduled follow-up sessions in Jakarta or online</span>
+                <span class="mt-2 h-2 w-2 shrink-0 rounded-xs bg-orange-400" aria-hidden="true"></span>
+                <span>Jakarta or online sessions</span>
               </li>
             </ul>
 
-            <div class="mt-9">
+            <div class="mt-7">
               <a
                 href="/about-us/"
-                class="group inline-flex items-center gap-3 rounded-[6px] bg-gold-500 py-2 pr-2 pl-5 text-sm font-semibold text-navy-950 shadow-sm transition hover:bg-gold-400"
+                class="group inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/22 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white shadow-lg shadow-navy-950/15 backdrop-blur-xl transition hover:bg-white/34"
               >
                 <span>About our firm</span>
                 <span
-                  class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-navy-950 text-gold-300 transition group-hover:translate-x-0.5"
+                  class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
                   aria-hidden="true"
                 >
                   →
@@ -241,24 +429,24 @@ const pillars = [
               </a>
             </div>
 
-            <div class="mt-14 max-w-md bg-sand-25 p-5 text-navy-900 shadow-lg shadow-navy-950/10 sm:p-6">
-              <div class="flex items-center gap-5">
+            <div class="mt-8 max-w-md rounded-2xl border border-white/60 bg-white/35 p-4 text-navy-950 shadow-[0_20px_50px_rgba(8,19,37,0.16),inset_0_1px_1px_rgba(255,255,255,0.7)] backdrop-blur-xl sm:p-5">
+              <div class="flex items-center gap-3.5 sm:gap-5">
                 <img
                   src="/images/office-tower-thumb.jpg"
                   alt="Sudirman 7.8 glass tower exterior"
                   width="160"
                   height="160"
                   loading="lazy"
-                  class="h-24 w-24 shrink-0 object-cover"
+                  class="h-20 w-20 shrink-0 rounded-xl object-cover shadow-md sm:h-24 sm:w-24"
                 />
                 <div class="min-w-0">
-                  <p class="font-serif text-lg font-medium leading-snug text-navy-900">
+                  <p class="text-base font-semibold leading-snug text-navy-950 sm:text-lg">
                     Jakarta Advisory Office
                   </p>
-                  <p class="mt-1 text-xs text-ink-600">Sudirman 7.8 Tower · Level 16</p>
+                  <p class="mt-1 text-xs text-navy-950/75">Sudirman 7.8 Tower · Level 16</p>
                   <a
                     href="/contact/"
-                    class="mt-3 inline-flex items-center gap-2 rounded-[6px] bg-sand-150 px-3.5 py-2 text-xs font-semibold text-navy-900 transition hover:bg-sand-250"
+                    class="mt-3 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/65 bg-white/45 px-3.5 py-2 text-xs font-semibold text-navy-950 backdrop-blur-md transition hover:bg-white/75 sm:px-4"
                   >
                     Book appointment <span aria-hidden="true">→</span>
                   </a>
@@ -268,7 +456,7 @@ const pillars = [
           </div>
 
           <div class="lg:col-span-6">
-            <div class="overflow-hidden bg-navy-950 shadow-2xl shadow-navy-950/35">
+            <div class="overflow-hidden rounded-2xl bg-navy-950 shadow-2xl shadow-navy-950/25">
               <img
                 src="/images/consultancy-session.jpg"
                 alt="Advisor and client reviewing trading plans in a sunlit Jakarta office"
@@ -284,146 +472,461 @@ const pillars = [
     </div>
   </section>
 
-  <!-- 4. Visual Pillars Grid -->
-  <section class="px-5 pt-0 pb-12 sm:px-8 sm:pb-16 lg:px-12">
-    <div class="mx-auto max-w-[1360px] bg-sand-25 px-6 pt-10 pb-16 sm:px-12 sm:pt-14 sm:pb-20" data-reveal>
-      <div class="grid items-end gap-8 lg:grid-cols-12">
-        <div class="lg:col-span-7">
-          <h2 class="font-serif text-3xl font-medium tracking-tight text-navy-900 sm:text-4xl lg:text-[2.65rem]">
-            How We Approach the Market
+  <!-- 4. Clear Offer Breakdown + Sudirman 7.8 Jakarta Desk Photo -->
+  <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-8">
+    <div class="mx-auto grid max-w-[1320px] items-stretch gap-5 lg:grid-cols-12" data-reveal>
+      <!-- Left: Frosted Glass Core Offer Card -->
+      <div class="relative flex flex-col justify-between rounded-[28px] border border-white/90 bg-white/75 p-7 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl sm:p-9 lg:col-span-6">
+        <div>
+          <img
+            src="/images/sec-icon-advisory.svg"
+            alt=""
+            aria-hidden="true"
+            width="256"
+            height="256"
+            loading="lazy"
+            decoding="async"
+            class="mb-3 block h-14 w-14 shrink-0 object-contain sm:mb-4 sm:h-16 sm:w-16"
+          />
+          <h2 class="text-3xl font-medium tracking-[-0.03em] text-navy-950 sm:text-4xl sm:leading-[1.12]">
+            How we work with
+            <br />
+            serious traders.
           </h2>
-        </div>
-        <div class="lg:col-span-5">
-          <p class="text-sm leading-relaxed text-ink-600 sm:text-base">
-            Every engagement follows clear institutional boundaries—separating objective education
-            from brokerage custody and short-term speculation.
+          <p class="mt-3 max-w-lg text-sm leading-relaxed text-ink-500 sm:text-[15px]">
+            Structured education and private trade reviews. No fund pooling.
           </p>
-          <div class="mt-4">
+
+          <div class="mt-7 divide-y divide-slate-200/75 border-y border-slate-200/75">
             <a
-              href="/services/"
-              class="inline-block rounded-[6px] bg-sand-150 px-4 py-2.5 text-xs font-semibold text-navy-900 transition hover:bg-sand-250"
+              href="/services/#training"
+              class="group flex items-center gap-4 rounded-xl px-2 py-4 transition hover:bg-white/60"
             >
-              Compare programs
+              <img
+                src="/images/icon-curriculum-layers.png"
+                alt=""
+                width="80"
+                height="80"
+                class="h-11 w-11 shrink-0 object-contain drop-shadow-[0_8px_14px_rgba(217,122,24,0.22)] transition-transform duration-200 group-hover:scale-105"
+              />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-[15px] font-semibold tracking-tight text-navy-950 group-hover:text-orange-500">
+                  Training (Basic &amp; Intermediate / Advance)
+                </h3>
+                <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                  Available in 1 on 1, Small Group Session, and General Admission.
+                </p>
+              </div>
+              <span class="text-sm text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-500" aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href="/services/#persiapan-cwpa"
+              class="group flex items-center gap-4 rounded-xl px-2 py-4 transition hover:bg-white/60"
+            >
+              <img
+                src="/images/icon-audit-clipboard.png"
+                alt=""
+                width="80"
+                height="80"
+                class="h-11 w-11 shrink-0 object-contain drop-shadow-[0_8px_14px_rgba(12,31,62,0.22)] transition-transform duration-200 group-hover:scale-105"
+              />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-[15px] font-semibold tracking-tight text-navy-950 group-hover:text-orange-500">
+                  Persiapan CWPA &amp; Certification
+                </h3>
+                <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                  All-inclusive Bursa, LSP PBK, TLUP, and certification tracks.
+                </p>
+              </div>
+              <span class="text-sm text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-500" aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href="/services/#ai-modul-training"
+              class="group flex items-center gap-4 rounded-xl px-2 py-4 transition hover:bg-white/60"
+            >
+              <img
+                src="/images/icon-shield.png"
+                alt=""
+                width="80"
+                height="80"
+                class="h-11 w-11 shrink-0 object-contain drop-shadow-[0_8px_14px_rgba(12,31,62,0.22)] transition-transform duration-200 group-hover:scale-105"
+              />
+              <div class="min-w-0 flex-1">
+                <h3 class="text-[15px] font-semibold tracking-tight text-navy-950 group-hover:text-orange-500">
+                  AI Modul Training &amp; Money Manager Skills
+                </h3>
+                <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
+                  AI trading tools, indicators, chatbots, and simulation competitions.
+                </p>
+              </div>
+              <span class="text-sm text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-500" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
-      </div>
 
-      <div class="mt-12 grid gap-8 md:grid-cols-3">
-        {
-          pillars.map((item) => (
-            <article class="group flex flex-col justify-between">
-              <div>
-                <a href={item.href} class="block overflow-hidden bg-navy-950">
-                  <img
-                    src={item.image}
-                    alt={item.imageAlt}
-                    width="800"
-                    height="600"
-                    loading="lazy"
-                    class="aspect-[4/3] w-full object-cover transition duration-700 ease-out group-hover:scale-[1.04]"
-                  />
-                </a>
-                <h3 class="mt-5 font-serif text-2xl font-medium text-navy-900">{item.title}</h3>
-                <ul class="mt-3.5 space-y-2 text-sm text-ink-600">
-                  {item.bullets.map((bullet) => (
-                    <li class="flex items-start gap-2.5">
-                      <span class="mt-2 h-1.5 w-1.5 shrink-0 bg-gold-500" aria-hidden="true" />
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div class="mt-6">
-                <a
-                  href={item.href}
-                  class="group/btn inline-flex items-center gap-3 rounded-[6px] bg-navy-900 py-1.5 pr-1.5 pl-4 text-xs font-medium text-white transition hover:bg-navy-800"
-                >
-                  <span>{item.cta}</span>
-                  <span
-                    class="flex h-7 w-7 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover/btn:bg-gold-400"
-                    aria-hidden="true"
-                  >
-                    →
-                  </span>
-                </a>
-              </div>
-            </article>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Asymmetric Curved Dual-Card Consultation Section (Pure PAS Consultancy) -->
-  <EcosystemSection />
-
-  <!-- 6. Frequently Asked Questions -->
-  <section class="px-5 py-8 sm:px-8 lg:px-12">
-    <div class="mx-auto max-w-[1360px] bg-sand-25 px-6 py-12 sm:px-12 sm:py-16" data-reveal>
-      <div class="grid gap-10 lg:grid-cols-12">
-        <div class="lg:col-span-4">
-          <h2 class="font-serif text-3xl font-medium tracking-tight text-navy-900">
-            Frequently Asked Questions
-          </h2>
-          <p class="mt-3 text-sm leading-relaxed text-ink-600">
-            Key details on our non-custodial mandate, curriculum structure, and Jakarta office.
-          </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href="/services/"
+            class="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-orange-500/20 transition hover:bg-orange-600"
+          >
+            <span>Explore Programs</span>
+            <span aria-hidden="true">→</span>
+          </a>
+          <a
+            href="/contact/"
+            class="inline-flex items-center gap-2 rounded-full border border-white/90 bg-white/70 px-5 py-2.5 text-sm font-medium text-navy-950 backdrop-blur-md transition hover:bg-white"
+          >
+            <span>Book a Call</span>
+          </a>
         </div>
+      </div>
 
-        <div class="lg:col-span-8">
-          <div class="divide-y divide-sand-250 border-y border-sand-250">
-            {
-              SITE.faqs.map((faq, idx) => (
-                <details open={idx === 0} class="group py-5">
-                  <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-navy-900">
-                    <span>{faq.question}</span>
-                    <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-sand-150 text-base text-navy-900 transition group-open:bg-navy-900 group-open:text-gold-400">
-                      +
-                    </span>
-                  </summary>
-                  <p class="mt-3 pr-8 text-sm leading-relaxed text-ink-600">{faq.answer}</p>
-                </details>
-              ))
-            }
+      <!-- Right: Frosted-Glass-Framed Sudirman 7.8 Photo -->
+      <div class="rounded-[30px] border border-white/90 bg-white/70 p-2.5 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl lg:col-span-6">
+        <div class="relative h-full min-h-[360px] overflow-hidden rounded-[22px] bg-navy-950 lg:min-h-[440px]">
+          <img
+            src="/images/pillar-jakarta.jpg"
+            alt="Jalan Jenderal Sudirman Jakarta skyscrapers at twilight"
+            width="1200"
+            height="900"
+            loading="lazy"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <div
+            class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
+            aria-hidden="true"
+          ></div>
+
+          <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
+            <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/45 bg-white/22 p-5 text-white shadow-[0_18px_40px_rgba(8,19,37,0.3)] backdrop-blur-xl sm:flex-row sm:items-center">
+              <div class="flex items-center gap-3.5">
+                <img
+                  src="/images/icon-jakarta-tower.png"
+                  alt=""
+                  width="80"
+                  height="80"
+                  class="h-11 w-11 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(12,31,62,0.3)]"
+                />
+                <div>
+                  <p class="text-sm font-semibold text-white">Private In-Person &amp; Online Sessions</p>
+                  <p class="text-xs text-white/80">Central Jakarta Advisory · Monday to Friday</p>
+                </div>
+              </div>
+              <a
+                href="/contact/"
+                class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:border-orange-500 hover:bg-orange-500"
+              >
+                <span>Schedule</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 7. Single Understated Ecosystem Section for Sahabat Trader (100% Cohesive Navy/Gold/Sand Palette) -->
-  <section class="px-5 pt-4 pb-20 sm:px-8 lg:px-12">
-    <div
-      class="mx-auto max-w-[1360px] border-t border-sand-250 bg-sand-25 px-6 py-10 sm:px-12 sm:py-12"
-      data-reveal
-    >
-      <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-center">
-        <div class="max-w-2xl">
-          <h2 class="font-serif text-2xl font-medium text-navy-900">
-            Retail Trading Community — {SITE.childBrand.name}
-          </h2>
-          <p class="mt-2 text-sm leading-relaxed text-ink-600">
-            {SITE.childBrand.summary}
-          </p>
-        </div>
-
-        <a
-          href={SITE.childBrand.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="group shrink-0 inline-flex items-center gap-3 rounded-[6px] bg-navy-900 py-2 pr-2 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
-        >
-          <span>Visit sahabattrader.com</span>
-          <span
-            class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover:bg-gold-400"
-            aria-hidden="true"
-          >
-            ↗
+  <!-- 5. Structured Curriculum & Advisory Scope -->
+  <section id="curriculum" class="relative z-10 scroll-mt-8 px-5 py-6 sm:px-8 sm:py-8">
+    <div class="mx-auto max-w-[1320px]" data-reveal>
+      <div class="mx-auto flex max-w-3xl flex-col items-center pb-7 text-center">
+        <img
+          src="/images/sec-icon-pillars.svg"
+          alt=""
+          aria-hidden="true"
+          width="256"
+          height="256"
+          loading="lazy"
+          decoding="async"
+          class="mx-auto mb-3 block h-14 w-14 shrink-0 object-contain sm:mb-4 sm:h-16 sm:w-16"
+        />
+        <h2 class="text-3xl font-semibold tracking-[-0.03em] text-navy-950 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
+          <span class="relative inline-block h-[1.32em] overflow-hidden align-bottom text-orange-500">
+            <span data-scroll-roller class="flex flex-col items-start will-change-transform">
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Core programs</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">CWPA prep</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">AI modules</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">Money manager</span>
+            </span>
+          </span>{' '}
+          <span class="relative inline-block h-[1.32em] overflow-hidden align-bottom text-navy-950">
+            <span data-scroll-roller="down" class="flex flex-col-reverse items-start will-change-transform">
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">for every level.</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">to get certified.</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">for custom tools.</span>
+              <span class="h-[1.32em] leading-[1.32em] overflow-hidden whitespace-nowrap">skills in practice.</span>
+            </span>
           </span>
+        </h2>
+        <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-500 sm:text-base">
+          Structured forex training, CWPA certification prep, AI trading tool development, and competitive money management simulations.
+        </p>
+        <a
+          href="/services/"
+          class="mt-5 inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-orange-500/20 transition hover:bg-orange-600"
+        >
+          <span>View All Programs</span>
+          <span aria-hidden="true">→</span>
         </a>
+      </div>
+
+      <!-- Frosted Glass Outer Frame -->
+      <div
+        data-scroll-frame
+        class="relative rounded-[24px] border border-white/85 bg-white/60 p-3 shadow-[0_18px_44px_rgba(12,31,62,0.06)] backdrop-blur-xl sm:rounded-[30px] sm:p-4"
+      >
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" data-stagger-group>
+          {
+            SITE.services.map((program, idx) => {
+              const decor = programDecor[idx % programDecor.length];
+              return (
+                <article
+                  data-stagger-item
+                  class="group relative flex flex-col overflow-visible rounded-[22px] border border-white/90 bg-white/85 p-2.5 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-white/95 hover:shadow-[0_24px_52px_rgba(8,19,37,0.11)]"
+                >
+                  <!-- Floating 3D Glass Icon -->
+                  <div
+                    data-card-float={idx + 4}
+                    aria-hidden="true"
+                    class="pointer-events-none absolute -top-5 right-2.5 z-20 sm:-top-6 sm:right-3"
+                  >
+                    <img
+                      src={program.iconSrc}
+                      alt=""
+                      width="112"
+                      height="112"
+                      class={`h-12 w-12 ${decor.tilt} object-contain ${decor.shadow} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-0 sm:h-14 sm:w-14`}
+                    />
+                  </div>
+
+                  <!-- Photo Header -->
+                  <div class="relative aspect-[16/10] overflow-hidden rounded-[16px] bg-navy-950">
+                    <img
+                      src={program.image}
+                      alt={program.imageAlt}
+                      width="640"
+                      height="400"
+                      loading="lazy"
+                      class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                    />
+                    <div
+                      class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"
+                      aria-hidden="true"
+                    ></div>
+                    <span class="absolute bottom-2.5 left-3 rounded-full border border-white/30 bg-navy-950/65 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md">
+                      {program.num}
+                    </span>
+                  </div>
+
+                  <!-- Program Details -->
+                  <div class="flex flex-1 flex-col justify-between px-2 pt-3.5 pb-2">
+                    <div>
+                      <h3 class="text-[1.05rem] font-semibold tracking-tight text-navy-950">
+                        {program.title}
+                      </h3>
+
+                      {program.groups ? (
+                        <div class="mt-3 space-y-2.5 border-t border-slate-200/75 pt-3">
+                          {program.groups.map((grp) => (
+                            <div>
+                              <p class="text-[11px] font-semibold tracking-wide text-orange-600 uppercase">
+                                {grp.label}
+                              </p>
+                              <ul class="mt-1 space-y-1 text-[12.5px] leading-snug text-navy-950/80">
+                                {grp.items.map((item) => (
+                                  <li class="flex items-start gap-2">
+                                    <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-xs bg-orange-500" aria-hidden="true" />
+                                    <span>{item}</span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <ul class="mt-3 space-y-2 border-t border-slate-200/75 pt-3 text-[12.5px] leading-snug text-navy-950/80">
+                          {program.points.map((point) => (
+                            <li class="flex items-start gap-2">
+                              <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-xs bg-orange-500" aria-hidden="true" />
+                              <span>{point}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+
+                    <div class="mt-4 border-t border-slate-200/75 pt-3">
+                      <a
+                        href={`/services/#${program.id}`}
+                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-950 transition group-hover:text-orange-500"
+                      >
+                        <span>Program details</span>
+                        <span aria-hidden="true">→</span>
+                      </a>
+                    </div>
+                  </div>
+                </article>
+              );
+            })
+          }
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- 6. Advisory Perspective -->
+  <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-8">
+    <div class="mx-auto max-w-[1320px]" data-reveal>
+      <div class="relative rounded-[30px] border border-white/85 bg-white/72 p-5 shadow-[0_16px_42px_rgba(12,31,62,0.06)] backdrop-blur-xl sm:p-7 lg:p-8">
+        <div class="grid items-center gap-8 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <div class="rounded-[24px] border border-white bg-white p-2 shadow-sm">
+              <div class="relative overflow-hidden rounded-[18px] bg-stone-100">
+                <img
+                  src="/images/service-advisory.jpg"
+                  alt="Private one-on-one trading consultation in Jakarta"
+                  width="900"
+                  height="675"
+                  loading="lazy"
+                  class="aspect-[4/3] w-full object-cover"
+                />
+                <div
+                  class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/40 via-navy-950/10 to-transparent"
+                  aria-hidden="true"
+                ></div>
+                <div class="pointer-events-none absolute inset-x-0 bottom-0 p-6 sm:p-8">
+                  <p class="text-4xl leading-[1.04] font-medium tracking-[-0.03em] text-white sm:text-5xl">
+                    Private
+                    <br />
+                    advisory.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 lg:pl-6">
+            <img
+              src="/images/sec-icon-clarity.svg"
+              alt=""
+              aria-hidden="true"
+              width="256"
+              height="256"
+              loading="lazy"
+              decoding="async"
+              class="mb-3 block h-14 w-14 shrink-0 object-contain sm:mb-4 sm:h-16 sm:w-16"
+            />
+            <h2 class="text-2xl font-semibold tracking-[-0.03em] text-navy-950 sm:text-3xl">
+              Clarity before every position.
+            </h2>
+            <blockquote class="mt-4 text-xl font-medium tracking-[-0.02em] text-navy-950/90 sm:text-2xl sm:leading-[1.3]">
+              “Consistent trading comes from sizing risk clearly so no single session undoes months
+              of discipline.”
+            </blockquote>
+            <p class="mt-4 text-sm leading-relaxed text-ink-500">
+              PT Pancarona Amerta Strategy · Private advisory &amp; forex education.
+            </p>
+            <div class="mt-7 flex flex-wrap items-center gap-3">
+              <a
+                href="/about-us/"
+                class="inline-flex items-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-medium text-white shadow-md shadow-orange-500/20 transition hover:bg-orange-600"
+              >
+                <span>Read about our firm</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a
+                href="/contact/"
+                class="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-white px-5 py-2.5 text-sm font-medium text-navy-950 transition hover:border-navy-950"
+              >
+                <span>Book a private session</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Split CTA -->
+  <EcosystemSection />
+
+  <!-- 7. FAQ -->
+  <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-8">
+    <div class="mx-auto max-w-[1320px] space-y-8" data-reveal>
+      <div class="mx-auto max-w-3xl space-y-6">
+        <div class="relative text-center">
+          <img
+            src="/images/sec-icon-faq.svg"
+            alt=""
+            aria-hidden="true"
+            width="256"
+            height="256"
+            loading="lazy"
+            decoding="async"
+            class="mx-auto mb-3 block h-14 w-14 shrink-0 object-contain sm:mb-4 sm:h-16 sm:w-16"
+          />
+          <h2 class="text-3xl font-medium tracking-[-0.03em] text-navy-950 sm:text-4xl">
+            Common Questions
+          </h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-ink-500 sm:text-base">
+            Direct answers about our non-custodial advisory.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          {
+            SITE.faqs.map((faq, idx) => (
+              <details
+                open={idx === 0}
+                class="group rounded-[22px] border border-white/90 bg-white/75 px-6 py-4 shadow-[0_10px_28px_rgba(12,31,62,0.05)] backdrop-blur-xl transition hover:bg-white/90"
+              >
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-base font-medium text-navy-950">
+                  <span>{faq.question}</span>
+                  <span
+                    class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-stone-100 text-navy-950 transition duration-200 group-open:rotate-45 group-open:bg-orange-500 group-open:text-white"
+                    aria-hidden="true"
+                  >
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                      <path d="M8 3.25v9.5M3.25 8h9.5" />
+                    </svg>
+                  </span>
+                </summary>
+                <p class="mt-3 pr-8 text-sm leading-relaxed text-ink-500">{faq.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Retail Community Ecosystem (Sahabat Trader) -->
+  <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-8">
+    <div class="mx-auto max-w-[1320px]" data-reveal>
+      <div class="mx-auto flex max-w-3xl flex-col items-center pb-7 text-center sm:pb-8">
+        <img
+          src="/images/sec-icon-community.png"
+          alt=""
+          aria-hidden="true"
+          width="256"
+          height="256"
+          loading="lazy"
+          decoding="async"
+          class="mx-auto mb-3 block h-14 w-14 shrink-0 object-contain drop-shadow-[0_14px_24px_rgba(14,123,144,0.18)] sm:mb-4 sm:h-16 sm:w-16"
+        />
+        <h2 class="text-3xl font-semibold tracking-[-0.03em] text-navy-950 sm:text-4xl lg:text-[2.5rem] lg:leading-[1.15]">
+          Our retail <span class="text-[#20AAC3]">trading community.</span>
+        </h2>
+        <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-ink-500 sm:text-base">
+          Alongside private advisory, PT Pancarona Amerta Strategy operates Sahabat Trader for shared retail learning and mentorship.
+        </p>
+      </div>
+
+      <SahabatTraderCard />
+    </div>
+  </section>
+  </div>
 </BaseLayout>

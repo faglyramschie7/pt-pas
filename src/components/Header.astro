@@ -2,133 +2,146 @@
 import { SITE } from '../data/site';
 import Logo from './Logo.astro';
 
+export interface Props {
+  variant?: 'overlay' | 'solid';
+}
+
+const { variant = 'solid' } = Astro.props;
+const isOverlay = variant === 'overlay';
 const currentPath = Astro.url.pathname;
 
+const navItems = [
+  { label: 'About', href: '/about-us/' },
+  { label: 'Services', href: '/services/' },
+  { label: 'Process', href: '/#curriculum' },
+  { label: 'Contact', href: '/contact/' },
+];
+
 const isActive = (href: string) => {
-  if (href === '/') return currentPath === '/';
+  if (href.startsWith('/#')) return false;
   return currentPath.startsWith(href);
 };
 ---
 
 <header
-  id="site-header"
-  class="sticky top-0 z-50 border-b border-sand-250/60 bg-sand-50/95 backdrop-blur-md transition-shadow duration-300"
+  class={isOverlay
+    ? 'relative z-30 w-full px-4 pt-4 sm:px-6 sm:pt-5'
+    : 'sticky top-0 z-50 border-b border-white/70 bg-white/55 shadow-[0_8px_32px_rgba(12,31,62,0.06),inset_0_-1px_0_rgba(12,31,62,0.04)] backdrop-blur-2xl backdrop-saturate-150'}
 >
-  <div class="mx-auto flex h-[74px] max-w-[1360px] items-center justify-between px-5 sm:px-8 lg:px-12">
-    <div class="flex items-center gap-10">
-      <a href="/" aria-label={`${SITE.brandName} Home`} class="shrink-0">
-        <Logo variant="dark" size="sm" />
-      </a>
+  <div
+    class={`mx-auto flex items-center justify-between ${
+      isOverlay
+        ? 'rounded-full border border-white/12 bg-navy-950/80 py-2 pr-2 pl-4 backdrop-blur-md sm:pl-5'
+        : 'h-[74px] max-w-[1320px] px-5 sm:px-8'
+    }`}
+  >
+    <a href="/" aria-label={`${SITE.brandName} Home`} class="shrink-0">
+      <Logo variant={isOverlay ? 'light' : 'dark'} size="sm" />
+    </a>
 
-      <nav aria-label="Primary Navigation" class="hidden items-center gap-1 md:flex">
-        {
-          SITE.navigation.map((item) => {
-            const active = isActive(item.href);
-            return (
-              <a
-                href={item.href}
-                aria-current={active ? 'page' : undefined}
-                class={`rounded-[5px] px-3.5 py-2 text-sm font-medium transition-colors ${
-                  active
-                    ? 'bg-sand-150 text-navy-900'
-                    : 'text-ink-600 hover:bg-sand-150/80 hover:text-navy-900'
-                }`}
-              >
-                {item.label}
-              </a>
-            );
-          })
-        }
-      </nav>
-    </div>
+    <nav aria-label="Primary Navigation" class="hidden items-center gap-8 md:flex">
+      {
+        navItems.map((item) => {
+          const active = isActive(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={active ? 'page' : undefined}
+              class={`text-sm font-normal transition-colors ${
+                isOverlay
+                  ? 'text-white/85 hover:text-white'
+                  : active
+                    ? 'font-medium text-navy-900'
+                    : 'text-ink-500 hover:text-navy-900'
+              }`}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
 
-    <div class="hidden items-center gap-4 md:flex">
+    <div class="hidden items-center md:flex">
       <a
         href="/contact/"
-        class="group inline-flex items-center gap-2.5 rounded-[6px] bg-navy-900 py-1.5 pr-1.5 pl-4 text-sm font-medium text-white transition hover:bg-navy-800"
+        class={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${
+          isOverlay
+            ? 'bg-orange-500 text-white hover:bg-orange-600'
+            : 'bg-navy-950 text-white hover:bg-navy-800'
+        }`}
       >
-        <span>Get in touch</span>
-        <span
-          class="flex h-7 w-7 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover:bg-gold-400"
-          aria-hidden="true"
-        >
-          →
-        </span>
+        <span>Book a Call</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </div>
 
     <button
-      id="mobile-menu-toggle"
+      data-menu-toggle
       type="button"
       aria-expanded="false"
-      aria-controls="mobile-menu"
       aria-label="Open menu"
-      class="inline-flex h-10 w-10 items-center justify-center rounded-[5px] border border-sand-250 text-navy-900 transition hover:bg-sand-150 md:hidden"
+      class={`inline-flex h-10 w-10 items-center justify-center rounded-full transition md:hidden ${
+        isOverlay
+          ? 'bg-white/10 text-white'
+          : 'border border-white/80 bg-white/65 text-navy-950 shadow-xs backdrop-blur-md hover:bg-white/85'
+      }`}
     >
-      <svg id="icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 17h16" />
+      <svg data-icon-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
       </svg>
-      <svg id="icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+      <svg data-icon-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
       </svg>
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-sand-250 bg-sand-50 px-5 pb-6 pt-4 md:hidden">
+  <div
+    data-mobile-drawer
+    class={`hidden px-6 pb-6 pt-3 md:hidden ${
+      isOverlay
+        ? 'mt-3 rounded-2xl border border-white/15 bg-navy-950/95 text-white backdrop-blur-md'
+        : 'border-t border-white/60 bg-white/75 text-navy-950 backdrop-blur-2xl backdrop-saturate-150'
+    }`}
+  >
     <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
-      <a href="/" class="rounded-[5px] px-3 py-2.5 text-base font-medium text-navy-900 hover:bg-sand-150">Home</a>
+      <a href="/" class="py-2.5 text-base font-medium">Home</a>
       {
-        SITE.navigation.map((item) => (
-          <a
-            href={item.href}
-            class="rounded-[5px] px-3 py-2.5 text-base font-medium text-navy-900 hover:bg-sand-150"
-          >
+        navItems.map((item) => (
+          <a href={item.href} class="py-2.5 text-base font-medium opacity-85 hover:opacity-100">
             {item.label}
           </a>
         ))
       }
     </nav>
-    <div class="mt-4 border-t border-sand-250 pt-4">
+    <div class="mt-4 border-t border-current/10 pt-3">
       <a
         href="/contact/"
-        class="flex items-center justify-between rounded-[6px] bg-navy-900 py-2 pr-2 pl-4 text-sm font-medium text-white"
+        class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-medium text-white"
       >
-        <span>Get in touch</span>
-        <span class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950">→</span>
+        <span>Book a Call</span>
+        <span aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
 </header>
 
 <script>
-  const toggle = document.getElementById('mobile-menu-toggle');
-  const menu = document.getElementById('mobile-menu');
-  const iconOpen = document.getElementById('icon-open');
-  const iconClose = document.getElementById('icon-close');
-  const header = document.getElementById('site-header');
+  document.querySelectorAll('header').forEach((headerEl) => {
+    const toggle = headerEl.querySelector('[data-menu-toggle]');
+    const drawer = headerEl.querySelector('[data-mobile-drawer]');
+    const iconOpen = headerEl.querySelector('[data-icon-open]');
+    const iconClose = headerEl.querySelector('[data-icon-close]');
 
-  if (toggle && menu && iconOpen && iconClose) {
-    toggle.addEventListener('click', () => {
-      const expanded = toggle.getAttribute('aria-expanded') === 'true';
-      toggle.setAttribute('aria-expanded', String(!expanded));
-      toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
-      menu.classList.toggle('hidden');
-      iconOpen.classList.toggle('hidden');
-      iconClose.classList.toggle('hidden');
-    });
-  }
-
-  if (header) {
-    window.addEventListener(
-      'scroll',
-      () => {
-        if (window.scrollY > 12) {
-          header.classList.add('shadow-sm');
-        } else {
-          header.classList.remove('shadow-sm');
-        }
-      },
-      { passive: true }
-    );
-  }
+    if (toggle && drawer && iconOpen && iconClose) {
+      toggle.addEventListener('click', () => {
+        const expanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', String(!expanded));
+        toggle.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
+        drawer.classList.toggle('hidden');
+        iconOpen.classList.toggle('hidden');
+        iconClose.classList.toggle('hidden');
+      });
+    }
+  });
 </script>

@@ -4,15 +4,15 @@ import { SITE } from '../data/site';
 
 <form
   id="pas-contact-form"
-  class="space-y-6"
+  class="space-y-5"
   data-email={SITE.email}
   data-whatsapp={SITE.whatsappHref}
   novalidate
 >
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="contact-name" class="block text-sm font-medium text-navy-900">
-        Name <span class="text-gold-600">*</span>
+      <label for="contact-name" class="block text-sm font-medium text-navy-950">
+        Full name <span class="text-orange-500">*</span>
       </label>
       <input
         id="contact-name"
@@ -21,13 +21,13 @@ import { SITE } from '../data/site';
         required
         autocomplete="name"
         placeholder="Budi Santoso"
-        class="mt-2 w-full rounded-xs border border-sand-250 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition focus:border-navy-900 focus:outline-none"
+        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
       />
     </div>
 
     <div>
-      <label for="contact-email" class="block text-sm font-medium text-navy-900">
-        Email <span class="text-gold-600">*</span>
+      <label for="contact-email" class="block text-sm font-medium text-navy-950">
+        Email address <span class="text-orange-500">*</span>
       </label>
       <input
         id="contact-email"
@@ -36,15 +36,15 @@ import { SITE } from '../data/site';
         required
         autocomplete="email"
         placeholder="budi@company.co.id"
-        class="mt-2 w-full rounded-xs border border-sand-250 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition focus:border-navy-900 focus:outline-none"
+        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
       />
     </div>
   </div>
 
-  <div class="grid gap-6 sm:grid-cols-2">
+  <div class="grid gap-5 sm:grid-cols-2">
     <div>
-      <label for="contact-phone" class="block text-sm font-medium text-navy-900">
-        Phone / WhatsApp
+      <label for="contact-phone" class="block text-sm font-medium text-navy-950">
+        Phone or WhatsApp
       </label>
       <input
         id="contact-phone"
@@ -52,30 +52,35 @@ import { SITE } from '../data/site';
         type="tel"
         autocomplete="tel"
         placeholder="+62 812-3456-7890"
-        class="mt-2 w-full rounded-xs border border-sand-250 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition focus:border-navy-900 focus:outline-none"
+        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
       />
     </div>
 
     <div>
-      <label for="contact-service" class="block text-sm font-medium text-navy-900">
-        Topic
+      <label for="contact-service" class="block text-sm font-medium text-navy-950">
+        Program
       </label>
       <select
         id="contact-service"
         name="service"
-        class="mt-2 w-full rounded-xs border border-sand-250 bg-white px-4 py-3 text-sm text-navy-900 transition focus:border-navy-900 focus:outline-none"
+        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 transition focus:border-orange-500 focus:bg-white focus:outline-none"
       >
-        <option value="Forex Education">Forex Education</option>
-        <option value="1-on-1 Consultancy">1-on-1 Consultancy</option>
-        <option value="Advanced Strategy">Advanced Strategy</option>
+        <option value="Training">Training (Basic / Intermediate / Advance)</option>
+        <option value="Training — Basic (1 on 1 / Small Group / General Admission)">Training — Basic</option>
+        <option value="Training — Intermediate / Advance (1 on 1 / Small Group / General Admission)">Training — Intermediate / Advance</option>
+        <option value="Persiapan CWPA">Persiapan CWPA</option>
+        <option value="Persiapan CWPA — All Include (Bursa, LSP PBK, TLUP, Sertifikasi)">Persiapan CWPA — All Include</option>
+        <option value="Persiapan CWPA — Pelatihan Persiapan Only">Persiapan CWPA — Pelatihan Persiapan Only</option>
+        <option value="AI Modul Training">AI Modul Training</option>
+        <option value="Money Manager Skills Program">Money Manager Skills Program (Trading Simulation Competition)</option>
         <option value="General Inquiry">General Inquiry</option>
       </select>
     </div>
   </div>
 
   <div>
-    <label for="contact-message" class="block text-sm font-medium text-navy-900">
-      Message <span class="text-gold-600">*</span>
+    <label for="contact-message" class="block text-sm font-medium text-navy-950">
+      Message <span class="text-orange-500">*</span>
     </label>
     <textarea
       id="contact-message"
@@ -83,37 +88,37 @@ import { SITE } from '../data/site';
       rows="4"
       required
       maxlength="600"
-      placeholder="Briefly tell us what you'd like to discuss..."
-      class="mt-2 w-full rounded-xs border border-sand-250 bg-white px-4 py-3 text-sm text-navy-900 placeholder:text-ink-400 transition focus:border-navy-900 focus:outline-none"
+      placeholder="Share your goals, trading experience, or preferred consultation format..."
+      class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
     ></textarea>
   </div>
 
   <div
     id="contact-error"
     role="alert"
-    class="hidden rounded-xs border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-800"
+    class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
   ></div>
 
   <div
     id="contact-success"
     role="status"
-    class="hidden rounded-xs border border-gold-500/40 bg-sand-50 p-4 text-sm text-navy-900"
+    class="hidden rounded-xl border border-orange-500/30 bg-orange-50 p-4 text-sm text-navy-950"
   >
-    <p class="font-medium">Ready to send. Choose how you’d like to reach us:</p>
+    <p class="font-medium">Your inquiry is ready to send:</p>
     <div class="mt-3 flex flex-wrap gap-3">
       <a
         id="contact-mailto-link"
         href={SITE.emailHref}
-        class="rounded-xs bg-navy-900 px-4 py-2 text-xs font-medium text-white transition hover:bg-navy-800"
+        class="rounded-full bg-navy-950 px-4 py-2 text-xs font-medium text-white transition hover:bg-navy-800"
       >
-        Open Email
+        Open Email App
       </a>
       <a
         id="contact-wa-link"
         href={SITE.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-xs bg-gold-500 px-4 py-2 text-xs font-semibold text-navy-950 transition hover:bg-gold-400"
+        class="rounded-full bg-orange-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-orange-600"
       >
         Send via WhatsApp ↗
       </a>
@@ -122,11 +127,11 @@ import { SITE } from '../data/site';
 
   <button
     type="submit"
-    class="group inline-flex items-center gap-3 rounded-[6px] bg-navy-900 py-2 pr-2 pl-6 text-sm font-medium text-white transition hover:bg-navy-800"
+    class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
   >
-    <span>Send message</span>
+    <span>Send Message</span>
     <span
-      class="flex h-8 w-8 items-center justify-center rounded-[4px] bg-gold-500 text-navy-950 transition group-hover:bg-gold-400"
+      class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
       aria-hidden="true"
     >
       →
@@ -136,10 +141,17 @@ import { SITE } from '../data/site';
 
 <script>
   const form = document.getElementById('pas-contact-form') as HTMLFormElement | null;
+  const serviceSelect = document.getElementById('contact-service') as HTMLSelectElement | null;
   const errorBox = document.getElementById('contact-error');
   const successBox = document.getElementById('contact-success');
   const mailtoLink = document.getElementById('contact-mailto-link') as HTMLAnchorElement | null;
   const waLink = document.getElementById('contact-wa-link') as HTMLAnchorElement | null;
+
+  const preselected = new URLSearchParams(window.location.search).get('program');
+  if (preselected && serviceSelect) {
+    const match = Array.from(serviceSelect.options).find((opt) => opt.value === preselected);
+    if (match) serviceSelect.value = match.value;
+  }
 
   if (form && errorBox && successBox && mailtoLink && waLink) {
     form.addEventListener('submit', (event) => {
@@ -163,12 +175,12 @@ import { SITE } from '../data/site';
       const targetEmail = form.dataset.email ?? 'pancaronamerta@gmail.com';
       const baseWa = form.dataset.whatsapp ?? 'https://wa.me/6281617288826';
 
-      const subject = `[PAS Consultancy] ${service} — ${name}`;
+      const subject = `[PAS Consultancy] ${service} (${name})`;
       const body = [
         `Name: ${name}`,
         `Email: ${email}`,
         `Phone: ${phone || '-'}`,
-        `Topic: ${service}`,
+        `Program: ${service}`,
         '',
         message,
       ].join('\n');

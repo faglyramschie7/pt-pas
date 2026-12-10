@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Stacked luminous amber glass planes</title>
+  <defs>
+    <linearGradient id="sapphire" x1=".08" y1=".1" x2=".92" y2=".95">
+      <stop stop-color="#B9E4FF" stop-opacity=".94"/><stop offset=".22" stop-color="#60A5FA" stop-opacity=".88"/><stop offset=".5" stop-color="#1E4FB3" stop-opacity=".96"/><stop offset=".76" stop-color="#3B72DE" stop-opacity=".94"/><stop offset="1" stop-color="#8EDCFF" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="blue-edge" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#ECF8FF"/><stop offset=".18" stop-color="#B6D7FF" stop-opacity=".85"/><stop offset=".4" stop-color="#3F6BBB" stop-opacity=".9"/><stop offset=".66" stop-color="#AED6FF" stop-opacity=".92"/><stop offset=".83" stop-color="#355DB8"/><stop offset="1" stop-color="#D6F5FF"/>
+    </linearGradient>
+    <linearGradient id="blue-depth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76BAF6"/><stop offset=".45" stop-color="#1E4FB3"/><stop offset=".75" stop-color="#294CA6"/><stop offset="1" stop-color="#85CAFF"/></linearGradient>
+    <linearGradient id="amber" x1=".05" y1="0" x2=".95" y2="1">
+      <stop stop-color="#FFE9CC"/><stop offset=".24" stop-color="#FFD09D" stop-opacity=".94"/><stop offset=".5" stop-color="#EE8D28" stop-opacity=".92"/><stop offset=".78" stop-color="#E88823" stop-opacity=".96"/><stop offset="1" stop-color="#FFBD66"/>
+    </linearGradient>
+    <linearGradient id="amber-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6E7"/><stop offset=".3" stop-color="#FFD09D"/><stop offset=".56" stop-color="#E88823"/><stop offset=".78" stop-color="#FFB35D"/><stop offset="1" stop-color="#FFF1D9"/></linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F1F8FF" stop-opacity=".98"/><stop offset=".65" stop-color="#BDDCF9" stop-opacity=".96"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="shine" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="white" stop-opacity=".75"/><stop offset=".35" stop-color="#EAF7FF" stop-opacity=".25"/><stop offset=".65" stop-color="white" stop-opacity="0"/></linearGradient>
+    <radialGradient id="cyan"><stop stop-color="#B1F3FF" stop-opacity=".9"/><stop offset=".4" stop-color="#6DD5FF" stop-opacity=".5"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold"><stop stop-color="#FFF4CD" stop-opacity=".92"/><stop offset=".4" stop-color="#FFD09D" stop-opacity=".6"/><stop offset="1" stop-color="#EE8D28" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#275DB8" flood-opacity=".17"/><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#275DB8" flood-opacity=".12"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M18 84 57 63q7-4 14 0l38 21v7L71 112q-7 4-14 0L18 91Z" fill="url(#amber-edge)" stroke="#FFF1D6" stroke-width=".7"/>
+    <path d="m20 84 38-20q6-3 12 0l36 20-37 21q-5 3-11 0Z" fill="url(#amber)"/>
+    <path d="m20 84 38-20q6-3 12 0l16 9-48 27Z" fill="url(#shine)"/>
+    <path d="m23 84 36-19q5-2 10 0l33 18m-76 6 31 17q7 4 14 0l31-18" stroke="#FFF9E6" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M63 106v6" stroke="#FFF0B7" stroke-opacity=".8" stroke-width="1.2"/>
+    <path d="M18 60 57 39q7-4 14 0l38 21v7L71 88q-7 4-14 0L18 67Z" fill="url(#amber-edge)" stroke="#FFF1D6" stroke-width=".7"/>
+    <path d="m20 60 38-20q6-3 12 0l36 20-37 21q-5 3-11 0Z" fill="url(#amber)"/>
+    <path d="m20 60 38-20q6-3 12 0l16 9-48 27Z" fill="url(#shine)"/>
+    <path d="m23 60 36-19q5-2 10 0l33 18m-76 6 31 17q7 4 14 0l31-18" stroke="#FFF9E6" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M63 82v6" stroke="#FFF0B7" stroke-opacity=".8" stroke-width="1.2"/>
+    <path d="M18 36 57 15q7-4 14 0l38 21v7L71 64q-7 4-14 0L18 43Z" fill="url(#amber-edge)" stroke="#FFF1D6" stroke-width=".7"/>
+    <path d="m20 36 38-20q6-3 12 0l36 20-37 21q-5 3-11 0Z" fill="url(#amber)"/>
+    <path d="m20 36 38-20q6-3 12 0l16 9-48 27Z" fill="url(#shine)"/>
+    <path d="m23 36 36-19q5-2 10 0l33 18m-76 6 31 17q7 4 14 0l31-18" stroke="#FFF9E6" stroke-opacity=".85" stroke-width=".9" stroke-linecap="round"/>
+    <path d="M63 58v6" stroke="#FFF0B7" stroke-opacity=".8" stroke-width="1.2"/>
+
+  </g>
+</svg>

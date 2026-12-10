@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none" role="img" aria-labelledby="title">
+  <title id="title">Luminous amber glass candlesticks and frosted rising trend</title>
+  <defs>
+    <linearGradient id="sapphire" x1=".08" y1=".1" x2=".92" y2=".95">
+      <stop stop-color="#B9E4FF" stop-opacity=".94"/><stop offset=".22" stop-color="#60A5FA" stop-opacity=".88"/><stop offset=".5" stop-color="#1E4FB3" stop-opacity=".96"/><stop offset=".76" stop-color="#3B72DE" stop-opacity=".94"/><stop offset="1" stop-color="#8EDCFF" stop-opacity=".9"/>
+    </linearGradient>
+    <linearGradient id="blue-edge" x1="0" y1="0" x2="1" y2=".85">
+      <stop stop-color="#ECF8FF"/><stop offset=".18" stop-color="#B6D7FF" stop-opacity=".85"/><stop offset=".4" stop-color="#3F6BBB" stop-opacity=".9"/><stop offset=".66" stop-color="#AED6FF" stop-opacity=".92"/><stop offset=".83" stop-color="#355DB8"/><stop offset="1" stop-color="#D6F5FF"/>
+    </linearGradient>
+    <linearGradient id="blue-depth" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#76BAF6"/><stop offset=".45" stop-color="#1E4FB3"/><stop offset=".75" stop-color="#294CA6"/><stop offset="1" stop-color="#85CAFF"/></linearGradient>
+    <linearGradient id="amber" x1=".05" y1="0" x2=".95" y2="1">
+      <stop stop-color="#FFE9CC"/><stop offset=".24" stop-color="#FFD09D" stop-opacity=".94"/><stop offset=".5" stop-color="#EE8D28" stop-opacity=".92"/><stop offset=".78" stop-color="#C9640C" stop-opacity=".96"/><stop offset="1" stop-color="#FFBD66"/>
+    </linearGradient>
+    <linearGradient id="amber-edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFF6E7"/><stop offset=".3" stop-color="#FFD09D"/><stop offset=".56" stop-color="#C9640C"/><stop offset=".78" stop-color="#FFB35D"/><stop offset="1" stop-color="#FFF1D9"/></linearGradient>
+    <linearGradient id="white" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFFFFF"/><stop offset=".35" stop-color="#F1F8FF" stop-opacity=".98"/><stop offset=".65" stop-color="#BDDCF9" stop-opacity=".96"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+    <linearGradient id="shine" x1=".1" y1="0" x2=".6" y2="1"><stop stop-color="white" stop-opacity=".75"/><stop offset=".35" stop-color="#EAF7FF" stop-opacity=".25"/><stop offset=".65" stop-color="white" stop-opacity="0"/></linearGradient>
+    <radialGradient id="cyan"><stop stop-color="#B1F3FF" stop-opacity=".9"/><stop offset=".4" stop-color="#6DD5FF" stop-opacity=".5"/><stop offset="1" stop-color="#60A5FA" stop-opacity="0"/></radialGradient>
+    <radialGradient id="gold"><stop stop-color="#FFF4CD" stop-opacity=".92"/><stop offset=".4" stop-color="#FFD09D" stop-opacity=".6"/><stop offset="1" stop-color="#EE8D28" stop-opacity="0"/></radialGradient>
+    <filter id="shadow" x="-50%" y="-40%" width="200%" height="210%" color-interpolation-filters="sRGB"><feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#275DB8" flood-opacity=".17"/><feDropShadow dx="0" dy="1" stdDeviation=".8" flood-color="#275DB8" flood-opacity=".12"/></filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2"/></filter>
+  </defs>
+  <g filter="url(#shadow)" stroke-linejoin="round">
+    <path d="M31 56v54" stroke="url(#amber-edge)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="m21 66 7-4 18 3v34l-7 4-18-3Z" fill="url(#amber-edge)" stroke="#FFE7C4" stroke-opacity=".6" stroke-width=".7"/>
+    <rect x="21" y="66" width="19" height="34" rx="4" fill="url(#amber-edge)"/>
+    <rect x="23" y="68" width="15" height="30" rx="3" fill="url(#amber)"/>
+    <path d="m24 68 5-3 13 2-5 3Z" fill="url(#white)" fill-opacity=".6"/>
+    <rect x="24" y="71" width="5" height="24" rx="2.5" fill="url(#shine)"/>
+    <path d="M22 74v20" stroke="white" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/>
+    <path d="M25 96h10" stroke="#FFEAB7" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M62 33v66" stroke="url(#amber-edge)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="m52 43 7-4 18 3v46l-7 4-18-3Z" fill="url(#amber-edge)" stroke="#FFE7C4" stroke-opacity=".6" stroke-width=".7"/>
+    <rect x="52" y="43" width="19" height="46" rx="4" fill="url(#amber-edge)"/>
+    <rect x="54" y="45" width="15" height="42" rx="3" fill="url(#amber)"/>
+    <path d="m55 45 5-3 13 2-5 3Z" fill="url(#white)" fill-opacity=".6"/>
+    <rect x="55" y="48" width="5" height="36" rx="2.5" fill="url(#shine)"/>
+    <path d="M53 51v32" stroke="white" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/>
+    <path d="M56 85h10" stroke="#FFEAB7" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M93 10v77" stroke="url(#amber-edge)" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="m83 20 7-4 18 3v57l-7 4-18-3Z" fill="url(#amber-edge)" stroke="#FFE7C4" stroke-opacity=".6" stroke-width=".7"/>
+    <rect x="83" y="20" width="19" height="57" rx="4" fill="url(#amber-edge)"/>
+    <rect x="85" y="22" width="15" height="53" rx="3" fill="url(#amber)"/>
+    <path d="m86 22 5-3 13 2-5 3Z" fill="url(#white)" fill-opacity=".6"/>
+    <rect x="86" y="25" width="5" height="47" rx="2.5" fill="url(#shine)"/>
+    <path d="M84 28v43" stroke="white" stroke-opacity=".8" stroke-width=".8" stroke-linecap="round"/>
+    <path d="M87 73h10" stroke="#FFEAB7" stroke-opacity=".85" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="m23 111 37-11 45-35m-13 1 13-1-1 13" stroke="url(#amber-edge)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m23 110 37-11 45-35m-13 1 13-1-1 13" stroke="url(#white)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
