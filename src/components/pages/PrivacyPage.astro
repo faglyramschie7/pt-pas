@@ -1,0 +1,124 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import { getSite, localizeHref, type Lang } from '../../data/site';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
+
+const homeHref = localizeHref('/', lang);
+const privacyHref = localizeHref('/privacy-policy/', lang);
+
+const breadcrumbs = [
+  { name: isId ? 'Beranda' : 'Home', href: homeHref },
+  { name: isId ? 'Kebijakan Privasi' : 'Privacy Policy', href: privacyHref },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Kebijakan Privasi' : 'Privacy Policy'}
+  description={isId
+    ? 'Kebijakan Privasi untuk PT Pancarona Amerta Strategy (PAS Consultancy).'
+    : 'Privacy Policy for PT Pancarona Amerta Strategy (PAS Consultancy).'}
+  canonicalPath={privacyHref}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    title={isId ? 'Kebijakan Privasi' : 'Privacy Policy'}
+    subtitle={isId
+      ? `Pembaruan terakhir ${site.lastUpdatedDisplay} · ${site.legalName}`
+      : `Last updated ${site.lastUpdatedDisplay} · ${site.legalName}`}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-[1320px] rounded-2xl bg-stone-50 p-6 sm:p-12">
+      <div class="max-w-3xl space-y-8 text-base leading-relaxed text-ink-500">
+        {isId ? (
+          <>
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">1. Ringkasan</h2>
+              <p class="mt-3">
+                {site.legalName} (“PAS Consultancy”) menghormati privasi Anda dan melindungi informasi
+                pribadi yang Anda berikan melalui {site.siteUrl} atau saat mengajukan pertanyaan konsultasi.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">2. Informasi yang Kami Kumpulkan</h2>
+              <p class="mt-3">
+                Saat Anda menghubungi kami, kami mengumpulkan data yang Anda berikan secara sukarela,
+                seperti nama, alamat email, nomor telepon atau WhatsApp, serta pesan Anda.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">3. Penggunaan Informasi</h2>
+              <p class="mt-3">
+                Kami menggunakan data kontak Anda semata-mata untuk menanggapi pertanyaan, menjadwalkan
+                konsultasi, dan keperluan administrasi. Kami tidak menjual atau menyewakan data pribadi
+                Anda kepada pihak ketiga.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">4. Hak Anda &amp; Kontak</h2>
+              <p class="mt-3">
+                Anda dapat meminta akses, koreksi, atau penghapusan informasi pribadi Anda dengan
+                menghubungi {site.legalName}, {site.address}, atau melalui email{' '}
+                <a href={site.emailHref} class="font-medium text-navy-950 underline underline-offset-4">
+                  {site.email}
+                </a>
+                .
+              </p>
+            </section>
+          </>
+        ) : (
+          <>
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">1. Overview</h2>
+              <p class="mt-3">
+                {site.legalName} (“PAS Consultancy”) respects your privacy and safeguards personal
+                information you share through {site.siteUrl} or during consultation inquiries.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">2. Information We Collect</h2>
+              <p class="mt-3">
+                When you contact us, we collect the details you voluntarily provide, such as your name,
+                email address, phone or WhatsApp number, and message.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">3. How We Use Information</h2>
+              <p class="mt-3">
+                We use your contact details solely to respond to inquiries, schedule consultations, and
+                maintain administrative records. We do not sell or rent personal data to third parties.
+              </p>
+            </section>
+
+            <section>
+              <h2 class="text-2xl font-medium tracking-tight text-navy-950">4. Your Rights &amp; Contact</h2>
+              <p class="mt-3">
+                You may request access to, correction of, or deletion of your personal information by
+                contacting {site.legalName}, {site.address}, or emailing{' '}
+                <a href={site.emailHref} class="font-medium text-navy-950 underline underline-offset-4">
+                  {site.email}
+                </a>
+                .
+              </p>
+            </section>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

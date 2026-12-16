@@ -1,5 +1,5 @@
 ---
-import { SITE } from '../data/site';
+import { getAlternateLangPath, getSite, type Lang } from '../data/site';
 
 export interface BreadcrumbItem {
   name: string;
@@ -13,6 +13,7 @@ export interface Props {
   noindex?: boolean;
   breadcrumbs?: BreadcrumbItem[];
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  lang?: Lang;
 }
 
 const {
@@ -22,7 +23,10 @@ const {
   noindex = false,
   breadcrumbs = [],
   jsonLd,
+  lang = 'en',
 } = Astro.props;
+
+const site = getSite(lang);
 
 const normalizedPath =
   canonicalPath === '/'
@@ -31,35 +35,37 @@ const normalizedPath =
       ? canonicalPath
       : `${canonicalPath}/`;
 
-const canonicalUrl = new URL(normalizedPath, SITE.siteUrl).toString();
-const fullTitle = title.includes(SITE.brandName) ? title : `${title} | ${SITE.brandName}`;
+const canonicalUrl = new URL(normalizedPath, site.siteUrl).toString();
+const enAlternateUrl = new URL(getAlternateLangPath(normalizedPath, 'en'), site.siteUrl).toString();
+const idAlternateUrl = new URL(getAlternateLangPath(normalizedPath, 'id'), site.siteUrl).toString();
+const fullTitle = title.includes(site.brandName) ? title : `${title} | ${site.brandName}`;
 
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'FinancialService'],
-  '@id': `${SITE.siteUrl}/#organization`,
-  name: SITE.legalName,
-  alternateName: SITE.brandName,
-  url: SITE.siteUrl,
-  description: SITE.description,
-  email: SITE.email,
-  telephone: SITE.phone,
+  '@id': `${site.siteUrl}/#organization`,
+  name: site.legalName,
+  alternateName: site.brandName,
+  url: site.siteUrl,
+  description: site.description,
+  email: site.email,
+  telephone: site.phone,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: SITE.streetAddress,
-    addressLocality: SITE.city,
-    postalCode: SITE.postalCode,
-    addressCountry: SITE.country,
+    streetAddress: site.streetAddress,
+    addressLocality: site.city,
+    postalCode: site.postalCode,
+    addressCountry: site.country,
   },
   geo: {
     '@type': 'GeoCoordinates',
-    latitude: SITE.geo.lat,
-    longitude: SITE.geo.lng,
+    latitude: site.geo.lat,
+    longitude: site.geo.lng,
   },
   subOrganization: {
     '@type': 'Organization',
-    name: SITE.childBrand.name,
-    url: SITE.childBrand.url,
+    name: site.childBrand.name,
+    url: site.childBrand.url,
   },
 };
 
@@ -72,7 +78,7 @@ const breadcrumbSchema =
           '@type': 'ListItem',
           position: idx + 1,
           name: item.name,
-          item: new URL(item.href, SITE.siteUrl).toString(),
+          item: new URL(item.href, site.siteUrl).toString(),
         })),
       }
     : null;
@@ -88,17 +94,21 @@ const allSchemas = [
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalUrl} />
+<link rel="alternate" hreflang="en" href={enAlternateUrl} />
+<link rel="alternate" hreflang="id" href={idAlternateUrl} />
+<link rel="alternate" hreflang="x-default" href={enAlternateUrl} />
 <meta
   name="robots"
   content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
 />
 
-<meta property="og:site_name" content={`${SITE.brandName} | ${SITE.legalName}`} />
+<meta property="og:site_name" content={`${site.brandName} | ${site.legalName}`} />
 <meta property="og:title" content={fullTitle} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={canonicalUrl} />
-<meta property="og:locale" content="en_US" />
+<meta property="og:locale" content={lang === 'id' ? 'id_ID' : 'en_US'} />
+<meta property="og:locale:alternate" content={lang === 'id' ? 'en_US' : 'id_ID'} />
 
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content={fullTitle} />

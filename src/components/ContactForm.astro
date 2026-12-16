@@ -1,18 +1,43 @@
 ---
-import { SITE } from '../data/site';
+import { getSite, type Lang } from '../data/site';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
 ---
 
 <form
   id="pas-contact-form"
   class="space-y-5"
-  data-email={SITE.email}
-  data-whatsapp={SITE.whatsappHref}
+  data-lang={lang}
+  data-email={site.email}
+  data-whatsapp={site.whatsappHref}
+  data-error-msg={isId
+    ? 'Mohon lengkapi nama, alamat email yang valid, dan pesan Anda.'
+    : 'Please fill in your name, a valid email, and a message.'}
+  data-sending-label={isId ? 'Mengirim...' : 'Sending...'}
+  data-submit-label={isId ? 'Kirim Pesan' : 'Send Message'}
+  data-wa-greeting={isId ? 'Halo PAS Consultancy,' : 'Hello PAS Consultancy,'}
   novalidate
 >
+  <!-- Honeypot anti-spam field -->
+  <input
+    type="text"
+    name="website"
+    tabindex="-1"
+    autocomplete="off"
+    aria-hidden="true"
+    class="hidden"
+  />
+
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
       <label for="contact-name" class="block text-sm font-medium text-navy-950">
-        Full name <span class="text-orange-500">*</span>
+        {isId ? 'Nama lengkap' : 'Full name'} <span class="text-orange-500">*</span>
       </label>
       <input
         id="contact-name"
@@ -27,7 +52,7 @@ import { SITE } from '../data/site';
 
     <div>
       <label for="contact-email" class="block text-sm font-medium text-navy-950">
-        Email address <span class="text-orange-500">*</span>
+        {isId ? 'Alamat email' : 'Email address'} <span class="text-orange-500">*</span>
       </label>
       <input
         id="contact-email"
@@ -44,7 +69,7 @@ import { SITE } from '../data/site';
   <div class="grid gap-5 sm:grid-cols-2">
     <div>
       <label for="contact-phone" class="block text-sm font-medium text-navy-950">
-        Phone or WhatsApp
+        {isId ? 'Telepon atau WhatsApp' : 'Phone or WhatsApp'}
       </label>
       <input
         id="contact-phone"
@@ -65,22 +90,27 @@ import { SITE } from '../data/site';
         name="service"
         class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 transition focus:border-orange-500 focus:bg-white focus:outline-none"
       >
-        <option value="Training">Training (Basic / Intermediate / Advance)</option>
-        <option value="Training — Basic (1 on 1 / Small Group / General Admission)">Training — Basic</option>
-        <option value="Training — Intermediate / Advance (1 on 1 / Small Group / General Admission)">Training — Intermediate / Advance</option>
+        <option value="Training">Training (Basic / Intermediate / Advance / VIP Bootcamp)</option>
+        <option value="Training: Basic">Training: Basic (1 on 1 / Small Group / General Admission)</option>
+        <option value="Training: Intermediate / Advance">Training: Intermediate / Advance</option>
+        <option value="Training: VIP Bootcamp">Training: VIP Bootcamp</option>
         <option value="Persiapan CWPA">Persiapan CWPA</option>
-        <option value="Persiapan CWPA — All Include (Bursa, LSP PBK, TLUP, Sertifikasi)">Persiapan CWPA — All Include</option>
-        <option value="Persiapan CWPA — Pelatihan Persiapan Only">Persiapan CWPA — Pelatihan Persiapan Only</option>
+        <option value="Persiapan CWPA: All Include">Persiapan CWPA: All Include (Bursa, LSP PBK, TLUP, Sertifikasi)</option>
+        <option value="Persiapan CWPA: Pelatihan Persiapan Only">Persiapan CWPA: Pelatihan Persiapan Only</option>
         <option value="AI Modul Training">AI Modul Training</option>
-        <option value="Money Manager Skills Program">Money Manager Skills Program (Trading Simulation Competition)</option>
-        <option value="General Inquiry">General Inquiry</option>
+        <option value="Money Manager Skills Program">Money Manager Skills Program</option>
+        <option value="Signal Trading">Signal Trading (Entry Level / Professional / Trade for Living)</option>
+        <option value="B2B Cooperation">B2B Cooperation</option>
+        <option value={isId ? 'Pertanyaan Umum' : 'General Inquiry'}>
+          {isId ? 'Pertanyaan Umum' : 'General Inquiry'}
+        </option>
       </select>
     </div>
   </div>
 
   <div>
     <label for="contact-message" class="block text-sm font-medium text-navy-950">
-      Message <span class="text-orange-500">*</span>
+      {isId ? 'Pesan' : 'Message'} <span class="text-orange-500">*</span>
     </label>
     <textarea
       id="contact-message"
@@ -88,7 +118,9 @@ import { SITE } from '../data/site';
       rows="4"
       required
       maxlength="600"
-      placeholder="Share your goals, trading experience, or preferred consultation format..."
+      placeholder={isId
+        ? 'Ceritakan tujuan, pengalaman trading, atau format sesi yang Anda inginkan...'
+        : 'Share your goals, trading experience, or preferred consultation format...'}
       class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
     ></textarea>
   </div>
@@ -99,37 +131,59 @@ import { SITE } from '../data/site';
     class="hidden rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800"
   ></div>
 
+  <!-- Primary Sent Confirmation -->
   <div
-    id="contact-success"
+    id="contact-sent"
+    role="status"
+    class="hidden rounded-xl border border-emerald-200 bg-emerald-50/90 p-4 text-sm text-navy-950"
+  >
+    <p class="font-semibold text-emerald-900">
+      {isId ? 'Pesan Anda telah terkirim.' : 'Your message has been sent.'}
+    </p>
+    <p class="mt-1 text-xs leading-relaxed text-emerald-800">
+      {isId
+        ? `Tim konsultasi kami di ${site.email} akan segera menghubungi Anda.`
+        : `Our advisory desk at ${site.email} will respond shortly.`}
+    </p>
+  </div>
+
+  <!-- Fallback Direct Channels (only shown if API email is not configured or fails) -->
+  <div
+    id="contact-fallback"
     role="status"
     class="hidden rounded-xl border border-orange-500/30 bg-orange-50 p-4 text-sm text-navy-950"
   >
-    <p class="font-medium">Your inquiry is ready to send:</p>
+    <p class="font-medium">
+      {isId
+        ? 'Atau kirim langsung melalui Email / WhatsApp:'
+        : 'Or send directly via Email / WhatsApp:'}
+    </p>
     <div class="mt-3 flex flex-wrap gap-3">
       <a
         id="contact-mailto-link"
-        href={SITE.emailHref}
+        href={site.emailHref}
         class="rounded-full bg-navy-950 px-4 py-2 text-xs font-medium text-white transition hover:bg-navy-800"
       >
-        Open Email App
+        {isId ? 'Kirim via Email' : 'Open Email App'}
       </a>
       <a
         id="contact-wa-link"
-        href={SITE.whatsappHref}
+        href={site.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         class="rounded-full bg-orange-500 px-4 py-2 text-xs font-medium text-white transition hover:bg-orange-600"
       >
-        Send via WhatsApp ↗
+        {isId ? 'Kirim via WhatsApp ↗' : 'Send via WhatsApp ↗'}
       </a>
     </div>
   </div>
 
   <button
+    id="contact-submit"
     type="submit"
-    class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
+    class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
   >
-    <span>Send Message</span>
+    <span id="contact-submit-label">{isId ? 'Kirim Pesan' : 'Send Message'}</span>
     <span
       class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
       aria-hidden="true"
@@ -143,7 +197,10 @@ import { SITE } from '../data/site';
   const form = document.getElementById('pas-contact-form') as HTMLFormElement | null;
   const serviceSelect = document.getElementById('contact-service') as HTMLSelectElement | null;
   const errorBox = document.getElementById('contact-error');
-  const successBox = document.getElementById('contact-success');
+  const sentBox = document.getElementById('contact-sent');
+  const fallbackBox = document.getElementById('contact-fallback');
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+  const submitLabel = document.getElementById('contact-submit-label');
   const mailtoLink = document.getElementById('contact-mailto-link') as HTMLAnchorElement | null;
   const waLink = document.getElementById('contact-wa-link') as HTMLAnchorElement | null;
 
@@ -153,11 +210,12 @@ import { SITE } from '../data/site';
     if (match) serviceSelect.value = match.value;
   }
 
-  if (form && errorBox && successBox && mailtoLink && waLink) {
-    form.addEventListener('submit', (event) => {
+  if (form && errorBox && sentBox && fallbackBox && submitBtn && submitLabel && mailtoLink && waLink) {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       errorBox.classList.add('hidden');
-      successBox.classList.add('hidden');
+      sentBox.classList.add('hidden');
+      fallbackBox.classList.add('hidden');
 
       const data = new FormData(form);
       const name = String(data.get('name') ?? '').trim();
@@ -165,15 +223,19 @@ import { SITE } from '../data/site';
       const phone = String(data.get('phone') ?? '').trim();
       const service = String(data.get('service') ?? '').trim();
       const message = String(data.get('message') ?? '').trim();
+      const website = String(data.get('website') ?? '').trim();
+      const lang = form.dataset.lang ?? 'en';
 
       if (!name || !email || !email.includes('@') || !message) {
-        errorBox.textContent = 'Please fill in your name, a valid email, and a message.';
+        errorBox.textContent =
+          form.dataset.errorMsg ?? 'Please fill in your name, a valid email, and a message.';
         errorBox.classList.remove('hidden');
         return;
       }
 
-      const targetEmail = form.dataset.email ?? 'pancaronamerta@gmail.com';
+      const targetEmail = form.dataset.email ?? 'support@pas-pt.com';
       const baseWa = form.dataset.whatsapp ?? 'https://wa.me/6281617288826';
+      const greeting = form.dataset.waGreeting ?? 'Hello PAS Consultancy,';
 
       const subject = `[PAS Consultancy] ${service} (${name})`;
       const body = [
@@ -186,9 +248,45 @@ import { SITE } from '../data/site';
       ].join('\n');
 
       mailtoLink.href = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      waLink.href = `${baseWa}?text=${encodeURIComponent(`Hello PAS Consultancy,\n\n${body}`)}`;
+      waLink.href = `${baseWa}?text=${encodeURIComponent(`${greeting}\n\n${body}`)}`;
 
-      successBox.classList.remove('hidden');
+      submitBtn.disabled = true;
+      submitLabel.textContent = form.dataset.sendingLabel ?? 'Sending...';
+
+      try {
+        const response = await fetch('/api/contact/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, phone, service, message, website, lang }),
+        });
+        const result = (await response.json().catch(() => ({}))) as {
+          ok?: boolean;
+          error?: string;
+        };
+
+        if (response.ok && result.ok) {
+          sentBox.classList.remove('hidden');
+          form.reset();
+        } else {
+          errorBox.textContent =
+            result.error ??
+            (lang === 'id'
+              ? 'Gagal mengirim email. Silakan gunakan tombol di bawah.'
+              : 'Could not send email automatically. Please use the direct option below.');
+          errorBox.classList.remove('hidden');
+          fallbackBox.classList.remove('hidden');
+        }
+      } catch {
+        errorBox.textContent =
+          lang === 'id'
+            ? 'Koneksi terputus. Silakan kirim pesan melalui tombol Email atau WhatsApp di bawah.'
+            : 'Network error. Please send your inquiry using the Email or WhatsApp buttons below.';
+        errorBox.classList.remove('hidden');
+        fallbackBox.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitLabel.textContent = form.dataset.submitLabel ?? 'Send Message';
+      }
     });
   }
 </script>

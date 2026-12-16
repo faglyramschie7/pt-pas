@@ -1,6 +1,15 @@
 ---
-import { SITE } from '../data/site';
+import { getSite, localizeHref, type Lang } from '../data/site';
 import LiquidGradient from './LiquidGradient.astro';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
+const contactHref = localizeHref('/contact/', lang);
 ---
 
 <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-9">
@@ -21,19 +30,21 @@ import LiquidGradient from './LiquidGradient.astro';
 
         <div class="relative z-10 max-w-md">
           <h2 class="text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl lg:text-[3.1rem] lg:leading-[1.08]">
-            Speak with our advisory team
+            {isId ? 'Diskusi bersama tim penasihat kami' : 'Speak with our advisory team'}
           </h2>
           <p class="mt-4 max-w-sm text-base leading-relaxed text-white/95 sm:text-[1.05rem]">
-            Book a private session in Central Jakarta or online.
+            {isId
+              ? 'Jadwalkan sesi privat di kantor Kuningan City, Jakarta Selatan atau secara online.'
+              : 'Book a private session in Kuningan City, South Jakarta or online.'}
           </p>
         </div>
 
         <div class="relative z-10 mt-10 flex flex-wrap items-center gap-3.5">
           <a
-            href="/contact/"
+            href={contactHref}
             class="group inline-flex items-center gap-3 rounded-full border border-white/75 bg-white/55 py-1.5 pr-1.5 pl-5 text-sm font-medium text-navy-950 shadow-lg shadow-navy-950/10 backdrop-blur-xl transition hover:bg-white/80"
           >
-            <span>Book a consultation</span>
+            <span>{isId ? 'Jadwalkan konsultasi' : 'Book a consultation'}</span>
             <span
               class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
               aria-hidden="true"
@@ -43,12 +54,12 @@ import LiquidGradient from './LiquidGradient.astro';
           </a>
 
           <a
-            href={SITE.whatsappHref}
+            href={site.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
             class="inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/50 px-5 py-2.5 text-sm font-medium text-navy-950 shadow-sm backdrop-blur-xl transition hover:bg-white/80"
           >
-            <span>WhatsApp advisory desk</span>
+            <span>{isId ? 'WhatsApp tim konsultasi' : 'WhatsApp advisory desk'}</span>
             <span class="text-navy-950/70" aria-hidden="true">↗</span>
           </a>
         </div>
@@ -60,7 +71,9 @@ import LiquidGradient from './LiquidGradient.astro';
       >
         <img
           src="/images/bottom-portrait.jpg"
-          alt="Private advisory discussion in our Jakarta lounge"
+          alt={isId
+            ? 'Diskusi konsultasi privat di kantor Jakarta'
+            : 'Private advisory discussion in our Jakarta lounge'}
           width="1024"
           height="1024"
           loading="lazy"
@@ -73,9 +86,19 @@ import LiquidGradient from './LiquidGradient.astro';
 
         <div class="relative flex h-full items-end p-8 sm:p-11">
           <p class="text-3xl leading-[1.06] font-medium tracking-[-0.025em] text-white sm:text-4xl">
-            Discipline
-            <br />
-            decides.
+            {isId ? (
+              <>
+                Disiplin
+                <br />
+                menentukan.
+              </>
+            ) : (
+              <>
+                Discipline
+                <br />
+                decides.
+              </>
+            )}
           </p>
         </div>
       </div>

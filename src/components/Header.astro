@@ -1,24 +1,41 @@
 ---
-import { SITE } from '../data/site';
+import { getAlternateLangPath, getSite, localizeHref, type Lang } from '../data/site';
 import Logo from './Logo.astro';
 
 export interface Props {
   variant?: 'overlay' | 'solid';
+  lang?: Lang;
 }
 
-const { variant = 'solid' } = Astro.props;
+const { variant = 'solid', lang = 'en' } = Astro.props;
 const isOverlay = variant === 'overlay';
+const isId = lang === 'id';
+const site = getSite(lang);
 const currentPath = Astro.url.pathname;
 
-const navItems = [
-  { label: 'About', href: '/about-us/' },
-  { label: 'Services', href: '/services/' },
-  { label: 'Process', href: '/#curriculum' },
-  { label: 'Contact', href: '/contact/' },
-];
+const enHref = getAlternateLangPath(currentPath, 'en');
+const idHref = getAlternateLangPath(currentPath, 'id');
+
+const navItems = isId
+  ? [
+      { label: 'Tentang', href: '/id/about-us/' },
+      { label: 'Layanan', href: '/id/services/' },
+      { label: 'Program', href: '/id/#curriculum' },
+      { label: 'Kontak', href: '/id/contact/' },
+    ]
+  : [
+      { label: 'About', href: '/about-us/' },
+      { label: 'Services', href: '/services/' },
+      { label: 'Programs', href: '/#curriculum' },
+      { label: 'Contact', href: '/contact/' },
+    ];
+
+const homeHref = localizeHref('/', lang);
+const contactHref = localizeHref('/contact/', lang);
+const ctaLabel = isId ? 'Jadwalkan Sesi' : 'Book a Call';
 
 const isActive = (href: string) => {
-  if (href.startsWith('/#')) return false;
+  if (href.includes('#')) return false;
   return currentPath.startsWith(href);
 };
 ---
@@ -35,7 +52,7 @@ const isActive = (href: string) => {
         : 'h-[74px] max-w-[1320px] px-5 sm:px-8'
     }`}
   >
-    <a href="/" aria-label={`${SITE.brandName} Home`} class="shrink-0">
+    <a href={homeHref} aria-label={`${site.brandName} Home`} class="shrink-0">
       <Logo variant={isOverlay ? 'light' : 'dark'} size="sm" />
     </a>
 
@@ -62,38 +79,112 @@ const isActive = (href: string) => {
       }
     </nav>
 
-    <div class="hidden items-center md:flex">
+    <div class="hidden items-center gap-2.5 md:flex">
+      <!-- Language Switcher (EN / ID) -->
+      <div
+        role="group"
+        aria-label={isId ? 'Pilih bahasa' : 'Select language'}
+        class={`inline-flex items-center rounded-full p-1 text-xs font-semibold ${
+          isOverlay
+            ? 'border border-white/15 bg-white/10 text-white'
+            : 'border border-navy-950/10 bg-white/75 text-navy-950 shadow-2xs backdrop-blur-md'
+        }`}
+      >
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={!isId ? 'true' : undefined}
+          class={`rounded-full px-2.5 py-1 transition ${
+            !isId
+              ? 'bg-orange-500 text-white shadow-xs'
+              : isOverlay
+                ? 'text-white/75 hover:text-white'
+                : 'text-ink-500 hover:text-navy-950'
+          }`}
+        >
+          EN
+        </a>
+        <a
+          href={idHref}
+          hreflang="id"
+          aria-current={isId ? 'true' : undefined}
+          class={`rounded-full px-2.5 py-1 transition ${
+            isId
+              ? 'bg-orange-500 text-white shadow-xs'
+              : isOverlay
+                ? 'text-white/75 hover:text-white'
+                : 'text-ink-500 hover:text-navy-950'
+          }`}
+        >
+          ID
+        </a>
+      </div>
+
       <a
-        href="/contact/"
+        href={contactHref}
         class={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition ${
           isOverlay
             ? 'bg-orange-500 text-white hover:bg-orange-600'
             : 'bg-navy-950 text-white hover:bg-navy-800'
         }`}
       >
-        <span>Book a Call</span>
+        <span>{ctaLabel}</span>
         <span aria-hidden="true">↗</span>
       </a>
     </div>
 
-    <button
-      data-menu-toggle
-      type="button"
-      aria-expanded="false"
-      aria-label="Open menu"
-      class={`inline-flex h-10 w-10 items-center justify-center rounded-full transition md:hidden ${
-        isOverlay
-          ? 'bg-white/10 text-white'
-          : 'border border-white/80 bg-white/65 text-navy-950 shadow-xs backdrop-blur-md hover:bg-white/85'
-      }`}
-    >
-      <svg data-icon-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
-      </svg>
-      <svg data-icon-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-      </svg>
-    </button>
+    <div class="flex items-center gap-2 md:hidden">
+      <!-- Compact Mobile EN / ID Switcher -->
+      <div
+        role="group"
+        aria-label={isId ? 'Pilih bahasa' : 'Select language'}
+        class={`inline-flex items-center rounded-full p-0.5 text-[11px] font-semibold ${
+          isOverlay
+            ? 'border border-white/15 bg-white/10 text-white'
+            : 'border border-navy-950/10 bg-white/75 text-navy-950 backdrop-blur-md'
+        }`}
+      >
+        <a
+          href={enHref}
+          hreflang="en"
+          aria-current={!isId ? 'true' : undefined}
+          class={`rounded-full px-2 py-1 transition ${
+            !isId ? 'bg-orange-500 text-white' : 'text-ink-500'
+          }`}
+        >
+          EN
+        </a>
+        <a
+          href={idHref}
+          hreflang="id"
+          aria-current={isId ? 'true' : undefined}
+          class={`rounded-full px-2 py-1 transition ${
+            isId ? 'bg-orange-500 text-white' : 'text-ink-500'
+          }`}
+        >
+          ID
+        </a>
+      </div>
+
+      <button
+        data-menu-toggle
+        type="button"
+        aria-expanded="false"
+        aria-label={isId ? 'Buka menu' : 'Open menu'}
+        class={`inline-flex h-10 w-10 items-center justify-center rounded-full transition ${
+          isOverlay
+            ? 'bg-white/10 text-white'
+            : 'border border-white/80 bg-white/65 text-navy-950 shadow-xs backdrop-blur-md hover:bg-white/85'
+        }`}
+      >
+        <svg data-icon-open class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16" />
+        </svg>
+        <svg data-icon-close class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
   </div>
 
   <div
@@ -105,7 +196,7 @@ const isActive = (href: string) => {
     }`}
   >
     <nav aria-label="Mobile Navigation" class="flex flex-col gap-1">
-      <a href="/" class="py-2.5 text-base font-medium">Home</a>
+      <a href={homeHref} class="py-2.5 text-base font-medium">{isId ? 'Beranda' : 'Home'}</a>
       {
         navItems.map((item) => (
           <a href={item.href} class="py-2.5 text-base font-medium opacity-85 hover:opacity-100">
@@ -116,10 +207,10 @@ const isActive = (href: string) => {
     </nav>
     <div class="mt-4 border-t border-current/10 pt-3">
       <a
-        href="/contact/"
+        href={contactHref}
         class="inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-2.5 text-sm font-medium text-white"
       >
-        <span>Book a Call</span>
+        <span>{ctaLabel}</span>
         <span aria-hidden="true">↗</span>
       </a>
     </div>

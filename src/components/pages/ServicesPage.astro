@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import EcosystemSection from '../EcosystemSection.astro';
+import { getSite, localizeHref, type Lang } from '../../data/site';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
+
+const homeHref = localizeHref('/', lang);
+const servicesHref = localizeHref('/services/', lang);
+const contactHref = localizeHref('/contact/', lang);
+
+const breadcrumbs = [
+  { name: isId ? 'Beranda' : 'Home', href: homeHref },
+  { name: isId ? 'Layanan' : 'Services', href: servicesHref },
+];
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  itemListElement: site.services.map((service, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    item: {
+      '@type': 'Service',
+      name: service.title,
+      description: service.details,
+      provider: {
+        '@id': `${site.siteUrl}/#organization`,
+      },
+      areaServed: 'Indonesia',
+    },
+  })),
+};
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId
+    ? 'Program & Layanan | Training, CWPA, AI Modul, Money Manager, Signal & B2B'
+    : 'Programs & Services | Training, CWPA, AI Modul, Money Manager, Signal & B2B'}
+  description={isId
+    ? 'Training (Basic, Intermediate/Advance, VIP Bootcamp), Persiapan CWPA, AI Modul Training, Money Manager Skills Program, Signal Trading, dan B2B Cooperation dari PT Pancarona Amerta Strategy.'
+    : 'Training (Basic, Intermediate/Advance, VIP Bootcamp), Persiapan CWPA, AI Modul Training, Money Manager Skills Program, Signal Trading, and B2B Cooperation from PT Pancarona Amerta Strategy.'}
+  canonicalPath={servicesHref}
+  breadcrumbs={breadcrumbs}
+  jsonLd={serviceSchema}
+>
+  <PageHero
+    title={isId ? 'Program & Layanan PAS' : 'Programs & Training Tracks'}
+    subtitle={isId
+      ? 'Enam jalur edukasi, sertifikasi CWPA, pengembangan AI trading, kompetisi money manager, signal terstruktur, dan kemitraan B2B di Jakarta maupun online.'
+      : 'Six structured education, CWPA certification, AI tooling, portfolio skill, market signal, and B2B partnership tracks available in Jakarta or online.'}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-[1320px] divide-y divide-stone-200">
+      {
+        site.services.map((service, idx) => (
+          <article
+            id={service.id}
+            class={`scroll-mt-24 grid items-center gap-10 py-14 first:pt-0 last:pb-0 lg:grid-cols-12 ${
+              idx % 2 === 1 ? 'lg:[&>*:first-child]:order-2' : ''
+            }`}
+          >
+            <div class="lg:col-span-6">
+              <div class="overflow-hidden rounded-2xl bg-stone-100">
+                <img
+                  src={service.image}
+                  alt={service.imageAlt}
+                  width="1200"
+                  height="900"
+                  loading={idx === 0 ? 'eager' : 'lazy'}
+                  class="aspect-[4/3] w-full object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 lg:px-4">
+              <span class="text-sm font-semibold text-orange-500">{service.num}</span>
+              <h2 class="mt-2 text-3xl font-medium tracking-tight text-navy-950">{service.title}</h2>
+              <p class="mt-3 text-base leading-relaxed text-ink-500">{service.details}</p>
+
+              {service.groups ? (
+                <div class="mt-6 grid gap-4 sm:grid-cols-2">
+                  {service.groups.map((grp) => (
+                    <div class="rounded-2xl border border-stone-200 bg-stone-50/70 p-4">
+                      <p class="text-xs font-semibold tracking-wider text-orange-600 uppercase">
+                        {grp.label}
+                      </p>
+                      <ul class="mt-2.5 space-y-2 text-sm text-navy-950">
+                        {grp.items.map((item) => (
+                          <li class="flex items-start gap-2.5">
+                            <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <ul class="mt-6 space-y-2.5 text-sm text-navy-950">
+                  {service.points.map((point) => (
+                    <li class="flex items-start gap-3">
+                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true" />
+                      <span>{point}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              <div class="mt-8">
+                <a
+                  href={`${contactHref}?program=${encodeURIComponent(service.title)}`}
+                  class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800"
+                >
+                  <span>
+                    {isId ? `Tanyakan tentang ${service.shortTitle}` : `Inquire about ${service.shortTitle}`}
+                  </span>
+                  <span
+                    class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
+                    aria-hidden="true"
+                  >
+                    →
+                  </span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <EcosystemSection lang={lang} />
+</BaseLayout>

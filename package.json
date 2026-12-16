@@ -6,14 +6,17 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "start": "node ./dist/server/entry.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
+    "@astrojs/node": "^9.5.5",
     "@astrojs/sitemap": "^3.3.0",
     "@tailwindcss/vite": "^4.1.0",
     "astro": "^5.7.0",
     "motion": "^15.0.2",
+    "resend": "^6.45.0",
     "tailwindcss": "^4.1.0"
   }
 }

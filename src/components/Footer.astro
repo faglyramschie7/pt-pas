@@ -1,6 +1,16 @@
 ---
-import { SITE } from '../data/site';
+import { getSite, localizeHref, type Lang } from '../data/site';
 import Logo from './Logo.astro';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
+const homeHref = localizeHref('/', lang);
+const servicesHref = localizeHref('/services/', lang);
 ---
 
 <footer class="relative overflow-hidden bg-[#F7FAFF] px-4 pt-6 pb-10 sm:px-6 lg:px-8">
@@ -19,37 +29,37 @@ import Logo from './Logo.astro';
   >
     <div class="grid gap-10 pb-10 md:grid-cols-12">
       <div class="md:col-span-5">
-        <a href="/" aria-label={`${SITE.brandName} Home`} class="inline-block">
+        <a href={homeHref} aria-label={`${site.brandName} Home`} class="inline-block">
           <Logo variant="dark" size="sm" />
         </a>
         <p class="mt-4 max-w-sm text-sm leading-relaxed text-ink-500">
-          <span class="font-medium text-navy-950">{SITE.legalName}</span>
+          <span class="font-medium text-navy-950">{site.legalName}</span>
           <br />
-          {SITE.address}
+          {site.address}
         </p>
         <div class="mt-5 flex flex-wrap gap-2.5 text-xs">
           <a
-            href={SITE.phoneHref}
+            href={site.phoneHref}
             class="rounded-full border border-navy-950/10 bg-white/80 px-4 py-2 font-medium text-navy-950 shadow-2xs backdrop-blur-md transition hover:border-orange-500/50 hover:bg-white hover:text-orange-600"
           >
-            {SITE.phone}
+            {site.phone}
           </a>
           <a
-            href={SITE.emailHref}
+            href={site.emailHref}
             class="rounded-full border border-navy-950/10 bg-white/80 px-4 py-2 font-medium text-navy-950 shadow-2xs backdrop-blur-md transition hover:border-orange-500/50 hover:bg-white hover:text-orange-600"
           >
-            {SITE.email}
+            {site.email}
           </a>
         </div>
       </div>
 
       <div class="md:col-span-3">
-        <p class="text-sm font-semibold text-navy-950">Programs</p>
+        <p class="text-sm font-semibold text-navy-950">{isId ? 'Program' : 'Programs'}</p>
         <ul class="mt-4 space-y-2.5 text-sm text-ink-500">
           {
-            SITE.services.map((service) => (
+            site.services.map((service) => (
               <li>
-                <a href={`/services/#${service.id}`} class="transition hover:text-orange-600">
+                <a href={`${servicesHref}#${service.id}`} class="transition hover:text-orange-600">
                   {service.title}
                 </a>
               </li>
@@ -59,10 +69,10 @@ import Logo from './Logo.astro';
       </div>
 
       <div class="md:col-span-2">
-        <p class="text-sm font-semibold text-navy-950">Company</p>
+        <p class="text-sm font-semibold text-navy-950">{isId ? 'Perusahaan' : 'Company'}</p>
         <ul class="mt-4 space-y-2.5 text-sm text-ink-500">
           {
-            SITE.navigation.map((item) => (
+            site.navigation.map((item) => (
               <li>
                 <a href={item.href} class="transition hover:text-orange-600">
                   {item.label}
@@ -77,7 +87,7 @@ import Logo from './Logo.astro';
         <p class="text-sm font-semibold text-navy-950">Legal</p>
         <ul class="mt-4 space-y-2.5 text-sm text-ink-500">
           {
-            SITE.legalLinks.map((item) => (
+            site.legalLinks.map((item) => (
               <li>
                 <a href={item.href} class="transition hover:text-orange-600">
                   {item.label}
@@ -87,7 +97,7 @@ import Logo from './Logo.astro';
           }
           <li>
             <a
-              href={SITE.childBrand.url}
+              href={site.childBrand.url}
               target="_blank"
               rel="noopener noreferrer"
               class="transition hover:text-orange-600"
@@ -101,19 +111,21 @@ import Logo from './Logo.astro';
 
     <div class="border-t border-navy-950/8 py-6">
       <p class="max-w-5xl text-xs leading-relaxed text-ink-500">
-        {SITE.riskDisclaimer}
+        {site.riskDisclaimer}
       </p>
     </div>
 
     <div class="flex flex-col items-start justify-between gap-4 border-t border-navy-950/8 pt-6 text-xs text-ink-500 sm:flex-row sm:items-center">
-      <p>&copy; {SITE.copyrightYear} {SITE.legalName}. All rights reserved.</p>
+      <p>
+        &copy; {site.copyrightYear} {site.legalName}. {isId ? 'Hak cipta dilindungi.' : 'All rights reserved.'}
+      </p>
       <a
-        href={SITE.whatsappHref}
+        href={site.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 rounded-full border border-navy-950/10 bg-white/80 px-4 py-2 font-medium text-navy-950 shadow-2xs backdrop-blur-md transition hover:border-orange-500/50 hover:bg-white hover:text-orange-600"
       >
-        <span>WhatsApp Advisory Desk</span>
+        <span>{isId ? 'WhatsApp Layanan Konsultasi' : 'WhatsApp Advisory Desk'}</span>
         <span aria-hidden="true">↗</span>
       </a>
     </div>

@@ -1,0 +1,145 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../PageHero.astro';
+import EcosystemSection from '../EcosystemSection.astro';
+import { getSite, localizeHref, type Lang } from '../../data/site';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
+
+const homeHref = localizeHref('/', lang);
+const aboutHref = localizeHref('/about-us/', lang);
+
+const breadcrumbs = [
+  { name: isId ? 'Beranda' : 'Home', href: homeHref },
+  { name: isId ? 'Tentang Kami' : 'About', href: aboutHref },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Tentang Kami | PT Pancarona Amerta Strategy' : 'About Us | PT Pancarona Amerta Strategy'}
+  description={isId
+    ? 'Tentang PT Pancarona Amerta Strategy (PAS Consultancy), kantor kami di AXA Tower Kuningan City, Jakarta Selatan, dan pendekatan kami dalam edukasi forex serta konsultasi trading.'
+    : 'About PT Pancarona Amerta Strategy (PAS Consultancy), our AXA Tower Kuningan City office in South Jakarta, and our approach to forex education and trading consultancy.'}
+  canonicalPath={aboutHref}
+  breadcrumbs={breadcrumbs}
+>
+  <PageHero
+    title={isId ? 'Tentang PT Pancarona Amerta Strategy' : 'About PT Pancarona Amerta Strategy'}
+    subtitle={isId
+      ? 'Perusahaan edukasi forex dan konsultasi trading berbasis di Jakarta Selatan yang berfokus pada disiplin pasar.'
+      : 'A South Jakarta forex education and consultancy firm focused on practical market discipline.'}
+    breadcrumbs={breadcrumbs}
+  />
+
+  <section class="bg-white px-5 py-14 sm:px-8 sm:py-20">
+    <div class="mx-auto max-w-[1320px] space-y-14">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div class="space-y-5 text-base leading-relaxed text-ink-500 lg:col-span-6">
+          <h2 class="text-2xl font-medium tracking-tight text-navy-950 sm:text-3xl">
+            {isId
+              ? 'Edukasi forex independen dan konsultasi privat dari Jakarta Selatan.'
+              : 'Independent forex education and private advisory from South Jakarta.'}
+          </h2>
+          {isId ? (
+            <>
+              <p>
+                {site.legalName} ({site.brandName}) menghadirkan edukasi pasar mata uang terstruktur,
+                persiapan sertifikasi CWPA, pengembangan AI modul trading, serta konsultasi privat bagi
+                pelaku pasar yang serius.
+              </p>
+              <p>
+                Kami mendampingi klien individu, trader berkembang, maupun mitra korporasi dan institusi
+                yang menginginkan proses analisis yang rapi, umpan balik objektif terhadap kebiasaan
+                eksekusi, dan batasan risiko yang realistis tanpa janji keuntungan pasti.
+              </p>
+              <p>
+                Seluruh layanan kami bersifat non-kustodian: modal Anda tetap berada di akun Anda
+                sendiri setiap saat sementara tim kami berfokus penuh pada kurikulum, diagnostik
+                transaksi, dan tata kelola risiko.
+              </p>
+            </>
+          ) : (
+            <>
+              <p>
+                {site.legalName} ({site.brandName}) delivers structured currency-market education,
+                CWPA certification preparation, AI trading module training, and private trading
+                consultancy for serious market participants.
+              </p>
+              <p>
+                We work with private clients, developing traders, and institutional partners who want
+                a coherent analytical process, candid feedback on execution habits, and realistic risk
+                limits without short-term hype or guaranteed-return claims.
+              </p>
+              <p>
+                Every engagement is strictly non-custodial: your capital remains in your own account at
+                all times while our desk focuses exclusively on curriculum, trade diagnostics, and risk
+                governance.
+              </p>
+            </>
+          )}
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="overflow-hidden rounded-2xl bg-stone-100">
+            <img
+              src="/images/office-reception.jpg"
+              alt={isId
+                ? 'Ruang konsultasi PAS Consultancy di AXA Tower Kuningan City, Jakarta Selatan'
+                : 'AXA Tower Kuningan City Jakarta advisory reception overlooking South Jakarta'}
+              width="1200"
+              height="900"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">01</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">
+            {isId ? 'Integritas' : 'Integrity'}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            {isId
+              ? 'Ekspektasi yang transparan serta pemisahan penuh antara edukasi pasar dan penyimpanan dana broker.'
+              : 'Clear expectations and complete separation between market education and brokerage custody.'}
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">02</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">
+            {isId ? 'Disiplin Risiko' : 'Risk Discipline'}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            {isId
+              ? 'Setiap strategi dimulai dengan menentukan batas drawdown yang terukur sebelum menilai target profit.'
+              : 'Every strategy begins by defining acceptable drawdown before evaluating upside targets.'}
+          </p>
+        </div>
+
+        <div class="rounded-2xl bg-stone-50 p-7">
+          <span class="text-xs font-semibold text-orange-500">03</span>
+          <h3 class="mt-4 text-xl font-medium tracking-tight text-navy-950">
+            {isId ? 'Kemandirian Analisa' : 'Independent Skill'}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-500">
+            {isId
+              ? 'Tujuan kami membekali Anda agar mampu membaca kondisi pasar dan mengeksekusi rencana sendiri secara percaya diri.'
+              : 'Our goal is to equip you to interpret market conditions and execute your own plan confidently.'}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <EcosystemSection lang={lang} />
+</BaseLayout>

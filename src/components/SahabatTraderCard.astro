@@ -1,6 +1,14 @@
 ---
-import { SITE } from '../data/site';
+import { getSite, type Lang } from '../data/site';
 import LiquidGradient from './LiquidGradient.astro';
+
+export interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const site = getSite(lang);
 ---
 
 <div
@@ -34,35 +42,53 @@ import LiquidGradient from './LiquidGradient.astro';
           </span>
           <div class="min-w-0">
             <p class="text-[11px] font-semibold tracking-[0.14em] text-[#D5F9FF] uppercase">
-              Retail Community
+              {isId ? 'Komunitas Ritel' : 'Retail Community'}
             </p>
             <p class="text-sm font-semibold tracking-tight text-white">
-              {SITE.childBrand.name}
+              {site.childBrand.name}
             </p>
           </div>
         </div>
 
         <!-- Sahabat Trader Signature Two-Tone Headline -->
         <h2 class="mt-5 text-[1.75rem] leading-[1.04] font-extrabold tracking-[-0.03em] text-white uppercase sm:mt-6 sm:text-[2.15rem]">
-          Grow Together,
-          <span class="block text-[#D5F9FF]">Trade Better.</span>
+          {isId ? (
+            <>
+              Tumbuh Bersama,
+              <span class="block text-[#D5F9FF]">Trading Lebih Baik.</span>
+            </>
+          ) : (
+            <>
+              Grow Together,
+              <span class="block text-[#D5F9FF]">Trade Better.</span>
+            </>
+          )}
         </h2>
 
         <p class="mt-3.5 max-w-md text-sm leading-relaxed text-white/92 sm:text-[15px]">
-          Indonesian retail trading education and mentorship community by{' '}
-          <span class="font-medium text-white">{SITE.legalName}</span>.
+          {isId ? (
+            <>
+              Komunitas edukasi dan mentoring trading ritel Indonesia oleh{' '}
+              <span class="font-medium text-white">{site.legalName}</span>.
+            </>
+          ) : (
+            <>
+              Indonesian retail trading education and mentorship community by{' '}
+              <span class="font-medium text-white">{site.legalName}</span>.
+            </>
+          )}
         </p>
       </div>
 
       <!-- CTA Row -->
       <div class="relative z-10 mt-8 sm:mt-10">
         <a
-          href={SITE.childBrand.url}
+          href={site.childBrand.url}
           target="_blank"
           rel="noopener noreferrer"
           class="group/btn inline-flex items-center gap-3 rounded-full bg-white py-1.5 pr-1.5 pl-5 text-sm font-semibold text-[#0D1B21] shadow-[0_12px_28px_rgba(13,27,33,0.18)] transition hover:bg-[#D5F9FF]"
         >
-          <span>Visit sahabattrader.com</span>
+          <span>{isId ? 'Kunjungi sahabattrader.com' : 'Visit sahabattrader.com'}</span>
           <span
             class="flex h-7 w-7 items-center justify-center rounded-full bg-[#20AAC3] text-xs font-bold text-white transition-all duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:bg-[#E59B2A]"
             aria-hidden="true"
@@ -73,13 +99,15 @@ import LiquidGradient from './LiquidGradient.astro';
       </div>
     </div>
 
-    <!-- Right Visual Stage (Codex-Generated Sahabat Trader Artwork) -->
+    <!-- Right Visual Stage (Sahabat Trader Artwork) -->
     <div
       class="relative order-1 overflow-hidden rounded-[20px] bg-[#0D1B21] sm:rounded-[24px] lg:order-2 lg:col-span-7"
     >
       <img
         src="/images/sahabat-trader-showcase.png"
-        alt="Sahabat Trader community members with the signature bull and bear mascots seated on a teal sofa in Jakarta"
+        alt={isId
+          ? 'Anggota komunitas Sahabat Trader bersama maskot bull dan bear di Jakarta'
+          : 'Sahabat Trader community members with the signature bull and bear mascots seated on a teal sofa in Jakarta'}
         width="1536"
         height="1024"
         loading="lazy"
