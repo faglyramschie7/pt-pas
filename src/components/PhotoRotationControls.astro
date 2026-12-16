@@ -1,0 +1,124 @@
+---
+interface Props {
+  files: string[];
+  isId: boolean;
+}
+
+const { files, isId } = Astro.props;
+---
+
+<div role="group" aria-label={isId ? 'Pilih foto latar' : 'Choose background photo'} class="absolute top-2 left-1/2 flex -translate-x-1/2 rounded-full bg-navy-950/50 px-0.5">
+  {files.map((file, index) => (
+    <button
+      type="button"
+      data-photo-src={`/images/${file}`}
+      aria-label={isId ? `Foto ${index + 1}` : `Photo ${index + 1}`}
+      aria-pressed={index === 0 ? 'true' : 'false'}
+      class="group grid h-5 w-3.5 cursor-pointer place-items-center rounded-full hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-white"
+    >
+      <span aria-hidden="true" class="size-[3px] rounded-full bg-white/55 group-aria-pressed:bg-white group-aria-pressed:ring-1 group-aria-pressed:ring-white/70"></span>
+    </button>
+  ))}
+</div>
+
+<script>
+  const duration = 6000;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-rotating-photos]').forEach((panel) => {
+    const photo = panel.querySelector<HTMLImageElement>('[data-rotating-photo]');
+    const buttons = [...panel.querySelectorAll<HTMLButtonElement>('button[data-photo-src]')];
+    if (!photo || buttons.length < 2) return;
+
+    const captions = panel.querySelectorAll('[data-photo-caption]');
+    const images = buttons.map((button) => {
+      const image = new Image();
+      image.src = button.dataset.photoSrc ?? photo.src;
+      return image;
+    });
+
+    let active = 0;
+    let requested = 0;
+    let timer: number;
+    let motion: Animation | undefined;
+    let fade: Animation | undefined;
+    let outgoing: HTMLImageElement | undefined;
+
+    function animatePhoto(index: number) {
+      motion?.cancel();
+      if (!photo || reducedMotion.matches) return;
+
+      const direction = index % 2 === 0 ? 1 : -1;
+      motion = photo.animate(
+        [
+          { transform: `scale(1.045) translateX(${direction * -1}%)` },
+          { transform: `scale(1.14) translate(${direction * 3}%, -2%)` },
+        ],
+        { duration, fill: 'forwards', easing: 'ease-out' },
+      );
+    }
+
+    function schedule() {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (document.hidden) {
+          schedule();
+          return;
+        }
+        void show((active + 1) % buttons.length);
+      }, duration);
+    }
+
+    async function show(index: number) {
+      window.clearTimeout(timer);
+      const request = ++requested;
+      const image = images[index];
+      try {
+        await image.decode();
+      } catch {
+        if (request === requested) schedule();
+        return;
+      }
+      if (request !== requested || !photo) return;
+
+      if (index === active) {
+        schedule();
+        return;
+      }
+
+      fade?.cancel();
+      outgoing?.remove();
+      if (!reducedMotion.matches) {
+        const previous = photo.cloneNode() as HTMLImageElement;
+        previous.removeAttribute('data-rotating-photo');
+        previous.style.transform = getComputedStyle(photo).transform;
+        photo.before(previous);
+        outgoing = previous;
+        fade = photo.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 850,
+          easing: 'ease-in-out',
+        });
+        fade.onfinish = () => previous.remove();
+      }
+
+      active = index;
+      photo.src = image.src;
+      captions.forEach((caption, position) => {
+        caption.setAttribute('aria-hidden', String(position !== active));
+      });
+      buttons.forEach((button, position) => {
+        button.setAttribute('aria-pressed', String(position === active));
+      });
+      animatePhoto(active);
+      schedule();
+    }
+
+    buttons.forEach((button, index) => {
+      button.addEventListener('click', () => void show(index));
+    });
+
+    reducedMotion.addEventListener('change', () => animatePhoto(active));
+    animatePhoto(active);
+    schedule();
+  });
+</script>

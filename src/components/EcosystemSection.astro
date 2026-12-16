@@ -1,6 +1,7 @@
 ---
 import { getSite, localizeHref, type Lang } from '../data/site';
 import LiquidGradient from './LiquidGradient.astro';
+import PhotoRotationControls from './PhotoRotationControls.astro';
 
 export interface Props {
   lang?: Lang;
@@ -10,6 +11,12 @@ const { lang = 'en' } = Astro.props;
 const isId = lang === 'id';
 const site = getSite(lang);
 const contactHref = localizeHref('/contact/', lang);
+const advisorySlides = [
+  { file: 'bottom-portrait.jpg', caption: isId ? ['Disiplin', 'menentukan.'] : ['Discipline', 'decides.'] },
+  { file: 'advisory-review.webp', caption: isId ? ['Pahami', 'risikonya.'] : ['Know', 'your risk.'] },
+  { file: 'advisory-skyline.webp', caption: isId ? ['Buat rencana', 'lebih dulu.'] : ['Plan', 'the trade.'] },
+  { file: 'advisory-meeting.webp', caption: isId ? ['Trading', 'dengan tujuan.'] : ['Trade', 'with purpose.'] },
+];
 ---
 
 <section class="relative z-10 px-5 py-6 sm:px-8 sm:py-9">
@@ -67,40 +74,35 @@ const contactHref = localizeHref('/contact/', lang);
 
       <!-- Right Asymmetric Card (42%): Pure Editorial Portrait + 2-Word Corner Tagline -->
       <div
-        class="group relative min-h-[340px] overflow-hidden rounded-[14px] rounded-tl-[2.75rem] rounded-br-[2.75rem] bg-navy-950 lg:col-span-5 lg:min-h-[420px] lg:rounded-[16px] lg:rounded-tl-[3.5rem] lg:rounded-br-[3.5rem]"
+        data-rotating-photos
+        class="group relative @container min-h-[340px] overflow-hidden rounded-[14px] rounded-tl-[2.75rem] rounded-br-[2.75rem] bg-navy-950 lg:col-span-5 lg:min-h-[420px] lg:rounded-[16px] lg:rounded-tl-[3.5rem] lg:rounded-br-[3.5rem]"
       >
         <img
+          data-rotating-photo
           src="/images/bottom-portrait.jpg"
-          alt={isId
-            ? 'Diskusi konsultasi privat di kantor Jakarta'
-            : 'Private advisory discussion in our Jakarta lounge'}
+          alt=""
           width="1024"
           height="1024"
           loading="lazy"
-          class="absolute inset-0 h-full w-full object-cover transition duration-700 ease-out group-hover:scale-[1.03]"
+          class="absolute inset-0 h-full w-full object-cover"
         />
         <div
-          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent"
           aria-hidden="true"
         ></div>
 
-        <div class="relative flex h-full items-end p-8 sm:p-11">
-          <p class="text-3xl leading-[1.06] font-medium tracking-[-0.025em] text-white sm:text-4xl">
-            {isId ? (
-              <>
-                Disiplin
-                <br />
-                menentukan.
-              </>
-            ) : (
-              <>
-                Discipline
-                <br />
-                decides.
-              </>
-            )}
-          </p>
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 grid px-4 pb-5 sm:px-6 sm:pb-7">
+          {advisorySlides.map(({ caption }, index) => (
+            <p
+              data-photo-caption
+              aria-hidden={index !== 0 ? 'true' : 'false'}
+              class="col-start-1 row-start-1 self-end text-[clamp(2.5rem,12cqi,4.5rem)] leading-[0.98] font-semibold tracking-[-0.045em] text-white transition-opacity duration-700 ease-in-out aria-hidden:opacity-0 motion-reduce:transition-none"
+            >
+              {caption[0]}<br />{caption[1]}
+            </p>
+          ))}
         </div>
+        <PhotoRotationControls files={advisorySlides.map(({ file }) => file)} isId={isId} />
       </div>
     </div>
   </div>

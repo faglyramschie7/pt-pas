@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import LiquidGradient from '../LiquidGradient.astro';
 import EcosystemSection from '../EcosystemSection.astro';
+import PhotoRotationControls from '../PhotoRotationControls.astro';
 import SahabatTraderCard from '../SahabatTraderCard.astro';
 import { getSite, localizeHref, type Lang } from '../../data/site';
 
@@ -16,6 +17,13 @@ const site = getSite(lang);
 const contactHref = localizeHref('/contact/', lang);
 const servicesHref = localizeHref('/programs/', lang);
 const aboutHref = localizeHref('/about-us/', lang);
+
+const boldSlides = [
+  { file: 'be-bold-trade.webp', caption: isId ? ['Berani', 'melangkah.', 'Trading disiplin.'] : ['Be bold.', 'Trade with', 'discipline.'] },
+  { file: 'be-bold-risk.webp', caption: isId ? ['Tetapkan', 'batas risiko.'] : ['Set your', 'risk limits.'] },
+  { file: 'be-bold-plan.webp', caption: isId ? ['Siapkan', 'rencana trading.'] : ['Make a', 'trading plan.'] },
+  { file: 'be-bold-checklist.webp', caption: isId ? ['Jalankan', 'rencanamu.'] : ['Stick to', 'your plan.'] },
+];
 
 const websiteSchema = {
   '@context': 'https://schema.org',
@@ -676,25 +684,31 @@ const scrollFillCopy = isId
           </div>
         </div>
 
-        <!-- Right: Frosted-Glass-Framed Jakarta Skyline Photo -->
         <div class="rounded-[30px] border border-white/90 bg-white/70 p-2.5 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl lg:col-span-6">
-          <div class="relative @container h-full min-h-[360px] overflow-hidden rounded-[22px] bg-navy-950 lg:min-h-[440px]">
+          <div data-rotating-photos class="relative @container h-full min-h-[360px] overflow-hidden rounded-[22px] bg-navy-950 lg:min-h-[440px]">
             <img
-              src="/images/pillar-jakarta.jpg"
-              alt={isId
-                ? 'Gedung perkantoran Jakarta Selatan saat senja'
-                : 'Jakarta business district skyscrapers at twilight'}
+              data-rotating-photo
+              src={`/images/${boldSlides[0].file}`}
+              alt=""
               width="1200"
               height="900"
               loading="lazy"
               class="absolute inset-0 h-full w-full object-cover"
             />
+            <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-linear-to-t from-navy-950/90 via-navy-950/35 to-transparent"></div>
+            <PhotoRotationControls files={boldSlides.map(({ file }) => file)} isId={isId} />
             <div class="absolute inset-x-0 bottom-0 p-[clamp(1rem,4.5cqi,2rem)]">
-              <p class="text-[clamp(2rem,10cqi,4.75rem)] leading-[0.86] font-extrabold tracking-[-0.065em] uppercase [&>span]:bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(232,241,255,0.45))] [&>span]:bg-clip-text [&>span]:text-transparent [&>span]:[-webkit-text-stroke:1px_rgba(255,255,255,0.55)]">
-                <span class="block">{isId ? 'Berani' : 'Be bold.'}</span>
-                <span class="block">{isId ? 'melangkah.' : 'Trade with'}</span>
-                <span class="block">{isId ? 'Trading disiplin.' : 'discipline.'}</span>
-              </p>
+              <div class="grid">
+                {boldSlides.map(({ caption }, index) => (
+                  <p
+                    data-photo-caption
+                    aria-hidden={index !== 0 ? 'true' : 'false'}
+                    class="col-start-1 row-start-1 self-end text-[clamp(2rem,10cqi,4.75rem)] leading-[0.86] font-extrabold tracking-[-0.065em] uppercase text-white transition-opacity duration-700 ease-in-out aria-hidden:opacity-0 motion-reduce:transition-none"
+                  >
+                    {caption.map((line) => <span class="block">{line}</span>)}
+                  </p>
+                ))}
+              </div>
               <a
                 href={contactHref}
                 class="pas-button-secondary mt-4"
