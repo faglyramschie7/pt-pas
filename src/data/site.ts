@@ -91,7 +91,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'Structured Basic, Intermediate / Advance, and VIP Bootcamp tracks in flexible formats.',
     details:
       'Comprehensive futures and SPA education (forex, gold, indices) covering chart reading, market structure, macro fundamentals, BAPPEBTI broker legality, position sizing, live MT4/MT5 practice, and intensive 2-day VIP bootcamps.',
-    image: '/images/program-training.png',
+    image: '/images/service-training-new.jpg',
     imageAlt: 'Indonesian trading instructor guiding professionals around candlestick charts in Jakarta',
     iconSrc: '/images/icon-curriculum-layers.png',
     groups: [
@@ -122,7 +122,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'Certification preparation for Bursa, LSP PBK, TLUP, and exam competency.',
     details:
       'Focused exam and competency preparation covering PBK law, BAPPEBTI regulations, exchange and clearing mechanics, SPA products, professional ethics, and mock exams. Offered as an all-inclusive certification bundle or preparation-only training.',
-    image: '/images/program-cwpa.png',
+    image: '/images/service-cwpa-new.jpg',
     imageAlt: 'Finance professional studying structured CWPA certification materials in Jakarta',
     iconSrc: '/images/icon-shield.png',
     points: [
@@ -138,7 +138,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'Hands-on AI workflows for educational chatbots, custom indicators, and trading tools.',
     details:
       'Practical technical training and development for compliant educational chatbots (WhatsApp, Telegram, web), custom MT4/MT5/TradingView indicators, trade managers and automated journals, plus AI-assisted MQL4/5, Pine Script, and Python coding.',
-    image: '/images/program-ai-modul.png',
+    image: '/images/service-ai-modul-new.jpg',
     imageAlt: 'Trading technologist developing AI chatbots, indicators, and trading tools on dual screens',
     iconSrc: '/images/icon-bars.png',
     points: [
@@ -156,7 +156,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'Applied portfolio management, quantitative challenges, and simulated competitions.',
     details:
       'Develop disciplined allocation, strict drawdown control, and quantitative/algorithmic strategies through structured demo competitions judged on consistency and risk discipline, complete with practitioner workshops and performance reviews.',
-    image: '/images/program-money-manager.png',
+    image: '/images/service-money-manager-new.jpg',
     imageAlt: 'Traders competing in a Jakarta trading simulation competition with portfolio risk monitors',
     iconSrc: '/images/icon-compass.png',
     points: [
@@ -173,7 +173,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'Structured market signals with entry, SL, TP, and analytical rationale.',
     details:
       'Actionable market signals backed by clear analytical reasoning, entry, stop-loss, and take-profit levels. Choose from educational Entry Level breakdowns, Professional weekly outlooks, or Trade for Living daily analysis and live review sessions.',
-    image: '/images/service-portfolio.jpg',
+    image: '/images/service-signal-trading-new.jpg',
     imageAlt: 'Trader reviewing structured market signals and risk levels in Jakarta',
     iconSrc: '/images/icon-candlesticks.png',
     points: [
@@ -190,7 +190,7 @@ const SERVICES_EN: ServiceItem[] = [
     summary: 'White-label education, corporate training, campus partnerships, and partner tools.',
     details:
       'Tailored B2B partnerships for brokers, IBs, corporations, and universities covering white-label trader education, market analysis content supply, institutional workshops, and custom educational chatbots or trading utilities.',
-    image: '/images/education-workshop.jpg',
+    image: '/images/service-b2b-new.jpg',
     imageAlt: 'Corporate and institutional trading education workshop in Jakarta',
     iconSrc: '/images/icon-globe.png',
     points: [
@@ -210,7 +210,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Kurikulum terstruktur Basic, Intermediate / Advance, dan VIP Bootcamp yang fleksibel.',
     details:
       'Edukasi perdagangan berjangka dan SPA (forex, emas, indeks) mencakup cara baca chart, market structure, analisa fundamental, legalitas broker BAPPEBTI, manajemen risiko, praktik live di MT4/MT5, serta VIP Bootcamp intensif 2 hari.',
-    image: '/images/program-training.png',
+    image: '/images/service-training-new.jpg',
     imageAlt: 'Instruktur trading Indonesia membimbing peserta membaca grafik candlestick di Jakarta',
     iconSrc: '/images/icon-curriculum-layers.png',
     groups: [
@@ -241,7 +241,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Persiapan sertifikasi lengkap untuk Bursa, LSP PBK, TLUP, dan ujian kompetensi.',
     details:
       'Pelatihan materi ujian dan uji kompetensi mencakup UU PBK, peraturan BAPPEBTI, mekanisme bursa & kliring, produk SPA, etika profesi, serta try-out ujian. Tersedia paket all-include hingga sertifikasi atau pelatihan materi ujian saja.',
-    image: '/images/program-cwpa.png',
+    image: '/images/service-cwpa-new.jpg',
     imageAlt: 'Profesional keuangan mempelajari materi sertifikasi CWPA di Jakarta',
     iconSrc: '/images/icon-shield.png',
     points: [
@@ -257,7 +257,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Pelatihan dan pengembangan chatbot AI, indikator kustom, dan tools trading.',
     details:
       'Pelatihan teknis dan pengembangan chatbot AI untuk edukasi/CS (WhatsApp, Telegram, website) dengan guardrail kepatuhan, indikator kustom MT4/MT5/TradingView, trade manager & jurnal otomatis, serta coding generator MQL4/5, Pine Script, dan Python.',
-    image: '/images/program-ai-modul.png',
+    image: '/images/service-ai-modul-new.jpg',
     imageAlt: 'Pengembang teknologi trading membuat chatbot AI, indikator, dan tools trading',
     iconSrc: '/images/icon-bars.png',
     points: [
@@ -275,7 +275,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Pengembangan skill pengelolaan portofolio, kompetisi quant, dan simulasi trading.',
     details:
       'Asah alokasi modal, kontrol drawdown ketat, dan strategi kuantitatif/algoritmik melalui kompetisi akun simulasi yang menilai konsistensi dan disiplin risiko, dilengkapi workshop pra-kompetisi serta mentoring praktisi.',
-    image: '/images/program-money-manager.png',
+    image: '/images/service-money-manager-new.jpg',
     imageAlt: 'Peserta kompetisi simulasi trading dan manajemen risiko portofolio di Jakarta',
     iconSrc: '/images/icon-compass.png',
     points: [
@@ -292,7 +292,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Signal pasar terstruktur lengkap dengan entry, SL, TP, dan alasan analisa.',
     details:
       'Signal trading terstruktur dengan level entry, SL, TP, dan penjelasan analisa. Tersedia paket Entry Level untuk fokus belajar, Professional dengan outlook mingguan, hingga Trade for Living dengan analisa harian dan sesi live.',
-    image: '/images/service-portfolio.jpg',
+    image: '/images/service-signal-trading-new.jpg',
     imageAlt: 'Trader meninjau signal pasar terstruktur dan level manajemen risiko di Jakarta',
     iconSrc: '/images/icon-candlesticks.png',
     points: [
@@ -309,7 +309,7 @@ const SERVICES_ID: ServiceItem[] = [
     summary: 'Edukasi white-label broker/IB, program korporat, kemitraan kampus, dan tools partner.',
     details:
       'Kerja sama B2B yang disesuaikan untuk broker, IB, korporasi, dan universitas meliputi edukasi white-label, program pelatihan korporat & kampus, penyediaan konten analisa pasar, serta pengembangan chatbot dan tools bagi partner.',
-    image: '/images/education-workshop.jpg',
+    image: '/images/service-b2b-new.jpg',
     imageAlt: 'Workshop edukasi trading korporat dan institusi di Jakarta',
     iconSrc: '/images/icon-globe.png',
     points: [
