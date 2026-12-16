@@ -1,0 +1,62 @@
+---
+import LiquidGradient from './LiquidGradient.astro';
+
+export interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  leftIcon?: string;
+  rightIcon?: string;
+  compactBottom?: boolean;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  leftIcon = '/images/icon-shield.png',
+  rightIcon = '/images/icon-bars.png',
+  compactBottom = false,
+} = Astro.props;
+---
+
+<section class:list={[
+  "relative isolate bg-[#F7FAFF] px-5 pt-10 sm:px-8 sm:pt-14",
+  compactBottom ? "z-10 pb-5 sm:pb-6" : "overflow-hidden pb-16 sm:pb-20",
+]}>
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <LiquidGradient variant="mekari" class="z-0" />
+    <div class="absolute inset-x-0 bottom-0 z-[1] h-32 bg-gradient-to-b from-transparent to-[#F7FAFF]"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-[1120px] text-center">
+    <div data-float-left aria-hidden="true" class="pointer-events-none absolute left-0 top-[168px] z-20 hidden lg:block xl:left-5">
+      <img src={leftIcon} alt="" width="160" height="160" class="h-20 w-20 -rotate-6 object-contain drop-shadow-[0_22px_36px_rgba(12,31,62,0.26)]" />
+    </div>
+    <div data-float-right aria-hidden="true" class="pointer-events-none absolute right-0 top-[168px] z-20 hidden lg:block xl:right-5">
+      <img src={rightIcon} alt="" width="160" height="160" class="h-20 w-20 rotate-6 object-contain drop-shadow-[0_22px_36px_rgba(217,122,24,0.28)]" />
+    </div>
+
+    <p data-hero-stagger class="mx-auto mb-5 inline-flex max-w-full items-center justify-center gap-2 rounded-full border border-white/75 bg-white/60 px-3.5 py-1.5 text-xs font-semibold leading-relaxed text-navy-950 shadow-sm backdrop-blur-xl">
+      <span class="h-1.5 w-1.5 shrink-0 rounded-full bg-orange-500" aria-hidden="true"></span>
+      <span>{eyebrow}</span>
+    </p>
+    <h1 data-hero-stagger class="mx-auto max-w-3xl text-4xl font-semibold tracking-[-0.035em] text-navy-950 sm:text-5xl lg:text-[3.6rem] lg:leading-[1.08]">
+      {title}
+    </h1>
+    <p data-hero-stagger class="mx-auto mt-4 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg">
+      {subtitle}
+    </p>
+    {Astro.slots.has('actions') && (
+      <div data-hero-stagger class="mt-6 flex flex-wrap items-center justify-center gap-3.5">
+        <slot name="actions" />
+      </div>
+    )}
+
+    {Astro.slots.has('default') && (
+      <div data-hero-stagger class="relative mx-auto mt-9 max-w-[1060px] rounded-[28px] border border-white/55 bg-white/18 p-2.5 text-left shadow-[0_16px_38px_rgba(12,31,62,0.10),inset_0_1px_1px_rgba(255,255,255,0.75)] backdrop-blur-xl sm:mt-10 sm:p-3">
+        <slot />
+      </div>
+    )}
+  </div>
+</section>

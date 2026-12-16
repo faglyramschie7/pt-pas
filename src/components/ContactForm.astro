@@ -35,7 +35,7 @@ const site = getSite(lang);
   />
 
   <div class="grid gap-5 sm:grid-cols-2">
-    <div>
+    <div class="min-w-0">
       <label for="contact-name" class="block text-sm font-medium text-navy-950">
         {isId ? 'Nama lengkap' : 'Full name'} <span class="text-orange-500">*</span>
       </label>
@@ -46,11 +46,11 @@ const site = getSite(lang);
         required
         autocomplete="name"
         placeholder="Budi Santoso"
-        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
+        class="contact-control"
       />
     </div>
 
-    <div>
+    <div class="min-w-0">
       <label for="contact-email" class="block text-sm font-medium text-navy-950">
         {isId ? 'Alamat email' : 'Email address'} <span class="text-orange-500">*</span>
       </label>
@@ -61,13 +61,13 @@ const site = getSite(lang);
         required
         autocomplete="email"
         placeholder="budi@company.co.id"
-        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
+        class="contact-control"
       />
     </div>
   </div>
 
   <div class="grid gap-5 sm:grid-cols-2">
-    <div>
+    <div class="min-w-0">
       <label for="contact-phone" class="block text-sm font-medium text-navy-950">
         {isId ? 'Telepon atau WhatsApp' : 'Phone or WhatsApp'}
       </label>
@@ -77,34 +77,44 @@ const site = getSite(lang);
         type="tel"
         autocomplete="tel"
         placeholder="+62 812-3456-7890"
-        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
+        class="contact-control"
       />
     </div>
 
-    <div>
-      <label for="contact-service" class="block text-sm font-medium text-navy-950">
+    <div class="min-w-0">
+      <label id="contact-service-label" for="contact-service" class="block text-sm font-medium text-navy-950">
         Program
       </label>
       <select
         id="contact-service"
         name="service"
-        class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 transition focus:border-orange-500 focus:bg-white focus:outline-none"
+        class="contact-control contact-select"
       >
-        <option value="Training">Training (Basic / Intermediate / Advance / VIP Bootcamp)</option>
-        <option value="Training: Basic">Training: Basic (1 on 1 / Small Group / General Admission)</option>
+        <option value="Training">Training</option>
+        <option value="Training: Basic">Training: Basic</option>
         <option value="Training: Intermediate / Advance">Training: Intermediate / Advance</option>
         <option value="Training: VIP Bootcamp">Training: VIP Bootcamp</option>
         <option value="Persiapan CWPA">Persiapan CWPA</option>
-        <option value="Persiapan CWPA: All Include">Persiapan CWPA: All Include (Bursa, LSP PBK, TLUP, Sertifikasi)</option>
-        <option value="Persiapan CWPA: Pelatihan Persiapan Only">Persiapan CWPA: Pelatihan Persiapan Only</option>
+        <option value="Persiapan CWPA: All Include">Persiapan CWPA: All Include</option>
+        <option value="Persiapan CWPA: Pelatihan Persiapan Only">CWPA: {isId ? 'Persiapan Saja' : 'Prep Only'}</option>
         <option value="AI Modul Training">AI Modul Training</option>
         <option value="Money Manager Skills Program">Money Manager Skills Program</option>
-        <option value="Signal Trading">Signal Trading (Entry Level / Professional / Trade for Living)</option>
+        <option value="Signal Trading">Signal Trading</option>
         <option value="B2B Cooperation">B2B Cooperation</option>
         <option value={isId ? 'Pertanyaan Umum' : 'General Inquiry'}>
           {isId ? 'Pertanyaan Umum' : 'General Inquiry'}
         </option>
       </select>
+      <details id="contact-program-picker" class="contact-picker" hidden>
+        <summary
+          id="contact-program-trigger"
+          class="contact-control contact-select contact-trigger"
+          aria-labelledby="contact-service-label contact-program-value"
+        >
+          <span id="contact-program-value"></span>
+        </summary>
+        <div class="contact-options" id="contact-program-options" role="group" aria-labelledby="contact-service-label"></div>
+      </details>
     </div>
   </div>
 
@@ -115,13 +125,14 @@ const site = getSite(lang);
     <textarea
       id="contact-message"
       name="message"
-      rows="4"
+      rows="3"
+      wrap="soft"
       required
       maxlength="600"
       placeholder={isId
-        ? 'Ceritakan tujuan, pengalaman trading, atau format sesi yang Anda inginkan...'
-        : 'Share your goals, trading experience, or preferred consultation format...'}
-      class="mt-2 w-full rounded-xl border border-stone-200 bg-stone-50 px-4 py-3 text-sm text-navy-950 placeholder:text-ink-400 transition focus:border-orange-500 focus:bg-white focus:outline-none"
+        ? 'Apa yang ingin Anda diskusikan?'
+        : 'What would you like to discuss?'}
+      class="contact-control contact-message"
     ></textarea>
   </div>
 
@@ -181,17 +192,126 @@ const site = getSite(lang);
   <button
     id="contact-submit"
     type="submit"
-    class="group inline-flex items-center gap-3 rounded-full bg-navy-950 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white transition hover:bg-navy-800 disabled:cursor-not-allowed disabled:opacity-60"
+    class="pas-button-primary group gap-3 py-1.5 pr-1.5 pl-5 disabled:cursor-not-allowed disabled:opacity-60"
   >
     <span id="contact-submit-label">{isId ? 'Kirim Pesan' : 'Send Message'}</span>
     <span
-      class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
+      class="flex h-7 w-7 items-center justify-center rounded-full bg-white/20 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5"
       aria-hidden="true"
     >
       →
     </span>
   </button>
 </form>
+
+<style>
+  .contact-control {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    margin-top: 0.5rem;
+    border: 1px solid #b7bfcb;
+    border-radius: 0.75rem;
+    background-color: white;
+    padding: 0.75rem 0.875rem;
+    color: var(--color-navy-950);
+    font-size: 1rem;
+    line-height: 1.5;
+    transition: border-color 150ms ease;
+  }
+
+  .contact-control[hidden] {
+    display: none;
+  }
+
+  .contact-control::placeholder {
+    color: var(--color-ink-500);
+    opacity: 1;
+  }
+
+  .contact-control:focus {
+    border-color: var(--color-orange-600);
+  }
+
+  .contact-select {
+    appearance: none;
+    min-height: calc(3rem + 2px);
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--color-ink-500) 50%),
+      linear-gradient(135deg, var(--color-ink-500) 50%, transparent 50%);
+    background-position: right 1.25rem center, right 0.9375rem center;
+    background-size: 0.3125rem 0.3125rem;
+    background-repeat: no-repeat;
+    cursor: pointer;
+    padding-right: 2rem;
+    text-overflow: ellipsis;
+  }
+
+  .contact-picker {
+    position: relative;
+    z-index: 2;
+  }
+
+  .contact-trigger {
+    list-style: none;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .contact-trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .contact-options {
+    position: absolute;
+    inset-inline: 0;
+    top: calc(100% + 0.375rem);
+    max-height: min(17rem, 45dvh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid #b7bfcb;
+    border-radius: 0.75rem;
+    background: white;
+    padding: 0.375rem;
+    box-shadow: 0 12px 28px rgb(12 31 62 / 0.14);
+  }
+
+  :global(.contact-program-option) {
+    display: block;
+    width: 100%;
+    border-radius: 0.5rem;
+    padding: 0.5rem 0.625rem;
+    text-align: start;
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  :global(.contact-program-option:hover),
+  :global(.contact-program-option[aria-pressed="true"]) {
+    background: var(--color-orange-50);
+    color: var(--color-navy-950);
+  }
+
+  :global(.contact-program-option:focus-visible) {
+    outline-offset: -2px;
+  }
+
+  .contact-message {
+    resize: vertical;
+    overflow-x: hidden;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .contact-message::placeholder {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+</style>
 
 <script>
   const form = document.getElementById('pas-contact-form') as HTMLFormElement | null;
@@ -208,6 +328,69 @@ const site = getSite(lang);
   if (preselected && serviceSelect) {
     const match = Array.from(serviceSelect.options).find((opt) => opt.value === preselected);
     if (match) serviceSelect.value = match.value;
+  }
+
+  const picker = document.querySelector<HTMLDetailsElement>('#contact-program-picker');
+  const trigger = document.querySelector<HTMLElement>('#contact-program-trigger');
+  const valueLabel = document.getElementById('contact-program-value');
+  const optionsList = document.getElementById('contact-program-options');
+
+  if (form && serviceSelect && picker && trigger && valueLabel && optionsList) {
+    const options = Array.from(serviceSelect.options);
+    const buttons = options.map((option) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'contact-program-option';
+      button.textContent = option.label;
+      button.addEventListener('click', () => {
+        serviceSelect.value = option.value;
+        syncSelection();
+        picker.open = false;
+        trigger.focus();
+      });
+      return button;
+    });
+
+    function syncSelection() {
+      valueLabel!.textContent = serviceSelect!.selectedOptions[0]?.label ?? '';
+      buttons.forEach((button, index) => {
+        button.setAttribute('aria-pressed', String(index === serviceSelect!.selectedIndex));
+      });
+    }
+
+    optionsList.replaceChildren(...buttons);
+    syncSelection();
+    serviceSelect.hidden = true;
+    document.getElementById('contact-service-label')?.removeAttribute('for');
+    picker.hidden = false;
+
+    picker.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && picker.open) {
+        event.preventDefault();
+        picker.open = false;
+        trigger.focus();
+      }
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const step = event.key === 'ArrowDown' ? 1 : -1;
+        const current = buttons.findIndex((button) => button === document.activeElement);
+        const next = current < 0 ? serviceSelect.selectedIndex : current + step;
+        picker.open = true;
+        buttons[Math.max(0, Math.min(next, buttons.length - 1))]?.focus();
+      }
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (event.target instanceof Node && !picker.contains(event.target)) picker.open = false;
+    });
+
+    picker.addEventListener('focusout', (event) => {
+      if (event.relatedTarget instanceof Node && !picker.contains(event.relatedTarget)) {
+        picker.open = false;
+      }
+    });
+
+    form.addEventListener('reset', () => queueMicrotask(syncSelection));
   }
 
   if (form && errorBox && sentBox && fallbackBox && submitBtn && submitLabel && mailtoLink && waLink) {

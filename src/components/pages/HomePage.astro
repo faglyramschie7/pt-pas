@@ -14,7 +14,7 @@ const isId = lang === 'id';
 const site = getSite(lang);
 
 const contactHref = localizeHref('/contact/', lang);
-const servicesHref = localizeHref('/services/', lang);
+const servicesHref = localizeHref('/programs/', lang);
 const aboutHref = localizeHref('/about-us/', lang);
 
 const websiteSchema = {
@@ -37,15 +37,6 @@ const faqSchema = {
     },
   })),
 };
-
-const programDecor = [
-  { tilt: '-rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.28)]' },
-  { tilt: 'rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.26)]' },
-  { tilt: '-rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.28)]' },
-  { tilt: 'rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.26)]' },
-  { tilt: '-rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.28)]' },
-  { tilt: 'rotate-6', shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.26)]' },
-];
 
 const pillarCards = isId
   ? [
@@ -420,10 +411,10 @@ const scrollFillCopy = isId
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div
-                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
+                    class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/80 via-navy-950/10 to-transparent"
                     aria-hidden="true"
                   ></div>
-                  <span class="absolute bottom-2 left-2 rounded-full border border-white/30 bg-navy-950/65 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white backdrop-blur-md sm:bottom-3 sm:left-3.5 sm:px-2.5 sm:text-[11px]">
+                  <span class="absolute bottom-2 left-2 rounded-full bg-white px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-navy-950 shadow-sm sm:bottom-3 sm:left-3 sm:text-[11px]">
                     {card.num}
                   </span>
                 </div>
@@ -645,7 +636,7 @@ const scrollFillCopy = isId
                 class="group flex items-center gap-4 rounded-xl px-2 py-4 transition hover:bg-white/60"
               >
                 <img
-                  src="/images/icon-shield.png"
+                  src="/images/prog-icon-ai-glass.png"
                   alt=""
                   width="80"
                   height="80"
@@ -687,7 +678,7 @@ const scrollFillCopy = isId
 
         <!-- Right: Frosted-Glass-Framed Jakarta Skyline Photo -->
         <div class="rounded-[30px] border border-white/90 bg-white/70 p-2.5 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl lg:col-span-6">
-          <div class="relative h-full min-h-[360px] overflow-hidden rounded-[22px] bg-navy-950 lg:min-h-[440px]">
+          <div class="relative @container h-full min-h-[360px] overflow-hidden rounded-[22px] bg-navy-950 lg:min-h-[440px]">
             <img
               src="/images/pillar-jakarta.jpg"
               alt={isId
@@ -698,40 +689,19 @@ const scrollFillCopy = isId
               loading="lazy"
               class="absolute inset-0 h-full w-full object-cover"
             />
-            <div
-              class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
-              aria-hidden="true"
-            ></div>
-
-            <div class="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-              <div class="flex flex-col justify-between gap-4 rounded-2xl border border-white/45 bg-white/22 p-5 text-white shadow-[0_18px_40px_rgba(8,19,37,0.3)] backdrop-blur-xl sm:flex-row sm:items-center">
-                <div class="flex items-center gap-3.5">
-                  <img
-                    src="/images/icon-jakarta-tower.png"
-                    alt=""
-                    width="80"
-                    height="80"
-                    class="h-11 w-11 shrink-0 object-contain drop-shadow-[0_6px_12px_rgba(12,31,62,0.3)]"
-                  />
-                  <div>
-                    <p class="text-sm font-semibold text-white">
-                      {isId ? 'Sesi Privat Tatap Muka & Online' : 'Private In-Person & Online Sessions'}
-                    </p>
-                    <p class="text-xs text-white/80">
-                      {isId
-                        ? 'Kuningan City, Jakarta Selatan · Senin hingga Jumat'
-                        : 'Kuningan City, South Jakarta · Monday to Friday'}
-                    </p>
-                  </div>
-                </div>
-                <a
-                  href={contactHref}
-                  class="shrink-0 inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/20 px-4 py-2 text-xs font-medium text-white backdrop-blur-md transition hover:border-orange-500 hover:bg-orange-500"
-                >
-                  <span>{isId ? 'Jadwalkan' : 'Schedule'}</span>
-                  <span aria-hidden="true">→</span>
-                </a>
-              </div>
+            <div class="absolute inset-x-0 bottom-0 p-[clamp(1rem,4.5cqi,2rem)]">
+              <p class="text-[clamp(2rem,10cqi,4.75rem)] leading-[0.86] font-extrabold tracking-[-0.065em] uppercase [&>span]:bg-[linear-gradient(180deg,rgba(255,255,255,0.8),rgba(232,241,255,0.45))] [&>span]:bg-clip-text [&>span]:text-transparent [&>span]:[-webkit-text-stroke:1px_rgba(255,255,255,0.55)]">
+                <span class="block">{isId ? 'Berani' : 'Be bold.'}</span>
+                <span class="block">{isId ? 'melangkah.' : 'Trade with'}</span>
+                <span class="block">{isId ? 'Trading disiplin.' : 'discipline.'}</span>
+              </p>
+              <a
+                href={contactHref}
+                class="pas-button-secondary mt-4"
+              >
+                <span>{isId ? 'Jadwalkan Konsultasi' : 'Schedule a Consultation'}</span>
+                <span aria-hidden="true">→</span>
+              </a>
             </div>
           </div>
         </div>
@@ -814,7 +784,6 @@ const scrollFillCopy = isId
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger-group>
             {
               site.services.map((program, idx) => {
-                const decor = programDecor[idx % programDecor.length];
                 return (
                   <article
                     data-stagger-item
@@ -831,7 +800,7 @@ const scrollFillCopy = isId
                         alt=""
                         width="112"
                         height="112"
-                        class={`h-12 w-12 ${decor.tilt} object-contain ${decor.shadow} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-0 sm:h-14 sm:w-14`}
+                        class={`h-12 w-12 ${idx % 2 ? 'rotate-6' : '-rotate-6'} object-contain transition-transform duration-300 group-hover:scale-110 group-hover:rotate-0 sm:h-14 sm:w-14`}
                       />
                     </div>
 
@@ -849,41 +818,44 @@ const scrollFillCopy = isId
                         class="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-950/35 via-transparent to-transparent"
                         aria-hidden="true"
                       ></div>
-                      <span class="absolute bottom-2.5 left-3 rounded-full border border-white/30 bg-navy-950/65 px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-white backdrop-blur-md">
+                      <span class="absolute bottom-2.5 left-3 rounded-full bg-white px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-navy-950 shadow-sm">
                         {program.num}
                       </span>
                     </div>
 
                     <!-- Program Details -->
-                    <div class="flex flex-1 flex-col justify-between px-2 pt-3.5 pb-2">
+                    <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2.5">
                       <div>
-                        <h3 class="text-[1.05rem] font-semibold tracking-tight text-navy-950">
+                        <h3 class="text-[1.06rem] font-semibold tracking-tight text-navy-950">
                           {program.title}
                         </h3>
+                        <p class="mt-1.5 text-[12.5px] leading-relaxed text-ink-500">
+                          {program.summary}
+                        </p>
 
                         {program.groups ? (
-                          <div class="mt-3 space-y-2.5 border-t border-slate-200/75 pt-3">
+                          <dl class="mt-3.5 divide-y divide-navy-950/8 border-t border-navy-950/8">
                             {program.groups.map((grp) => (
-                              <div>
-                                <p class="text-[11px] font-semibold tracking-wide text-orange-600 uppercase">
+                              <div class="py-2">
+                                <dt class="text-[12px] font-semibold text-navy-950">
                                   {grp.label}
-                                </p>
-                                <ul class="mt-1 space-y-1 text-[12.5px] leading-snug text-navy-950/80">
-                                  {grp.items.map((item) => (
-                                    <li class="flex items-start gap-2">
-                                      <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-xs bg-orange-500" aria-hidden="true" />
-                                      <span>{item}</span>
-                                    </li>
-                                  ))}
-                                </ul>
+                                </dt>
+                                <dd class="mt-0.5 text-[11.5px] leading-snug text-ink-500">
+                                  {grp.items.join(' · ')}
+                                </dd>
                               </div>
                             ))}
-                          </div>
+                          </dl>
                         ) : (
-                          <ul class="mt-3 space-y-2 border-t border-slate-200/75 pt-3 text-[12.5px] leading-snug text-navy-950/80">
-                            {program.points.map((point) => (
-                              <li class="flex items-start gap-2">
-                                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-xs bg-orange-500" aria-hidden="true" />
+                          <ul class="mt-3.5 divide-y divide-navy-950/8 border-t border-navy-950/8">
+                            {program.points.map((point, pIdx) => (
+                              <li class="flex items-baseline gap-2.5 py-2 text-[12.5px] leading-snug text-navy-950/85">
+                                <span
+                                  class="shrink-0 text-[10px] font-semibold text-orange-500"
+                                  aria-hidden="true"
+                                >
+                                  {String(pIdx + 1).padStart(2, '0')}
+                                </span>
                                 <span>{point}</span>
                               </li>
                             ))}
@@ -891,13 +863,18 @@ const scrollFillCopy = isId
                         )}
                       </div>
 
-                      <div class="mt-4 pt-2">
+                      <div class="mt-4 border-t border-navy-950/8 pt-3">
                         <a
                           href={`${servicesHref}#${program.id}`}
-                          class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-950 transition hover:text-orange-500"
+                          class="group/link inline-flex items-center gap-1.5 text-xs font-semibold text-navy-950 transition hover:text-orange-500"
                         >
                           <span>{isId ? 'Detail program' : 'Program details'}</span>
-                          <span aria-hidden="true">→</span>
+                          <span
+                            class="transition-transform duration-200 group-hover/link:translate-x-0.5"
+                            aria-hidden="true"
+                          >
+                            →
+                          </span>
                         </a>
                       </div>
                     </div>

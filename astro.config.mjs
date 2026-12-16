@@ -11,7 +11,10 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.endsWith('/404/') && !page.includes('/api/'),
+      filter: (page) =>
+        !page.endsWith('/404/') &&
+        !page.includes('/api/') &&
+        !page.endsWith('/services/'),
     }),
   ],
   vite: {

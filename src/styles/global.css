@@ -45,6 +45,53 @@
   }
 }
 
+/* Shared inner-page surfaces use the home page's frosted cards and pill actions. */
+@layer components {
+  .pas-glass-card {
+    border: 1px solid rgb(255 255 255 / 0.9);
+    border-radius: 28px;
+    background: rgb(255 255 255 / 0.75);
+    box-shadow: 0 14px 38px rgb(12 31 62 / 0.06);
+    backdrop-filter: blur(24px);
+  }
+
+  .pas-button-primary,
+  .pas-button-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    transition: background-color 200ms, border-color 200ms;
+  }
+
+  .pas-button-primary {
+    color: white;
+    background: var(--color-orange-500);
+    box-shadow: 0 10px 15px -3px rgb(238 141 40 / 0.2);
+  }
+
+  .pas-button-primary:hover {
+    background: var(--color-orange-600);
+  }
+
+  .pas-button-secondary {
+    border: 1px solid rgb(255 255 255 / 0.75);
+    color: var(--color-navy-950);
+    background: rgb(255 255 255 / 0.45);
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.05);
+    backdrop-filter: blur(24px);
+  }
+
+  .pas-button-secondary:hover {
+    border-color: rgb(8 19 37 / 0.3);
+    background: rgb(255 255 255 / 0.7);
+  }
+}
+
 /* Initial states for Framer Motion (motion) reveals */
 [data-hero-stagger] {
   opacity: 0;
