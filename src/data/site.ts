@@ -117,24 +117,24 @@ const SERVICES_EN: ServiceItem[] = [
   {
     id: 'persiapan-cwpa',
     num: '02',
-    title: 'Persiapan CWPA',
-    shortTitle: 'Persiapan CWPA',
-    summary: 'Certification preparation for Bursa, LSP PBK, TLUP, and exam competency.',
+    title: 'CWPA Certification Prep',
+    shortTitle: 'CWPA Certification Prep',
+    summary: 'CWPA exam preparation and an all-inclusive certification track.',
     details:
       'Exam and competency prep covering PBK law, BAPPEBTI regulations, exchange mechanics, and mock tests. Available as an all-inclusive certification bundle or prep-only track.',
     image: '/images/service-cwpa-new.jpg',
     imageAlt: 'Finance professional studying structured CWPA certification materials in Jakarta',
     iconSrc: '/images/prog-icon-cwpa-glass.png',
     points: [
-      'All Include Pelatihan Bursa, LSP PBK, TLUP, Pendaftaran Sertifikasi',
-      'Pelatihan Persiapan Only (Exam Material & Mock Tests)',
+      'All-Inclusive: Exchange Training, LSP PBK, TLUP, and Certification Registration',
+      'Exam Prep Only (Study Materials & Mock Tests)',
     ],
   },
   {
     id: 'ai-modul-training',
     num: '03',
-    title: 'AI Modul Training',
-    shortTitle: 'AI Modul Training',
+    title: 'AI Module Training',
+    shortTitle: 'AI Module Training',
     summary: 'Hands-on AI workflows for educational chatbots, custom indicators, and trading tools.',
     details:
       'Hands-on development of compliant educational chatbots (WhatsApp, Telegram, web), custom MT4/MT5/TradingView indicators, automated journals, and AI-assisted MQL, Pine Script, and Python coding.',

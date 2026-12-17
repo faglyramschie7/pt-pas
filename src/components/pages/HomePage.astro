@@ -15,6 +15,8 @@ const isId = lang === 'id';
 const site = getSite(lang);
 
 const contactHref = localizeHref('/contact/', lang);
+const glassCtaClass = 'pas-button-secondary group gap-3 bg-white/80 py-1.5 pr-1.5 pl-5 font-semibold hover:bg-white';
+const glassCtaArrowClass = 'flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600';
 const servicesHref = localizeHref('/programs/', lang);
 const aboutHref = localizeHref('/about-us/', lang);
 
@@ -52,8 +54,8 @@ const pillarCards = isId
         num: '01',
         title: 'Tanpa penitipan dana',
         desc: 'Modal tetap berada di akun broker milik Anda sendiri.',
-        image: '/images/grid-custody.jpg',
-        alt: 'Profesional Indonesia menggunakan laptop di meja kayu dengan pemandangan Jakarta',
+        image: '/images/grid-custody-phone.webp',
+        alt: 'Wanita Indonesia memegang ponsel dan uang rupiah dengan notifikasi nominal di sampingnya',
         iconSrc: '/images/icon-vault-key.png',
         tilt: '-rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
@@ -62,8 +64,8 @@ const pillarCards = isId
         num: '02',
         title: 'Kurikulum terstruktur',
         desc: 'Struktur pasar yang jelas tanpa kerumitan indikator.',
-        image: '/images/grid-clarity.jpg',
-        alt: 'Edukator senior Indonesia menjelaskan struktur pasar di papan tulis kaca',
+        image: '/images/grid-curriculum.webp',
+        alt: 'Instruktur mempresentasikan risiko dan alokasi portofolio dalam slide PowerPoint',
         iconSrc: '/images/icon-book.png',
         tilt: 'rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
@@ -72,8 +74,8 @@ const pillarCards = isId
         num: '03',
         title: 'Evaluasi satu lawan satu',
         desc: 'Bedah privat atas jurnal dan riwayat transaksi Anda.',
-        image: '/images/grid-personal.jpg',
-        alt: 'Penasihat dan klien meninjau jurnal trading bersama di meja kerja',
+        image: '/images/grid-one-on-one.webp',
+        alt: 'Penasihat dan peserta berdiskusi santai saat meninjau transaksi di laptop',
         iconSrc: '/images/icon-compass.png',
         tilt: '-rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
@@ -82,8 +84,8 @@ const pillarCards = isId
         num: '04',
         title: 'Proses di atas prediksi',
         desc: 'Eksekusi terukur untuk konsistensi jangka panjang.',
-        image: '/images/grid-steady.jpg',
-        alt: 'Trader Indonesia mencatat rencana trading di meja kerja berlatar langit Jakarta',
+        image: '/images/grid-process.webp',
+        alt: 'Trader meninjau kebijakan investasi di samping grafik harga',
         iconSrc: '/images/icon-bars.png',
         tilt: 'rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
@@ -94,8 +96,8 @@ const pillarCards = isId
         num: '01',
         title: 'Zero custody of funds',
         desc: 'Capital stays in your own brokerage account.',
-        image: '/images/grid-custody.jpg',
-        alt: 'Indonesian woman in a navy blazer using her own laptop at an oak desk in a sunlit Jakarta office with Monas visible in the distance',
+        image: '/images/grid-custody-phone.webp',
+        alt: 'Indonesian woman holding a phone and rupiah notes beside three amount notifications',
         iconSrc: '/images/icon-vault-key.png',
         tilt: '-rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
@@ -104,8 +106,8 @@ const pillarCards = isId
         num: '02',
         title: 'Structured curriculum',
         desc: 'Clear market structure without indicator clutter.',
-        image: '/images/grid-clarity.jpg',
-        alt: 'Senior Indonesian educator explaining market structure on a glass whiteboard to two professionals with workbooks',
+        image: '/images/grid-curriculum.webp',
+        alt: 'Instructor presenting portfolio risk and allocation on a PowerPoint slide',
         iconSrc: '/images/icon-book.png',
         tilt: 'rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
@@ -114,8 +116,8 @@ const pillarCards = isId
         num: '03',
         title: 'One-on-one review',
         desc: 'Private walkthroughs of your actual trades.',
-        image: '/images/grid-personal.jpg',
-        alt: 'Senior Indonesian advisor and client sitting side-by-side reviewing a printed trade journal beside a laptop',
+        image: '/images/grid-one-on-one.webp',
+        alt: 'Indonesian advisor and learner sharing a relaxed conversation during a trade review',
         iconSrc: '/images/icon-compass.png',
         tilt: '-rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(12,31,62,0.28)]',
@@ -124,8 +126,8 @@ const pillarCards = isId
         num: '04',
         title: 'Process over prediction',
         desc: 'Steady execution built for long-term consistency.',
-        image: '/images/grid-steady.jpg',
-        alt: 'Indonesian trader writing in a notebook beside his laptop at a sunlit oak desk overlooking the Jakarta skyline',
+        image: '/images/grid-process.webp',
+        alt: 'Trader reviewing an investment policy statement beside a price chart',
         iconSrc: '/images/icon-bars.png',
         tilt: 'rotate-6',
         shadow: 'drop-shadow-[0_14px_24px_rgba(217,122,24,0.3)]',
@@ -463,6 +465,14 @@ const scrollFillCopy = isId
         <div class="relative z-10 px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
           <div class="grid items-center gap-8 lg:grid-cols-12">
             <div class="lg:col-span-6">
+              <img
+                src="/images/icon-compass.png"
+                alt=""
+                width="80"
+                height="80"
+                loading="lazy"
+                class="mb-4 h-16 w-16 object-contain object-left sm:h-20 sm:w-20"
+              />
               <h2 class="text-3xl font-medium tracking-[-0.03em] text-white sm:text-4xl lg:text-[2.7rem] lg:leading-[1.1]">
                 {isId
                   ? 'Nasihat independen, tanpa penitipan dana.'
@@ -492,43 +502,16 @@ const scrollFillCopy = isId
               <div class="mt-7">
                 <a
                   href={aboutHref}
-                  class="group inline-flex items-center gap-3 rounded-full border border-white/55 bg-white/22 py-1.5 pr-1.5 pl-5 text-sm font-medium text-white shadow-lg shadow-navy-950/15 backdrop-blur-xl transition hover:bg-white/34"
+                  class={glassCtaClass}
                 >
                   <span>{isId ? 'Tentang perusahaan kami' : 'About our firm'}</span>
                   <span
-                    class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600"
+                    class={glassCtaArrowClass}
                     aria-hidden="true"
                   >
                     →
                   </span>
                 </a>
-              </div>
-
-              <div class="mt-8 max-w-md rounded-2xl border border-white/60 bg-white/35 p-4 text-navy-950 shadow-[0_20px_50px_rgba(8,19,37,0.16),inset_0_1px_1px_rgba(255,255,255,0.7)] backdrop-blur-xl sm:p-5">
-                <div class="flex items-center gap-3.5 sm:gap-5">
-                  <img
-                    src="/images/office-tower-thumb.jpg"
-                    alt="AXA Tower Kuningan City Jakarta exterior"
-                    width="160"
-                    height="160"
-                    loading="lazy"
-                    class="h-20 w-20 shrink-0 rounded-xl object-cover shadow-md sm:h-24 sm:w-24"
-                  />
-                  <div class="min-w-0">
-                    <p class="text-base font-semibold leading-snug text-navy-950 sm:text-lg">
-                      {isId ? 'Kantor Konsultasi Jakarta' : 'Jakarta Advisory Office'}
-                    </p>
-                    <p class="mt-1 text-xs text-navy-950/75">
-                      {isId ? 'AXA Tower Lantai 32 Suite 02 · Kuningan City' : 'AXA Tower Level 32 Suite 02 · Kuningan City'}
-                    </p>
-                    <a
-                      href={contactHref}
-                      class="mt-3 inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-white/65 bg-white/45 px-3.5 py-2 text-xs font-semibold text-navy-950 backdrop-blur-md transition hover:bg-white/75 sm:px-4"
-                    >
-                      {isId ? 'Buat janji temu' : 'Book appointment'} <span aria-hidden="true">→</span>
-                    </a>
-                  </div>
-                </div>
               </div>
             </div>
 
@@ -558,7 +541,7 @@ const scrollFillCopy = isId
         <div class="relative flex flex-col justify-between rounded-[28px] border border-white/90 bg-white/75 p-7 shadow-[0_14px_38px_rgba(12,31,62,0.06)] backdrop-blur-xl sm:p-9 lg:col-span-6">
           <div>
             <img
-              src="/images/sec-icon-advisory.svg"
+              src="/images/sec-icon-playbook.svg"
               alt=""
               aria-hidden="true"
               width="256"
@@ -628,12 +611,12 @@ const scrollFillCopy = isId
                 />
                 <div class="min-w-0 flex-1">
                   <h3 class="text-[15px] font-semibold tracking-tight text-navy-950 group-hover:text-orange-500">
-                    {isId ? 'Persiapan CWPA & Sertifikasi' : 'Persiapan CWPA & Certification'}
+                    {isId ? 'Persiapan CWPA & Sertifikasi' : 'CWPA Certification Prep'}
                   </h3>
                   <p class="mt-0.5 text-xs leading-relaxed text-ink-500">
                     {isId
                       ? 'Paket all-include Bursa, LSP PBK, TLUP, dan pendaftaran sertifikasi atau pelatihan persiapan saja.'
-                      : 'All-inclusive Bursa, LSP PBK, TLUP, and certification tracks or exam prep only.'}
+                      : 'Choose an all-inclusive track with exchange training, LSP PBK, TLUP, and certification registration, or exam prep only.'}
                   </p>
                 </div>
                 <span class="text-sm text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:text-orange-500" aria-hidden="true">→</span>
@@ -711,10 +694,10 @@ const scrollFillCopy = isId
               </div>
               <a
                 href={contactHref}
-                class="pas-button-secondary mt-4"
+                class:list={[glassCtaClass, "mt-4"]}
               >
                 <span>{isId ? 'Jadwalkan Konsultasi' : 'Schedule a Consultation'}</span>
-                <span aria-hidden="true">→</span>
+                <span class={glassCtaArrowClass} aria-hidden="true">→</span>
               </a>
             </div>
           </div>

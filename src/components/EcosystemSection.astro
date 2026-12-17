@@ -49,7 +49,7 @@ const advisorySlides = [
         <div class="relative z-10 mt-10 flex flex-wrap items-center gap-3.5">
           <a
             href={contactHref}
-            class="group inline-flex items-center gap-3 rounded-full border border-white/75 bg-white/55 py-1.5 pr-1.5 pl-5 text-sm font-medium text-navy-950 shadow-lg shadow-navy-950/10 backdrop-blur-xl transition hover:bg-white/80"
+            class="pas-button-secondary group gap-3 bg-white/80 py-1.5 pr-1.5 pl-5 font-semibold hover:bg-white"
           >
             <span>{isId ? 'Jadwalkan konsultasi' : 'Book a consultation'}</span>
             <span
@@ -64,10 +64,10 @@ const advisorySlides = [
             href={site.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 rounded-full border border-white/75 bg-white/50 px-5 py-2.5 text-sm font-medium text-navy-950 shadow-sm backdrop-blur-xl transition hover:bg-white/80"
+            class="pas-button-secondary group gap-3 bg-white/80 py-1.5 pr-1.5 pl-5 font-semibold hover:bg-white"
           >
             <span>{isId ? 'WhatsApp tim konsultasi' : 'WhatsApp advisory desk'}</span>
-            <span class="text-navy-950/70" aria-hidden="true">↗</span>
+            <span class="flex h-7 w-7 items-center justify-center rounded-full bg-orange-500 text-xs text-white transition-transform duration-200 group-hover:translate-x-0.5 group-hover:bg-orange-600" aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
