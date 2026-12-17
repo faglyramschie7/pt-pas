@@ -7,7 +7,7 @@ interface Props {
 const { files, isId } = Astro.props;
 ---
 
-<div role="group" aria-label={isId ? 'Pilih foto latar' : 'Choose background photo'} class="absolute top-2 left-1/2 flex -translate-x-1/2 rounded-full bg-navy-950/50 px-0.5">
+<div role="group" aria-label={isId ? 'Pilih foto latar' : 'Choose background photo'} class="absolute top-2 left-1/2 z-10 flex -translate-x-1/2 rounded-full bg-navy-950/50 px-0.5">
   {files.map((file, index) => (
     <button
       type="button"
