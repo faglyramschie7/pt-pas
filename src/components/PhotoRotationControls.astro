@@ -31,32 +31,21 @@ const { files, isId } = Astro.props;
     if (!photo || buttons.length < 2) return;
 
     const captions = panel.querySelectorAll('[data-photo-caption]');
+    let currentPhoto = photo;
     const images = buttons.map((button) => {
-      const image = new Image();
+      const image = photo.cloneNode() as HTMLImageElement;
+      image.removeAttribute('data-rotating-photo');
+      image.loading = 'eager';
       image.src = button.dataset.photoSrc ?? photo.src;
       return image;
     });
+    images[0] = photo;
 
     let active = 0;
     let requested = 0;
     let timer: number;
-    let motion: Animation | undefined;
     let fade: Animation | undefined;
     let outgoing: HTMLImageElement | undefined;
-
-    function animatePhoto(index: number) {
-      motion?.cancel();
-      if (!photo || reducedMotion.matches) return;
-
-      const direction = index % 2 === 0 ? 1 : -1;
-      motion = photo.animate(
-        [
-          { transform: `scale(1.045) translateX(${direction * -1}%)` },
-          { transform: `scale(1.14) translate(${direction * 3}%, -2%)` },
-        ],
-        { duration, fill: 'forwards', easing: 'ease-out' },
-      );
-    }
 
     function schedule() {
       window.clearTimeout(timer);
@@ -88,28 +77,31 @@ const { files, isId } = Astro.props;
 
       fade?.cancel();
       outgoing?.remove();
-      if (!reducedMotion.matches) {
-        const previous = photo.cloneNode() as HTMLImageElement;
-        previous.removeAttribute('data-rotating-photo');
-        previous.style.transform = getComputedStyle(photo).transform;
-        photo.before(previous);
+      const previous = currentPhoto;
+      previous.after(image);
+      currentPhoto = image;
+      if (reducedMotion.matches) {
+        previous.remove();
+        outgoing = undefined;
+      } else {
         outgoing = previous;
-        fade = photo.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 850,
+        fade = image.animate([{ opacity: 0 }, { opacity: 1 }], {
+          duration: 550,
           easing: 'ease-in-out',
         });
-        fade.onfinish = () => previous.remove();
+        fade.onfinish = () => {
+          previous.remove();
+          if (outgoing === previous) outgoing = undefined;
+        };
       }
 
       active = index;
-      photo.src = image.src;
       captions.forEach((caption, position) => {
         caption.setAttribute('aria-hidden', String(position !== active));
       });
       buttons.forEach((button, position) => {
         button.setAttribute('aria-pressed', String(position === active));
       });
-      animatePhoto(active);
       schedule();
     }
 
@@ -117,8 +109,6 @@ const { files, isId } = Astro.props;
       button.addEventListener('click', () => void show(index));
     });
 
-    reducedMotion.addEventListener('change', () => animatePhoto(active));
-    animatePhoto(active);
     schedule();
   });
 </script>

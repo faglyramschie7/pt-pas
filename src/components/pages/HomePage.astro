@@ -24,7 +24,7 @@ const boldSlides = [
   { file: 'be-bold-trade.webp', caption: isId ? ['Berani', 'melangkah.', 'Trading disiplin.'] : ['Be bold.', 'Trade with', 'discipline.'] },
   { file: 'be-bold-risk.webp', caption: isId ? ['Tetapkan', 'batas risiko.'] : ['Set your', 'risk limits.'] },
   { file: 'be-bold-plan.webp', caption: isId ? ['Siapkan', 'rencana trading.'] : ['Make a', 'trading plan.'] },
-  { file: 'be-bold-checklist.webp', caption: isId ? ['Jalankan', 'rencanamu.'] : ['Stick to', 'your plan.'] },
+  { file: 'be-bold-checklist.webp?v=3e17858', caption: isId ? ['Jalankan', 'rencanamu.'] : ['Stick to', 'your plan.'] },
 ];
 
 const websiteSchema = {
@@ -686,7 +686,7 @@ const scrollFillCopy = isId
                   <p
                     data-photo-caption
                     aria-hidden={index !== 0 ? 'true' : 'false'}
-                    class="col-start-1 row-start-1 self-end text-[clamp(2rem,10cqi,4.75rem)] leading-[0.86] font-extrabold tracking-[-0.065em] uppercase text-white transition-opacity duration-700 ease-in-out aria-hidden:opacity-0 motion-reduce:transition-none"
+                    class="col-start-1 row-start-1 self-end text-[clamp(2rem,10cqi,4.75rem)] leading-[0.86] font-extrabold tracking-[-0.065em] uppercase text-white aria-hidden:invisible"
                   >
                     {caption.map((line) => <span class="block">{line}</span>)}
                   </p>
