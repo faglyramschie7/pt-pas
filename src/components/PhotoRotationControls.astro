@@ -45,7 +45,34 @@ const { files, isId } = Astro.props;
     let requested = 0;
     let timer: number;
     let fade: Animation | undefined;
+    let cameraMotion: Animation | undefined;
     let outgoing: HTMLImageElement | undefined;
+    let outgoingMotion: Animation | undefined;
+
+    function startCameraMotion(target: HTMLImageElement, index: number) {
+      if (reducedMotion.matches) return undefined;
+      const direction = index % 2 === 0 ? 1 : -1;
+      return target.animate(
+        [
+          { transform: `scale(1.03) translate(${direction * -1.2}%, 0.6%)` },
+          { transform: `scale(1.1) translate(${direction * 1.8}%, -1.2%)` },
+        ],
+        {
+          duration: duration + 900,
+          easing: 'cubic-bezier(0.25, 0.1, 0.25, 1)',
+          fill: 'forwards',
+        },
+      );
+    }
+
+    function cleanupTransition() {
+      fade?.cancel();
+      fade = undefined;
+      outgoingMotion?.cancel();
+      outgoingMotion = undefined;
+      outgoing?.remove();
+      outgoing = undefined;
+    }
 
     function schedule() {
       window.clearTimeout(timer);
@@ -75,23 +102,30 @@ const { files, isId } = Astro.props;
         return;
       }
 
-      fade?.cancel();
-      outgoing?.remove();
+      cleanupTransition();
       const previous = currentPhoto;
+      const previousMotion = cameraMotion;
       previous.after(image);
       currentPhoto = image;
+      cameraMotion = startCameraMotion(image, index);
       if (reducedMotion.matches) {
+        previousMotion?.cancel();
         previous.remove();
-        outgoing = undefined;
       } else {
         outgoing = previous;
+        outgoingMotion = previousMotion;
         fade = image.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 550,
+          duration: 800,
           easing: 'ease-in-out',
         });
         fade.onfinish = () => {
+          previousMotion?.cancel();
           previous.remove();
-          if (outgoing === previous) outgoing = undefined;
+          if (outgoing === previous) {
+            outgoing = undefined;
+            outgoingMotion = undefined;
+          }
+          fade = undefined;
         };
       }
 
@@ -109,6 +143,12 @@ const { files, isId } = Astro.props;
       button.addEventListener('click', () => void show(index));
     });
 
+    reducedMotion.addEventListener('change', () => {
+      cameraMotion?.cancel();
+      cameraMotion = startCameraMotion(currentPhoto, active);
+    });
+
+    cameraMotion = startCameraMotion(currentPhoto, active);
     schedule();
   });
 </script>
